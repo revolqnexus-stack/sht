@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -13,6 +14,8 @@ import { useEffect } from "react";
  * - `[data-drag]` stickers that can be picked up and moved
  */
 export function StickerFx() {
+  // Lives in the site layout; rescan the page after each navigation.
+  const pathname = usePathname();
   useEffect(() => {
     const root = document.documentElement;
     const reduced = window.matchMedia(
@@ -174,7 +177,7 @@ export function StickerFx() {
     });
 
     return () => cleanups.forEach((c) => c());
-  }, []);
+  }, [pathname]);
 
   return null;
 }

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { StickerFx } from "@/components/motion/sticker-fx.client";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { MobileBar } from "@/components/site/mobile-bar";
@@ -26,6 +27,7 @@ export default async function SiteLayout({
       </main>
       <Footer />
       <MobileBar />
+      <StickerFx />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import { StickerFx } from "@/components/motion/sticker-fx.client";
+import { GoogleReviews } from "@/components/site/google-reviews";
 import { Hero } from "@/components/site/sections/home/hero";
 import { KitFinder } from "@/components/site/sections/home/kit-finder";
 import { Notebooks } from "@/components/site/sections/home/notebooks";
@@ -32,8 +32,8 @@ export default function Home() {
       <Schools />
       <Tagline />
       <Shelves />
+      <GoogleReviews />
       <Visit />
-      <StickerFx />
     </>
   );
 }

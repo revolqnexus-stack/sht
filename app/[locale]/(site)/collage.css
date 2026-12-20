@@ -335,6 +335,90 @@
   text-wrap: balance;
 }
 
+/* Inner page hero: grain texture over ink, like French Toast page heroes. */
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  pointer-events: none;
+}
+
+/* Eyebrow: short rule before the label. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background-color: currentColor;
+  opacity: 0.6;
+}
+
+/* Cards lift on hover; the icon tilts a little. */
+.info-card,
+.category-card {
+  box-shadow: 0 4px 12px rgb(18 28 64 / 0.04);
+  transition:
+    transform 500ms var(--ease),
+    box-shadow 500ms var(--ease);
+}
+.info-card:hover,
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgb(18 28 64 / 0.1);
+}
+.info-card-icon {
+  transition: transform 500ms var(--ease);
+}
+.info-card:hover .info-card-icon {
+  transform: scale(1.08) rotate(3deg);
+}
+.category-art {
+  transform: rotate(var(--r, 0deg));
+  transition: transform 500ms var(--ease);
+}
+.category-card:hover .category-art {
+  transform: rotate(0deg) scale(1.08) translate(-8px, -8px);
+}
+
+/* Steps joined by a dashed line on wide screens. */
+@media (min-width: 768px) {
+  .steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: 64px;
+    right: -16px;
+    border-top: 2px dashed rgb(27 42 92 / 0.25);
+  }
+}
+
+/* FAQ plus sign turns into a minus. */
+.faq-plus::before,
+.faq-plus::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  background-color: var(--ink);
+  transition: transform 500ms var(--ease);
+}
+.faq-plus::after {
+  transform: rotate(90deg);
+}
+.faq[open] .faq-plus::after {
+  transform: rotate(0deg);
+}
+.faq summary:hover {
+  color: var(--margin-red);
+}
+
 /* Scroll reveals and word ink, only once JS is running. */
 .fx [data-reveal] {
   opacity: 0;
@@ -373,7 +457,10 @@
   .sticker,
   .note,
   .site-nav,
-  .drawer-item {
+  .drawer-item,
+  .info-card,
+  .category-card,
+  .category-art {
     transition: none;
   }
   .drawer-item {
