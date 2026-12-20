@@ -61,6 +61,12 @@ ESLint enforces:
 
 `lib/env.ts` (server) and `lib/env.client.ts` (browser) validate variables with zod when first imported and list every missing or invalid name. See `.env.example`.
 
+## Design tokens and fonts
+
+- Colour tokens are CSS variables in `app/globals.css`, mapped to Tailwind with `@theme`. `lib/design/tokens.ts` holds the same values; a unit test checks that they match and that every text/background pair meets WCAG AA.
+- Fonts are self-hosted from Fontsource (OFL-1.1, licences in `app/fonts/`). Builds never contact Google Fonts. After bumping a `@fontsource` package, run `pnpm fonts:sync` and commit `app/fonts`.
+- Only Inter and Poppins (Latin) are preloaded. The Latin Extended subset (needed for ₹), Telugu and Caveat use `unicode-range`, so a browser downloads them only when a page contains those characters.
+
 ## Known limits inside Kiro's command sandbox
 
 - Chromium cannot start inside the sandbox (macOS denies its Mach port lookups), so `pnpm test:e2e` must run in your own terminal or in CI.

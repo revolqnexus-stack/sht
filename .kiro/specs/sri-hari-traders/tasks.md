@@ -30,7 +30,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - Playwright config (mobile Chromium + desktop), `@axe-core/playwright`, a smoke test hitting `/`
   - _Requirements: R1.4, R29_
 
-- [ ] 0.4 Design tokens, fonts and global styles
+- [x] 0.4 Design tokens, fonts and global styles
   - CSS variables + Tailwind `@theme` mapping (design §4); neutral scale from ink
   - `next/font` setup: Poppins, Inter, Noto Sans Telugu (te-only preload), Caveat
   - Fluid type scale, Telugu scaling, focus ring, selection colour, reduced-motion base CSS

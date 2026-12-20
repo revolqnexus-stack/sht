@@ -1,1 +1,173 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens (R2, design §4). Colour values must match
+ * lib/design/tokens.ts; tests/unit/design-tokens.test.ts enforces it.
+ */
+:root {
+  --paper: #faf5e9;
+  --paper-2: #f2ead6;
+  --ink: #1b2a5c;
+  --ink-deep: #121c40;
+  --highlight: #ffd84d;
+  --margin-red: #d6453d;
+  --whatsapp: #25d366;
+
+  /* Ink mixed into paper. 600+ is safe for text on paper and paper-2. */
+  --neutral-50: #f1ede3;
+  --neutral-100: #e8e5de;
+  --neutral-200: #d6d5d2;
+  --neutral-300: #b7b8bf;
+  --neutral-400: #969aaa;
+  --neutral-500: #747b94;
+  --neutral-600: #596383;
+  --neutral-700: #434f75;
+  --neutral-800: #313e6a;
+  --neutral-900: #243262;
+
+  /* Fluid type, 360px → 1280px viewport. Hero uses --step-6 (40px → 96px). */
+  --step--1: clamp(0.875rem, 0.8505rem + 0.1087vw, 0.9375rem);
+  --step-0: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
+  --step-1: clamp(1.1875rem, 1.1141rem + 0.3261vw, 1.375rem);
+  --step-2: clamp(1.375rem, 1.2283rem + 0.6522vw, 1.75rem);
+  --step-3: clamp(1.625rem, 1.3804rem + 1.087vw, 2.25rem);
+  --step-4: clamp(1.875rem, 1.4348rem + 1.9565vw, 3rem);
+  --step-5: clamp(2.1875rem, 1.3804rem + 3.587vw, 4.25rem);
+  --step-6: clamp(2.5rem, 1.1304rem + 6.087vw, 6rem);
+
+  --leading-body: 1.6;
+  --leading-heading: 1.1;
+
+  /*
+   * Font stacks. Range-limited subsets come first so they only download when
+   * the page uses their characters (see lib/fonts.ts).
+   */
+  --font-heading-stack:
+    var(--font-poppins-ext), var(--font-poppins), var(--font-inter-ext),
+    var(--font-inter), system-ui, sans-serif;
+  --font-body-stack:
+    var(--font-inter-ext), var(--font-inter), system-ui, sans-serif;
+  --font-telugu-stack: var(--font-noto-telugu), var(--font-body-stack);
+  --font-hand-stack: var(--font-caveat), cursive;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-highlight: var(--highlight);
+  --color-margin-red: var(--margin-red);
+  --color-whatsapp: var(--whatsapp);
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-900: var(--neutral-900);
+
+  --font-heading: var(--font-heading-stack);
+  --font-body: var(--font-body-stack);
+  --font-telugu: var(--font-telugu-stack);
+  --font-hand: var(--font-hand-stack);
+
+  --text-step--1: var(--step--1);
+  --text-step-0: var(--step-0);
+  --text-step-1: var(--step-1);
+  --text-step-2: var(--step-2);
+  --text-step-3: var(--step-3);
+  --text-step-4: var(--step-4);
+  --text-step-5: var(--step-5);
+  --text-step-6: var(--step-6);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body-stack);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading-stack);
+    font-weight: 800;
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--step-5);
+  }
+  h2 {
+    font-size: var(--step-4);
+  }
+  h3 {
+    font-size: var(--step-3);
+  }
+  h4 {
+    font-size: var(--step-2);
+  }
+
+  /*
+   * Telugu (R2.5). Glyphs are taller and denser, so text is ~8% larger with
+   * more leading. Elements marked lang="en" inside a Telugu page (English
+   * fallbacks, R3.4) keep the Latin settings because :lang() matches them as en.
+   */
+  :lang(te) {
+    font-family: var(--font-telugu-stack);
+  }
+  :lang(te) :is(h1, h2, h3, h4, h5, h6):lang(te) {
+    font-family: var(--font-noto-telugu), var(--font-heading-stack);
+    font-weight: 700;
+    line-height: calc(var(--leading-heading) + 0.15);
+  }
+  html:lang(te) body {
+    font-size: calc(var(--step-0) * 1.08);
+    line-height: calc(var(--leading-body) + 0.1);
+  }
+
+  /* Focus: 2px highlighter ring with an ink offset (design §4). The ink ring
+     provides the 3:1 contrast against paper; the outline stays for Windows
+     high-contrast mode, where box-shadow is not drawn. */
+  :focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow:
+      0 0 0 2px var(--ink),
+      0 0 0 4px var(--highlight);
+  }
+
+  ::selection {
+    background-color: var(--highlight);
+    color: var(--ink-deep);
+  }
+}
+
+/* Reduced motion: stop animations and transitions site-wide. Motion code
+   (lib/motion) also checks the preference before starting GSAP or Lenis. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
