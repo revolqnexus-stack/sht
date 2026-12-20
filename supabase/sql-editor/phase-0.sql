@@ -1,53 +1,30 @@
--- Sri Hari Traders: Phase 0 database setup (tasks 0.8).
+-- Sri Hari Traders: Phase 0 database setup (task 0.8, v1 scope).
 -- Paste this whole file into Supabase Dashboard > SQL Editor > New query, then Run.
 -- Generated from supabase/migrations by `pnpm db:sql`. Safe to run more than once.
 
 -- ===== 20261220000001_extensions_enums.sql =====
 
--- 0001 Extensions and enums (design §6, §6.1).
+-- 0001 Extensions and enums.
+-- v1 scope: catalogue + admin + WhatsApp enquiries. No payments, carts,
+-- orders, delivery or inventory. Each later migration adds only the
+-- extensions and enums its own tables use (catalogue: publish_status,
+-- pg_trgm, unaccent).
 -- Safe to run more than once.
 
-create extension if not exists pgcrypto with schema extensions;
-create extension if not exists pg_trgm  with schema extensions;
-create extension if not exists unaccent with schema extensions;
-create extension if not exists citext   with schema extensions;
+-- Case-insensitive email (and, later, slugs).
+create extension if not exists citext with schema extensions;
 
 -- Private schema for helper functions. Not exposed through the API.
 create schema if not exists app;
 
 do $$
-declare
-  t record;
 begin
-  for t in
-    select * from (values
-      ('staff_role',           array['owner','manager','staff','delivery']),
-      ('publish_status',       array['draft','published','archived']),
-      ('content_language',     array['en','te','hi','bilingual','other']),
-      ('lead_source',          array['school_form','notebook_configurator','callback','missing_school','kit_enquiry']),
-      ('lead_status',          array['new','contacted','quoted','negotiating','won','lost']),
-      ('booklist_status',      array['draft','verified','live']),
-      ('order_status',         array['placed','confirmed','packed','out_for_delivery','delivered','cancelled']),
-      ('order_channel',        array['online','shop','whatsapp','portal','admin']),
-      ('fulfilment_type',      array['delivery','pickup']),
-      ('payment_status',       array['pending','captured','failed','refunded']),
-      ('payment_method',       array['razorpay','cash','upi','cheque','bank_transfer']),
-      ('stock_reason',         array['opening','purchase','sale','return','adjustment','damage','edition_change']),
-      ('notebook_option_kind', array['size','pages','ruling','cover','binding']),
-      ('notification_status',  array['queued','sent','failed'])
-    ) as v(name, labels)
-  loop
-    if not exists (
-      select 1 from pg_type
-      where typname = t.name and typnamespace = 'public'::regnamespace
-    ) then
-      execute format(
-        'create type public.%I as enum (%s)',
-        t.name,
-        (select string_agg(quote_literal(l), ',') from unnest(t.labels) l)
-      );
-    end if;
-  end loop;
+  if not exists (
+    select 1 from pg_type
+    where typname = 'staff_role' and typnamespace = 'public'::regnamespace
+  ) then
+    create type public.staff_role as enum ('owner', 'manager', 'staff');
+  end if;
 end
 $$;
 
@@ -83,26 +60,19 @@ drop trigger if exists set_updated_at on public.roles;
 create trigger set_updated_at before update on public.roles
   for each row execute function app.set_updated_at();
 
--- Permission matrix (design §6.3). Mirrored in lib/auth/permissions.ts for UI
--- gating only; this table is authoritative.
+-- Permission matrix (v1). Mirrored in lib/auth/permissions.ts for UI gating
+-- only; this table is authoritative. Permissions for future features (leads,
+-- orders) are added in the migration that creates their tables.
 insert into public.roles (key, label, permissions) values
   ('owner', 'Owner', array[
-    'dashboard.read','products.read','products.write','costs.read','prices.bulk',
-    'catalog_meta.write','leads.read','leads.write','content.write','settings.write',
-    'notebook_options.write','users.manage','roles.manage','audit.read','records.delete',
-    'kits.write','schools.write','orders.read','orders.write','ledger.read','ledger.write',
-    'reports.read']),
+    'dashboard.read', 'products.read', 'products.write', 'records.delete',
+    'catalog_meta.write', 'content.write', 'settings.write',
+    'users.manage', 'roles.manage', 'audit.read']),
   ('manager', 'Manager', array[
-    'dashboard.read','products.read','products.write','costs.read',
-    'catalog_meta.write','leads.read','leads.write','content.write','settings.write',
-    'notebook_options.write','audit.read',
-    'kits.write','schools.write','orders.read','orders.write','ledger.read','ledger.write',
-    'reports.read']),
+    'dashboard.read', 'products.read', 'products.write',
+    'catalog_meta.write', 'content.write', 'settings.write', 'audit.read']),
   ('staff', 'Staff', array[
-    'dashboard.read','products.read','products.write','leads.read','leads.write',
-    'kits.write','schools.write','orders.read','orders.write']),
-  -- Delivery: order access is narrowed to assigned orders by Phase 3 policies.
-  ('delivery', 'Delivery', array['dashboard.read','orders.read','orders.write'])
+    'dashboard.read', 'products.read', 'products.write'])
 on conflict (key) do update
   set label = excluded.label, permissions = excluded.permissions;
 
@@ -193,6 +163,12 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function app.handle_new_user();
 
+-- Users who signed up before this migration ran.
+insert into public.profiles (id, email, full_name, phone)
+select u.id, u.email, u.raw_user_meta_data ->> 'full_name', u.phone
+from auth.users u
+on conflict (id) do nothing;
+
 -- Users may edit their own name and phone, but never their own role or
 -- active flag. Only users.manage (or the service role / SQL editor) can.
 create or replace function app.guard_profile_privileges()
@@ -248,10 +224,11 @@ create policy profiles_update on public.profiles
 
 -- ===== 20261220000003_system.sql =====
 
--- 0003 System tables (design §6.8, §6.10, R26.3).
+-- 0003 Audit log (design §6.8, R26.3).
+-- Records every admin create, edit and delete. Rate limits, notifications and
+-- analytics tables are added only when a feature needs them (for example a
+-- public enquiry form).
 -- Safe to run more than once.
-
--- Audit log (append-only) -------------------------------------------------
 
 create table if not exists public.audit_logs (
   id             bigint generated always as identity primary key,
@@ -269,8 +246,8 @@ create table if not exists public.audit_logs (
 create index if not exists audit_logs_table_idx on public.audit_logs (table_name, created_at desc);
 create index if not exists audit_logs_actor_idx on public.audit_logs (actor_id, created_at desc);
 
--- Generic audit trigger. Attach to every admin-managed table. Service-role
--- writes have no auth.uid() and show as "System / website".
+-- Generic audit trigger. Attach to every admin-managed table. Writes without
+-- a signed-in user (SQL editor, service role) show as "System".
 create or replace function app.audit()
 returns trigger
 language plpgsql
@@ -329,7 +306,6 @@ create trigger append_only before update or delete on public.audit_logs
 
 revoke update, delete, truncate on public.audit_logs from anon, authenticated, service_role;
 
--- Audit the identity tables from 0002.
 drop trigger if exists audit on public.roles;
 create trigger audit after insert or update or delete on public.roles
   for each row execute function app.audit();
@@ -338,123 +314,9 @@ drop trigger if exists audit on public.profiles;
 create trigger audit after insert or update or delete on public.profiles
   for each row execute function app.audit();
 
--- Rate limits -------------------------------------------------------------
-
-create table if not exists public.rate_limits (
-  key          text not null,
-  window_start timestamptz not null,
-  count        int not null default 0,
-  primary key (key, window_start)
-);
-
--- Atomic hit on a bucket aligned to the window. True while under the limit.
--- Old buckets are cleaned up opportunistically (about 1 call in 100).
-create or replace function app.rate_limit_hit(p_key text, p_max int, p_window interval)
-returns boolean
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-  bucket timestamptz := date_bin(p_window, now(), timestamptz '2000-01-01 00:00:00+00');
-  hits   int;
-begin
-  insert into public.rate_limits as r (key, window_start, count)
-  values (p_key, bucket, 1)
-  on conflict (key, window_start) do update set count = r.count + 1
-  returning r.count into hits;
-
-  if random() < 0.01 then
-    delete from public.rate_limits where window_start < now() - interval '1 day';
-  end if;
-
-  return hits <= p_max;
-end
-$$;
-
-revoke all on function app.rate_limit_hit(text, int, interval) from public, anon, authenticated;
-grant execute on function app.rate_limit_hit(text, int, interval) to service_role;
-
--- Notifications -----------------------------------------------------------
-
-create table if not exists public.notifications (
-  id         uuid primary key default gen_random_uuid(),
-  channel    text not null check (channel in ('email','whatsapp_api')),
-  event      text not null,
-  recipient  text not null,
-  payload    jsonb,
-  status     public.notification_status not null default 'queued',
-  attempts   int not null default 0,
-  last_error text,
-  ref_type   text,
-  ref_id     uuid,
-  created_at timestamptz not null default now(),
-  sent_at    timestamptz
-);
-
-create index if not exists notifications_status_idx on public.notifications (status, created_at);
-
-create table if not exists public.notification_templates (
-  id         uuid primary key default gen_random_uuid(),
-  event      text not null,
-  channel    text not null check (channel in ('email','whatsapp_api')),
-  locale     text not null check (locale in ('en','te')),
-  subject    text,
-  body       text not null,
-  updated_at timestamptz not null default now(),
-  updated_by uuid references public.profiles (id),
-  unique (event, channel, locale)
-);
-
-drop trigger if exists set_updated_at on public.notification_templates;
-create trigger set_updated_at before update on public.notification_templates
-  for each row execute function app.set_updated_at();
-
-drop trigger if exists audit on public.notification_templates;
-create trigger audit after insert or update or delete on public.notification_templates
-  for each row execute function app.audit();
-
--- Analytics (cookieless: no IP, no user agent) ----------------------------
-
-create table if not exists public.analytics_events (
-  id         bigint generated always as identity primary key,
-  name       text not null,
-  path       text,
-  locale     text,
-  props      jsonb,
-  created_at timestamptz not null default now()
-);
-
-create index if not exists analytics_events_name_idx on public.analytics_events (name, created_at desc);
-
--- RLS ---------------------------------------------------------------------
-
-alter table public.audit_logs             enable row level security;
-alter table public.rate_limits            enable row level security;
-alter table public.notifications          enable row level security;
-alter table public.notification_templates enable row level security;
-alter table public.analytics_events       enable row level security;
+alter table public.audit_logs enable row level security;
 
 drop policy if exists audit_select on public.audit_logs;
 create policy audit_select on public.audit_logs
   for select to authenticated using (app.has_perm('audit.read'));
 -- No insert/update/delete policies: rows come only from app.audit().
-
--- rate_limits: no policies; only app.rate_limit_hit (service role) touches it.
-
-drop policy if exists notifications_all on public.notifications;
-create policy notifications_all on public.notifications
-  for all to authenticated
-  using (app.has_perm('settings.write'))
-  with check (app.has_perm('settings.write'));
-
-drop policy if exists notification_templates_all on public.notification_templates;
-create policy notification_templates_all on public.notification_templates
-  for all to authenticated
-  using (app.has_perm('settings.write'))
-  with check (app.has_perm('settings.write'));
-
-drop policy if exists analytics_select on public.analytics_events;
-create policy analytics_select on public.analytics_events
-  for select to authenticated using (app.has_perm('dashboard.read'));
--- Inserts come from the /api/events route with the service role.

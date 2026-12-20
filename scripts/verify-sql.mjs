@@ -9,16 +9,13 @@ import { join } from "node:path";
 
 import { PGlite } from "@electric-sql/pglite";
 import { citext } from "@electric-sql/pglite/contrib/citext";
-import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
-import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { unaccent } from "@electric-sql/pglite/contrib/unaccent";
 
 const dir = join(import.meta.dirname, "..", "supabase", "migrations");
 const files = readdirSync(dir)
   .filter((f) => f.endsWith(".sql"))
   .sort();
 
-const db = new PGlite({ extensions: { citext, pg_trgm, pgcrypto, unaccent } });
+const db = new PGlite({ extensions: { citext } });
 
 await db.exec(`
   create role anon nologin;
@@ -99,7 +96,7 @@ await check("roles seeded with the permission matrix", async () => {
   const r = await one(
     "select array_length(permissions, 1) n from roles where key = 'owner'",
   );
-  assert(r.n === 22, `owner has ${r.n} permissions`);
+  assert(r.n === 10, `owner has ${r.n} permissions`);
 });
 
 await check("new auth user gets a profile with no role", async () => {
@@ -144,8 +141,12 @@ await check("has_perm follows the role", async () => {
     "staff",
   );
   assert(
-    (await one("select app.has_perm('leads.read') v")).v === true,
-    "staff leads",
+    (await one("select app.has_perm('products.write') v")).v === true,
+    "staff can edit products",
+  );
+  assert(
+    (await one("select app.has_perm('records.delete') v")).v === false,
+    "staff cannot hard delete",
   );
 });
 
@@ -185,13 +186,7 @@ await check("deactivated owner loses permissions immediately", async () => {
 
 await check("anon reads nothing from protected tables", async () => {
   await as("anon");
-  for (const t of [
-    "profiles",
-    "roles",
-    "audit_logs",
-    "notifications",
-    "analytics_events",
-  ]) {
+  for (const t of ["profiles", "roles", "audit_logs"]) {
     const { n } = await one(`select count(*)::int n from ${t}`);
     assert(n === 0, `anon sees ${n} rows in ${t}`);
   }
@@ -211,30 +206,26 @@ await check("staff without audit.read cannot read the audit log", async () => {
   assert(n === 0, `staff sees ${n} audit rows`);
 });
 
-await check("rate_limit_hit allows max hits per window", async () => {
-  await as("service_role");
-  const hits = [];
-  for (let i = 0; i < 3; i += 1) {
-    hits.push(
-      (
-        await one(
-          "select app.rate_limit_hit('ip:test', 2, interval '10 minutes') v",
-        )
-      ).v,
-    );
-  }
-  assert(hits.join() === "true,true,false", hits.join());
-});
+await check(
+  "only v1 types exist (no payment, order or delivery enums)",
+  async () => {
+    const { types } = await one(`
+    select string_agg(typname, ',' order by typname) types from pg_type
+    where typnamespace = 'public'::regnamespace and typtype = 'e'`);
+    assert(types === "staff_role", types);
+  },
+);
 
-await check("anon and authenticated cannot call rate_limit_hit", async () => {
-  for (const role of ["anon", "authenticated"]) {
-    await as(role);
-    await expectError(
-      () => db.query("select app.rate_limit_hit('x', 1, interval '1 minute')"),
-      "42501",
-    );
-    await db.exec("reset role");
-  }
+await check("users who signed up earlier get a profile on rerun", async () => {
+  await db.exec("alter table auth.users disable trigger all");
+  await db.query(
+    "insert into auth.users (id, email) values ($1, 'late@example.test')",
+    ["00000000-0000-0000-0000-000000000003"],
+  );
+  await db.exec("alter table auth.users enable trigger all");
+  await db.exec(readFileSync(join(dir, files[1]), "utf8"));
+  const { n } = await one("select count(*)::int n from profiles");
+  assert(n === 3, `${n} profiles`);
 });
 
 await db.close();

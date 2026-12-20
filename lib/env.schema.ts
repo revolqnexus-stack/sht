@@ -33,7 +33,6 @@ export const clientSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: requiredUrl(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: required(),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: optional(),
-  NEXT_PUBLIC_RAZORPAY_KEY_ID: optional(),
   NEXT_PUBLIC_ANALYTICS_ENABLED: booleanFlag,
 });
 
@@ -46,9 +45,6 @@ export const serverOnlySchema = z.object({
   IP_HASH_SALT: z.preprocess(blankToUndefined, z.string().min(16).optional()),
   REVALIDATE_SECRET: optional(),
   CRON_SECRET: optional(),
-  RAZORPAY_KEY_ID: optional(),
-  RAZORPAY_KEY_SECRET: optional(),
-  RAZORPAY_WEBHOOK_SECRET: optional(),
   WHATSAPP_API_PROVIDER: optional(),
   WHATSAPP_API_KEY: optional(),
 });

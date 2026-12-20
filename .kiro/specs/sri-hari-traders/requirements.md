@@ -8,6 +8,8 @@ Sri Hari Traders is a book store, stationery shop, book and ink dealer, and scho
 2. A separate admin CRM at `/admin` for the owner and staff.
 3. Later, a login-only school portal at `/portal`.
 
+> **Scope decision (v1), from the client:** no online payments, no Razorpay, no cart or checkout, no order, delivery or inventory workflows. WhatsApp is the ordering channel; payment and fulfilment happen offline at the shop. v1 is the public catalogue (books, government publications, stationery, notebooks), the admin for products and images, WhatsApp CTAs, and basic enquiries if needed. Phase 3 below and the commerce parts of Phases 2 and 4 are parked, not planned. Each migration creates only what shipped code uses.
+
 This document covers **Phase 0 (Foundation)** and **Phase 1 (Public site v1 + Admin basics)** in full detail. Phases 2 to 4 are outlined at the end and will be detailed before they start.
 
 Acceptance criteria use EARS form (`WHEN / IF / WHILE ... THE SYSTEM SHALL ...`).
@@ -45,7 +47,7 @@ These are the only business facts the build may state. They are seeded into `sit
 | Hours | Mon to Sat 07:00–14:30 and 16:00–21:30; Sun 09:00–13:30 (IST) |
 | Google rating | 4.4 from 138 reviews. Shown as "4.4 on Google". Config value. |
 | Existing domain | sriharitraders.com |
-| Payments | Cash in store; UPI and other methods online via Razorpay |
+| Payments | Offline only: paid at the shop. No online payment in v1. |
 | Retail lines | Competitive exam books, school and college textbooks, English and grammar books, novels, notebooks, general stationery |
 | B2B | Transport and supply of books to schools; publisher textbooks class by class; government textbooks |
 | Differentiator | Custom notebooks for schools (logo, size, ruling, cover) |
@@ -373,7 +375,7 @@ Sections in order: Hero with two doors → Kit finder → Trust strip → Custom
 - **R33 SEO:** class-wise and location landing pages generated from live kits and data (e.g. "Class 10 books Proddatur").
 - **Exit:** an admin builds and verifies a kit for a school/class, sets it Live, and it appears in the finder and via its deep link.
 
-### Phase 3: Commerce
+### Phase 3: Commerce (parked, out of v1 scope)
 - **R34 Catalogue search and filters:** Postgres FTS + pg_trgm (title, author, ISBN, publisher, Telugu), typo tolerance, facets, sort.
 - **R35 Cart and checkout:** guest checkout, address, delivery vs pickup, Razorpay (UPI, cards, netbanking), server-created orders, signature-verified idempotent webhooks (`payment.captured`, `payment.failed`), confirmation page, email + WhatsApp link.
 - **R36 Orders:** statuses Placed → Confirmed → Packed → Out for delivery → Delivered / Cancelled; invoice, delivery challan, packing slip PDFs with GST placeholders; assign delivery person; convert lead to order.

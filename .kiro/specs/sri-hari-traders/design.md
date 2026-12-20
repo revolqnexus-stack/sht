@@ -195,6 +195,9 @@ Conventions: `id uuid pk default gen_random_uuid()`, `created_at timestamptz def
 
 ### 6.1 Enums
 
+> v1 scope: only `staff_role` (owner, manager, staff) exists in migration 0001. `publish_status` arrives with the catalogue migration, lead enums only if enquiries are built. Payment, order, delivery and stock enums below are parked with Phase 3.
+
+
 ```sql
 create type staff_role        as enum ('owner','manager','staff','delivery');
 create type publish_status    as enum ('draft','published','archived');

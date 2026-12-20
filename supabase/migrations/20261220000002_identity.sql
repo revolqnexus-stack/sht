@@ -28,26 +28,19 @@ drop trigger if exists set_updated_at on public.roles;
 create trigger set_updated_at before update on public.roles
   for each row execute function app.set_updated_at();
 
--- Permission matrix (design §6.3). Mirrored in lib/auth/permissions.ts for UI
--- gating only; this table is authoritative.
+-- Permission matrix (v1). Mirrored in lib/auth/permissions.ts for UI gating
+-- only; this table is authoritative. Permissions for future features (leads,
+-- orders) are added in the migration that creates their tables.
 insert into public.roles (key, label, permissions) values
   ('owner', 'Owner', array[
-    'dashboard.read','products.read','products.write','costs.read','prices.bulk',
-    'catalog_meta.write','leads.read','leads.write','content.write','settings.write',
-    'notebook_options.write','users.manage','roles.manage','audit.read','records.delete',
-    'kits.write','schools.write','orders.read','orders.write','ledger.read','ledger.write',
-    'reports.read']),
+    'dashboard.read', 'products.read', 'products.write', 'records.delete',
+    'catalog_meta.write', 'content.write', 'settings.write',
+    'users.manage', 'roles.manage', 'audit.read']),
   ('manager', 'Manager', array[
-    'dashboard.read','products.read','products.write','costs.read',
-    'catalog_meta.write','leads.read','leads.write','content.write','settings.write',
-    'notebook_options.write','audit.read',
-    'kits.write','schools.write','orders.read','orders.write','ledger.read','ledger.write',
-    'reports.read']),
+    'dashboard.read', 'products.read', 'products.write',
+    'catalog_meta.write', 'content.write', 'settings.write', 'audit.read']),
   ('staff', 'Staff', array[
-    'dashboard.read','products.read','products.write','leads.read','leads.write',
-    'kits.write','schools.write','orders.read','orders.write']),
-  -- Delivery: order access is narrowed to assigned orders by Phase 3 policies.
-  ('delivery', 'Delivery', array['dashboard.read','orders.read','orders.write'])
+    'dashboard.read', 'products.read', 'products.write'])
 on conflict (key) do update
   set label = excluded.label, permissions = excluded.permissions;
 
@@ -137,6 +130,12 @@ $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function app.handle_new_user();
+
+-- Users who signed up before this migration ran.
+insert into public.profiles (id, email, full_name, phone)
+select u.id, u.email, u.raw_user_meta_data ->> 'full_name', u.phone
+from auth.users u
+on conflict (id) do nothing;
 
 -- Users may edit their own name and phone, but never their own role or
 -- active flag. Only users.manage (or the service role / SQL editor) can.

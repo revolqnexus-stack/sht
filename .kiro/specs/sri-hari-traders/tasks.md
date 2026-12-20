@@ -306,7 +306,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
 - [ ] 2.6 Home kit-finder section on real data; class/location landing pages; sitemap entries
 - [ ] 2.7 Playwright: kit finder flow; Phase 2 gate
 
-## Phase 3: Commerce (outline)
+## Phase 3: Commerce (parked, out of v1 scope; see requirements.md scope decision)
 
 - [ ] 3.1 Search: `search_products` RPC (FTS + trigram + filters + sort), instant search UI, filters and facets on `/shop`
 - [ ] 3.2 Migrations: customers, orders, order_items, order_status_events, payments, invoices, deliveries, suppliers, purchase_entries
