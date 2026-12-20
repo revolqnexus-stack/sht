@@ -57,6 +57,19 @@ ESLint enforces:
 - Public site code (`app/[locale]/**`, `components/site/**`, `components/motion/**`) may not import `components/admin`.
 - Components and client-only code (`*.client.ts(x)`) may not import `lib/supabase/service` (service role) or `lib/env` (server env). `lib/env` also imports `server-only`, so a client import fails the build; `lib/supabase/service` will do the same when it lands (task 0.9).
 
+## Database (Supabase)
+
+Hosted project `syxkntdhkajoprrlqbkv` (no local Docker). Schema changes live in `supabase/migrations`.
+
+- `pnpm db:verify` applies every migration twice to an in-memory Postgres (PGlite) and checks RLS, triggers and helpers. Run it after any SQL change.
+- `pnpm db:sql` rebuilds `supabase/sql-editor/phase-0.sql`, the paste-ready file for the Supabase SQL editor.
+- `pnpm db:types` generates `lib/supabase/database.types.ts` (needs `pnpm exec supabase login` once, outside Kiro's sandbox).
+- First owner: sign up, then run `update public.profiles set role = 'owner' where email = '<your email>';` in the SQL editor.
+
+## Deployment (Vercel)
+
+Import the GitHub repo, framework Next.js, no build overrides. Set these environment variables for Production and Preview: `NEXT_PUBLIC_SITE_URL` (the deployed origin), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (mark sensitive), `SUPABASE_PROJECT_REF`, `IP_HASH_SALT`, `REVALIDATE_SECRET`, `CRON_SECRET`. Values are in your `.env.local`.
+
 ## Environment
 
 `lib/env.ts` (server) and `lib/env.client.ts` (browser) validate variables with zod when first imported and list every missing or invalid name. See `.env.example`.
