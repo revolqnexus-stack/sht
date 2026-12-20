@@ -1,5 +1,5 @@
 /**
- * Colour tokens (R2.1, design §4). Source of truth for app/globals.css; a unit
+ * Colour tokens (R2.1, design §4). Source of truth for app/[locale]/globals.css; a unit
  * test checks the CSS matches these values and that every pair below meets its
  * WCAG contrast minimum.
  */

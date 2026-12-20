@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Telugu web font. Not managed by next/font; see TELUGU_FONT_URL in lib/fonts.ts. */
+@font-face {
+  font-family: "Noto Sans Telugu Web";
+  src: url("/fonts/noto-sans-telugu-5.3.1.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
+}
+
 /*
  * Design tokens (R2, design §4). Colour values must match
  * lib/design/tokens.ts; tests/unit/design-tokens.test.ts enforces it.
@@ -47,6 +58,7 @@
     var(--font-inter), system-ui, sans-serif;
   --font-body-stack:
     var(--font-inter-ext), var(--font-inter), system-ui, sans-serif;
+  --font-noto-telugu: "Noto Sans Telugu Web";
   --font-telugu-stack: var(--font-noto-telugu), var(--font-body-stack);
   --font-hand-stack: var(--font-caveat), cursive;
 }
@@ -156,6 +168,26 @@
   ::selection {
     background-color: var(--highlight);
     color: var(--ink-deep);
+  }
+}
+
+/* Header scroll progress (R4.4). CSS scroll-driven animation where supported;
+   components/site/scroll-progress.tsx sets the transform elsewhere. */
+.scroll-progress {
+  height: 3px;
+  background-color: var(--highlight);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
   }
 }
 

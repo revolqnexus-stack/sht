@@ -6,7 +6,10 @@ import { describe, expect, it } from "vitest";
 import { contrastRatio } from "@/lib/design/contrast";
 import { colors, contrastPairs, neutral } from "@/lib/design/tokens";
 
-const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
+const css = readFileSync(
+  join(process.cwd(), "app/[locale]/globals.css"),
+  "utf8",
+);
 
 function cssVar(name: string): string | undefined {
   const match = new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})\\s*;`).exec(css);

@@ -6,7 +6,7 @@
   "a11y": {
     "skipToContent": "Skip to content",
     "mainNav": "Main",
-    "scrollProgress": "Reading progress"
+    "quickActions": "Quick actions"
   },
   "nav": {
     "home": "Home",

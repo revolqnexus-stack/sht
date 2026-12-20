@@ -63,9 +63,13 @@ ESLint enforces:
 
 ## Design tokens and fonts
 
-- Colour tokens are CSS variables in `app/globals.css`, mapped to Tailwind with `@theme`. `lib/design/tokens.ts` holds the same values; a unit test checks that they match and that every text/background pair meets WCAG AA.
-- Fonts are self-hosted from Fontsource (OFL-1.1, licences in `app/fonts/`). Builds never contact Google Fonts. After bumping a `@fontsource` package, run `pnpm fonts:sync` and commit `app/fonts`.
-- Only Inter and Poppins (Latin) are preloaded. The Latin Extended subset (needed for ₹), Telugu and Caveat use `unicode-range`, so a browser downloads them only when a page contains those characters.
+- Colour tokens are CSS variables in `app/[locale]/globals.css`, mapped to Tailwind with `@theme`. `lib/design/tokens.ts` holds the same values; a unit test checks that they match and that every text/background pair meets WCAG AA.
+- Fonts are self-hosted from Fontsource (OFL-1.1, licences next to the files). Builds never contact Google Fonts. After bumping a `@fontsource` package, run `pnpm fonts:sync` and commit `app/fonts` and `public/fonts`.
+- Inter and Poppins (Latin) are preloaded on every page. Telugu (`public/fonts`, plain `@font-face`) is preloaded on `/te` pages only, because next/font cannot preload per locale. The Latin Extended subset (needed for ₹) and Caveat load only when a page uses them (`unicode-range`).
+
+## Known Next.js issue
+
+`notFound()` in a page returns status 404 with `noindex`, but the server HTML is an empty `__next_error__` shell and the localized not-found page renders only after JavaScript loads ([vercel/next.js#100596](https://github.com/vercel/next.js/issues/100596)). Revisit when Next.js ships a fix.
 
 ## Known limits inside Kiro's command sandbox
 

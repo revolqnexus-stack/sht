@@ -2,7 +2,7 @@
   "_about": "Telugu strings drafted by the build team (A3). A native speaker reviews each key, then removes it from needs_review. A unit test keeps this list in sync with te.json.",
   "needs_review": [
     "a11y.mainNav",
-    "a11y.scrollProgress",
+    "a11y.quickActions",
     "a11y.skipToContent",
     "error.retry",
     "error.title",

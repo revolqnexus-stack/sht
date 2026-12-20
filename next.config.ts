@@ -1,7 +1,10 @@
+import createNextIntlPlugin from "next-intl/plugin";
+
 import type { NextConfig } from "next";
 
+const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -12,6 +15,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    return [
+      {
+        // Font files in public/ carry their version in the name.
+        source: "/fonts/:file*.woff2",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

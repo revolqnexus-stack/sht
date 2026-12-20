@@ -66,24 +66,12 @@ export const interExt = localFont({
 });
 
 /**
- * Telugu. Not preloaded from this module, because next/font preloads per
- * importing layout, not per locale. Task 0.6 adds a `te`-only preload link.
+ * Telugu (R2.4). Declared with a plain @font-face in app/globals.css and
+ * served from public/fonts, because next/font preloads per importing layout
+ * and cannot limit the preload to the te locale. The te layout preloads this
+ * URL. The version in the file name allows immutable caching (next.config.ts).
  */
-export const notoSansTelugu = localFont({
-  src: "../app/fonts/noto-sans-telugu-telugu-wght-normal.woff2",
-  weight: "100 900",
-  variable: "--font-noto-telugu",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-  declarations: [
-    {
-      prop: "unicode-range",
-      value:
-        "U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC",
-    },
-  ],
-});
+export const TELUGU_FONT_URL = "/fonts/noto-sans-telugu-5.3.1.woff2";
 
 /** Handwritten accents only. Never preloaded. */
 export const caveat = localFont({
@@ -95,13 +83,6 @@ export const caveat = localFont({
 });
 
 /** All font CSS variables, for the <html> className. */
-export const fontVariables = [
-  poppins,
-  poppinsExt,
-  inter,
-  interExt,
-  notoSansTelugu,
-  caveat,
-]
+export const fontVariables = [poppins, poppinsExt, inter, interExt, caveat]
   .map((font) => font.variable)
   .join(" ");

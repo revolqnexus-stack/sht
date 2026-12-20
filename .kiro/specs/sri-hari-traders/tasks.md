@@ -44,7 +44,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - `LanguageToggle` (same path, cookie, `language_switched` event stub)
   - _Requirements: R3.1–R3.6_
 
-- [ ] 0.6 Layout shell
+- [x] 0.6 Layout shell
   - `app/[locale]/layout.tsx` (html lang, fonts, provider) and `(site)/layout.tsx`
   - Header (logo wordmark placeholder, nav, search entry, toggle, WhatsApp button), scroll progress bar (CSS `animation-timeline: scroll()` with JS fallback), skip link
   - Mobile sticky bottom bar (Call, WhatsApp, Find My Kit) with safe-area insets

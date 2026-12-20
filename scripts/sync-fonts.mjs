@@ -22,13 +22,30 @@ const files = {
     "inter-latin-wght-normal.woff2",
     "inter-latin-ext-wght-normal.woff2",
   ],
-  "@fontsource-variable/noto-sans-telugu": [
-    "noto-sans-telugu-telugu-wght-normal.woff2",
-  ],
   "@fontsource-variable/caveat": ["caveat-latin-wght-normal.woff2"],
 };
 
 mkdirSync(outDir, { recursive: true });
+
+// Telugu is served from public/ with the package version in the file name,
+// so it can be cached as immutable and preloaded only on /te pages
+// (next/font cannot preload per locale). See lib/fonts.ts.
+{
+  const pkg = "@fontsource-variable/noto-sans-telugu";
+  const pkgDir = dirname(require.resolve(`${pkg}/package.json`));
+  const { version } = require(`${pkg}/package.json`);
+  const publicDir = join(root, "public", "fonts");
+  mkdirSync(publicDir, { recursive: true });
+  copyFileSync(
+    join(pkgDir, "files", "noto-sans-telugu-telugu-wght-normal.woff2"),
+    join(publicDir, `noto-sans-telugu-${version}.woff2`),
+  );
+  copyFileSync(
+    join(pkgDir, "LICENSE"),
+    join(publicDir, "LICENSE-noto-sans-telugu.txt"),
+  );
+  console.log(`copied Telugu font ${version} to public/fonts`);
+}
 
 for (const [pkg, names] of Object.entries(files)) {
   const pkgDir = dirname(require.resolve(`${pkg}/package.json`));
