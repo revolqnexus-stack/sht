@@ -18,17 +18,17 @@ pnpm dev
 
 ## Scripts
 
-| Script                    | Purpose                                                                              |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| `dev` / `build` / `start` | Next.js                                                                              |
-| `lint` / `lint:fix`       | ESLint                                                                               |
-| `format` / `format:check` | Prettier (with Tailwind class sorting)                                               |
-| `typecheck`               | `next typegen` then `tsc --noEmit` (route types such as `LayoutProps` are generated) |
-| `test`                    | Vitest (task 0.3)                                                                    |
-| `test:e2e`                | Playwright (task 0.3)                                                                |
-| `lhci`                    | Lighthouse CI (task 0.12)                                                            |
-| `db:types` / `db:reset`   | Supabase types and reset (task 0.8)                                                  |
-| `content:check`           | Lists published `TODO_CONTENT` records (Phase 1, A9)                                 |
+| Script                    | Purpose                                                                                                                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dev` / `build` / `start` | Next.js                                                                                                                                                                                      |
+| `lint` / `lint:fix`       | ESLint                                                                                                                                                                                       |
+| `format` / `format:check` | Prettier (with Tailwind class sorting)                                                                                                                                                       |
+| `typecheck`               | `next typegen` then `tsc --noEmit` (route types such as `LayoutProps` are generated)                                                                                                         |
+| `test` / `test:watch`     | Vitest. `unit` project: node, `tests/unit/**/*.test.ts`. `components` project: jsdom, `*.test.tsx`                                                                                           |
+| `test:e2e`                | Playwright on a production build at port 3100, mobile and desktop Chromium, with axe checks. Set `E2E_BASE_URL` to test a running server. First run: `pnpm exec playwright install chromium` |
+| `lhci`                    | Lighthouse CI (task 0.12)                                                                                                                                                                    |
+| `db:types` / `db:reset`   | Supabase types and reset (task 0.8)                                                                                                                                                          |
+| `content:check`           | Lists published `TODO_CONTENT` records (Phase 1, A9)                                                                                                                                         |
 
 Scripts marked with a task number print a placeholder until that task lands.
 
@@ -55,8 +55,13 @@ Recorded at install time, 2026-12-20.
 ESLint enforces:
 
 - Public site code (`app/[locale]/**`, `components/site/**`, `components/motion/**`) may not import `components/admin`.
-- Components and client-only code may not import `lib/supabase/service` (service role). The module also imports `server-only`, so a client import fails the build.
+- Components and client-only code (`*.client.ts(x)`) may not import `lib/supabase/service` (service role) or `lib/env` (server env). `lib/env` also imports `server-only`, so a client import fails the build; `lib/supabase/service` will do the same when it lands (task 0.9).
 
-## Known local issue: Kiro sandbox and Turbopack fonts
+## Environment
 
-Inside Kiro's command sandbox, `next build` (Turbopack) cannot fetch Google Fonts even though Node and curl can. `next build --webpack` works. The default Turbopack build has not yet been verified outside the sandbox; CI (task 0.12) will confirm it.
+`lib/env.ts` (server) and `lib/env.client.ts` (browser) validate variables with zod when first imported and list every missing or invalid name. See `.env.example`.
+
+## Known limits inside Kiro's command sandbox
+
+- Chromium cannot start inside the sandbox (macOS denies its Mach port lookups), so `pnpm test:e2e` must run in your own terminal or in CI.
+- The sandbox cannot write to `~/Library/Caches`. To install Playwright browsers from inside it, use `PLAYWRIGHT_BROWSERS_PATH=0 pnpm exec playwright install chromium` and run tests with the same variable.

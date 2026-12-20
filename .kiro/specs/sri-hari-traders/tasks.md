@@ -25,7 +25,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - Unit test: missing required var throws a readable error
   - _Requirements: R1.6, R1.7_
 
-- [ ] 0.3 Test harness
+- [x] 0.3 Test harness
   - Vitest (+ jsdom project for components), fast-check, Testing Library
   - Playwright config (mobile Chromium + desktop), `@axe-core/playwright`, a smoke test hitting `/`
   - _Requirements: R1.4, R29_
