@@ -11,7 +11,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
 
 ## Phase 0: Foundation
 
-- [ ] 0.1 Initialise repository and tooling
+- [x] 0.1 Initialise repository and tooling
   - `git init`, `.gitignore`, `.editorconfig`, `.nvmrc` (Node 24), `packageManager` pnpm
   - Scaffold Next.js (App Router, TS, Tailwind, ESLint, no `src/`), confirm versions and record them in README (A18, A19)
   - `tsconfig` strict + `noUncheckedIndexedAccess`; path alias `@/*`
