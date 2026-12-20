@@ -8,7 +8,7 @@ import { shopWhatsApp } from "./shared";
 import { ARROW, RunningHead, Stamp, WhatsAppButton } from "../../ui";
 
 /** For schools in three steps (R8.6), written on the held-up sheet. */
-export async function Schools({ number = "03" }: { number?: string }) {
+export async function Schools({ number = "04" }: { number?: string }) {
   const t = await getTranslations("home.schools");
   const wa = await getTranslations("whatsapp");
   const paper = stickers["paper-held"];
@@ -18,11 +18,11 @@ export async function Schools({ number = "03" }: { number?: string }) {
     <section
       id="schools"
       aria-labelledby="schools-title"
-      className="relative scroll-mt-28 overflow-x-clip py-24 md:py-32"
+      className="relative scroll-mt-28 overflow-x-clip py-16 md:py-24"
     >
       <div className="shell">
         <RunningHead number={number} title={t("kicker")} aside={t("aside")} />
-        <div className="mt-16 grid items-center gap-16 lg:grid-cols-12">
+        <div className="mt-10 grid items-center gap-16 lg:grid-cols-12">
           <div
             className="relative mx-auto w-full max-w-[520px] lg:order-2 lg:col-span-6 lg:col-start-7"
             data-reveal

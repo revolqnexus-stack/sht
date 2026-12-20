@@ -25,7 +25,7 @@ export async function LegalPage({
         title={t("title")}
         sub={legal("updated", { date: "20 Dec 2026" })}
       />
-      <section className="pb-28">
+      <section className="pb-16 md:pb-20">
         <div className="shell">
           <div className="rule" />
           <div className="mx-auto mt-14 flex max-w-[640px] flex-col gap-6">

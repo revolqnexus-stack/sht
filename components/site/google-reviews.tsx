@@ -1,15 +1,15 @@
 import { getTranslations } from "next-intl/server";
 
 import { business, directionsUrl } from "@/lib/config/business";
-import { reviews } from "@/lib/config/reviews";
+import { reviews, type Review } from "@/lib/config/reviews";
 
 import { ReviewCarousel } from "./review-carousel.client";
 import { Sticker } from "./sticker";
 import { ARROW, RunningHead } from "./ui";
 
-function GoogleG() {
+function GoogleG({ className = "size-6" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
       <path
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
         fill="#4285F4"
@@ -59,18 +59,32 @@ export function Stars({
 }
 
 /**
- * Google reviews, set like a review column in a magazine: a large serif
- * figure, brass stars and the count from the brief. Review cards appear only
- * once real reviews are added to lib/config/reviews.ts (A8).
+ * Google reviews: the rating panel and a review carousel. Real reviews come
+ * from lib/config/reviews.ts (A8: none are invented). Outside production the
+ * carousel shows clearly marked TODO_CONTENT cards so the layout can be
+ * reviewed; in production it hides until real reviews are added.
  */
 export async function GoogleReviews({ number = "05" }: { number?: string }) {
   const t = await getTranslations("reviews");
   const { value, count } = business.googleRating;
+  // Vercel production only; local builds and previews show the placeholders.
+  const isProduction = process.env.VERCEL_ENV === "production";
+  const shown: Review[] =
+    reviews.length > 0
+      ? reviews
+      : isProduction
+        ? []
+        : Array.from({ length: 5 }, () => ({
+            author: "TODO_CONTENT",
+            rating: 5 as const,
+            date: "—",
+            text: t("placeholder"),
+          }));
 
   return (
     <section
       aria-labelledby="reviews-title"
-      className="relative overflow-x-clip bg-ivory-2/70 py-24 md:py-32"
+      className="relative overflow-x-clip bg-ivory-2/70 py-16 md:py-24"
     >
       <div className="shell">
         <RunningHead
@@ -80,65 +94,70 @@ export async function GoogleReviews({ number = "05" }: { number?: string }) {
           aside="Google"
         />
         <div
-          className="mt-16 grid items-center gap-12 lg:grid-cols-12"
+          className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center"
           data-reveal
         >
-          <div className="relative lg:col-span-5">
-            <p className="flex items-end gap-6">
-              <span className="font-serif text-[7rem] leading-[0.8] tracking-[-0.05em] text-forest md:text-[10rem]">
-                <span data-count={value} data-decimals="1">
-                  {value.toFixed(1)}
+          <div className="flex flex-wrap items-end gap-x-8 gap-y-4 lg:col-span-7">
+            <span className="font-serif text-[6.5rem] leading-[0.8] tracking-[-0.05em] text-forest md:text-[9rem]">
+              <span data-count={value} data-decimals="1">
+                {value.toFixed(1)}
+              </span>
+            </span>
+            <span className="mb-1 flex flex-col gap-3">
+              <Stars rating={value} />
+              <span className="flex items-center gap-2">
+                <GoogleG className="size-5" />
+                <span className="title-2 text-charcoal">
+                  {t("count", { count })}
                 </span>
               </span>
-              <span className="mb-2 flex flex-col gap-3">
-                <Stars rating={value} />
-                <span className="annot text-muted">{t("outOf")}</span>
-              </span>
-            </p>
-            <p className="mt-8 flex items-center gap-3">
-              <GoogleG />
-              <span className="title-1 text-charcoal">
-                {t("count", { count })}
-              </span>
-            </p>
-            <Sticker
-              name="thumbs-up"
-              width={120}
-              rotate={8}
-              depth={0.6}
-              drag
-              className="-top-16 right-0 hidden lg:block"
-            />
+            </span>
           </div>
-
-          <div className="lg:col-span-6 lg:col-start-7">
-            {reviews.length > 0 ? (
-              <ReviewCarousel
-                reviews={reviews}
-                labels={{
-                  prev: t("prev"),
-                  next: t("next"),
-                  goTo: t.raw("goTo") as string,
-                }}
-              />
-            ) : (
-              <blockquote className="border-l border-brass pl-8">
-                <p className="heading-3 text-forest">{t("pull")}</p>
-                <footer className="mt-6 annot text-muted">
-                  {t("pullNote")}
-                </footer>
-              </blockquote>
-            )}
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <a
               href={directionsUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-line mt-10 button-md"
+              className="btn btn-forest button-md"
             >
               {t("viewAll")}
               {ARROW}
             </a>
+            <a
+              href={directionsUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-line button-md"
+            >
+              {t("write")}
+            </a>
           </div>
+        </div>
+
+        <div className="relative mt-12" data-reveal>
+          {shown.length > 0 ? (
+            <ReviewCarousel
+              reviews={shown}
+              labels={{
+                prev: t("prev"),
+                next: t("next"),
+                goTo: t.raw("goTo") as string,
+              }}
+            />
+          ) : (
+            <blockquote className="max-w-[720px] border-l border-brass pl-8">
+              <p className="heading-3 text-forest">{t("pull")}</p>
+              <footer className="mt-5 annot text-muted">{t("pullNote")}</footer>
+            </blockquote>
+          )}
+          <Sticker
+            name="thumbs-up"
+            width={110}
+            rotate={10}
+            depth={0.6}
+            drag
+            className="-top-24 right-2 hidden lg:block"
+          />
         </div>
       </div>
     </section>

@@ -48,7 +48,7 @@ export function StickerFx() {
       { rootMargin: "0px 0px -12% 0px" },
     );
     document
-      .querySelectorAll("[data-reveal]")
+      .querySelectorAll("[data-reveal], [data-stagger], [data-fill]")
       .forEach((el) => reveal.observe(el));
     cleanups.push(() => reveal.disconnect());
 

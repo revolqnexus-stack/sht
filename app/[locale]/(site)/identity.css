@@ -608,6 +608,52 @@
   transform: rotate(0deg);
 }
 
+/* Reverse marquee for the second publishers row. */
+.marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 60s;
+}
+
+/* Cards with a cutout that lifts on hover. */
+.step-card,
+.review-card {
+  transition:
+    transform 600ms var(--ease),
+    box-shadow 600ms var(--ease),
+    border-color 600ms var(--ease);
+}
+.step-card:hover,
+.review-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(41 41 37 / 0.22);
+  box-shadow: 0 24px 40px -24px rgb(41 41 37 / 0.35);
+}
+
+/* Form fields: brass caret, comfortable tap targets. */
+.field {
+  min-height: 48px;
+  caret-color: var(--brass);
+}
+
+/* Footer: outlined banner text and a wordmark that fills with ivory on hover. */
+.footer-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(173 149 106 / 0.55);
+}
+.footer-wordmark {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(244 240 230 / 0.6);
+  background: linear-gradient(var(--ivory), var(--ivory)) left / 0% 100%
+    no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 900ms var(--ease);
+}
+.footer-wordmark:hover,
+.fx .footer-wordmark.is-in {
+  background-size: 100% 100%;
+}
+
 /* ── Scroll reveals and word ink, only once JS is running ───────────────── */
 .fx [data-reveal] {
   opacity: 0;
@@ -620,6 +666,47 @@
   opacity: 1;
   transform: none;
 }
+/* Children of [data-stagger] rise one after another. */
+.fx [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
+}
+.fx [data-stagger].is-in > * {
+  opacity: 1;
+  transform: none;
+}
+.fx [data-stagger].is-in > :nth-child(2) {
+  transition-delay: 90ms;
+}
+.fx [data-stagger].is-in > :nth-child(3) {
+  transition-delay: 180ms;
+}
+.fx [data-stagger].is-in > :nth-child(4) {
+  transition-delay: 270ms;
+}
+.fx [data-stagger].is-in > :nth-child(5) {
+  transition-delay: 360ms;
+}
+.fx [data-stagger].is-in > :nth-child(6) {
+  transition-delay: 450ms;
+}
+
+/* Photographs wipe in from the bottom when their section reveals. */
+.fx [data-reveal] .print-img img {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.08);
+  transition:
+    clip-path 1100ms var(--ease) 150ms,
+    transform 1400ms var(--ease) 150ms;
+}
+.fx [data-reveal].is-in .print-img img {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
 .fx [data-words] .word {
   opacity: 0.22;
   transition: opacity 600ms var(--ease);
@@ -643,8 +730,16 @@
   .underline-drawn path {
     animation: none;
   }
+  .fx [data-stagger] > *,
+  .fx [data-reveal] .print-img img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
   .sticker,
   .print,
+  .step-card,
+  .review-card,
   .site-nav,
   .drawer-item,
   .lift,

@@ -19,7 +19,7 @@ const SHELVES: { key: string; photo: PhotoName; rotate: number }[] = [
  * Categories (R8.8): the retail lines from the brief, as a catalogue plate.
  * Each entry opens WhatsApp with the category prefilled.
  */
-export async function Shelves() {
+export async function Shelves({ number = "02" }: { number?: string }) {
   const t = await getTranslations("home.shelves");
   const shop = await getTranslations("shop");
   const locale = (await getLocale()) as AppLocale;
@@ -27,12 +27,12 @@ export async function Shelves() {
   return (
     <section
       aria-labelledby="shelves-title"
-      className="relative overflow-x-clip pb-28"
+      className="relative overflow-x-clip pb-16 md:pb-20"
     >
       <div className="shell">
-        <RunningHead number="04" title={t("kicker")} aside={t("aside")} />
+        <RunningHead number={number} title={t("kicker")} aside={t("aside")} />
         <div
-          className="mt-16 flex flex-wrap items-end justify-between gap-6"
+          className="mt-10 flex flex-wrap items-end justify-between gap-6"
           data-reveal
         >
           <h2
@@ -44,7 +44,7 @@ export async function Shelves() {
           <p className="max-w-[300px] body-6 text-muted">{t("note")}</p>
         </div>
 
-        <ul className="mt-16 grid grid-cols-2 gap-x-5 gap-y-14 md:grid-cols-3 md:gap-x-10 md:gap-y-20">
+        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-14 md:grid-cols-3 md:gap-x-10 md:gap-y-20">
           {SHELVES.map(({ key, photo, rotate }, i) => (
             <li
               key={key}

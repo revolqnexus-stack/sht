@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { EnquirySection } from "@/components/site/enquiry-section";
 import { GoogleReviews } from "@/components/site/google-reviews";
 import {
   Entry,
@@ -67,9 +68,11 @@ export default async function SchoolsPage() {
 
       <Schools number="02.2" />
 
+      <EnquirySection number="02.3" defaultWho="school" />
+
       <PageSection
         id="schools-faq"
-        number="02.3"
+        number="02.4"
         title={c("faqTitle")}
         tone="card"
       >
@@ -81,7 +84,7 @@ export default async function SchoolsPage() {
         />
       </PageSection>
 
-      <GoogleReviews number="02.4" />
+      <GoogleReviews number="02.5" />
     </>
   );
 }

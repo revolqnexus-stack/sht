@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { EnquirySection } from "@/components/site/enquiry-section";
 import { GoogleReviews } from "@/components/site/google-reviews";
 import { PhoneIcon, WhatsAppIcon } from "@/components/site/icons";
 import { Faq, PageHero, PageSection } from "@/components/site/page-parts";
@@ -74,11 +75,13 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <Visit number="07.1" />
+      <EnquirySection number="07.1" />
+
+      <Visit number="07.2" />
 
       <PageSection
         id="contact-faq"
-        number="07.2"
+        number="07.3"
         title={c("faqTitle")}
         tone="card"
       >
@@ -90,7 +93,7 @@ export default async function ContactPage() {
         />
       </PageSection>
 
-      <GoogleReviews number="07.3" />
+      <GoogleReviews number="07.4" />
     </>
   );
 }

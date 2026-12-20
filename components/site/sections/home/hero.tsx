@@ -19,7 +19,7 @@ export async function Hero() {
   const { value, count } = business.googleRating;
 
   return (
-    <section className="relative overflow-x-clip pt-32 pb-20 md:pt-40 md:pb-28">
+    <section className="relative overflow-x-clip pt-32 pb-20 md:pt-40 md:pb-16 md:pb-20">
       <div className="shell grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-10">
         {/* Text column */}
         <div className="relative z-10 lg:col-span-7">

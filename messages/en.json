@@ -50,7 +50,11 @@
     "call": "Call the shop",
     "explore": "Explore",
     "comeBy": "Come by",
-    "sayHello": "Say hello"
+    "sayHello": "Say hello",
+    "openNow": "Right now",
+    "top": "Back to top",
+    "marquee": "Books · Publications · Stationery",
+    "enquire": "Send an enquiry"
   },
   "hours": {
     "open": "Open now",
@@ -185,7 +189,53 @@
       "aside": "Opposite Venkateswara Theatre",
       "note": "see you at the counter"
     },
-    "taglineSign": "Sri Hari Traders · Proddatur"
+    "taglineSign": "Sri Hari Traders · Proddatur",
+    "stats": {
+      "title": "At a glance",
+      "rating": "Google rating",
+      "reviews": "Google reviews",
+      "days": "Days open a week",
+      "publishers": "Publishers on our booklists"
+    },
+    "pubs": {
+      "kicker": "Publishers",
+      "aside": "Names only, no partnership implied",
+      "title": "Textbooks from the publishers your school uses",
+      "note": "Availability is confirmed title by title. Ask us on WhatsApp.",
+      "all": "See all publishers"
+    },
+    "order": {
+      "kicker": "How ordering works",
+      "aside": "No online payment",
+      "title": "Order on WhatsApp in three steps",
+      "s1": "Send the list",
+      "s1Body": "A book title, the class, or a photo of the school booklist.",
+      "s2": "We confirm price and stock",
+      "s2Body": "We reply with what is available and the total, before you pay anything.",
+      "s3": "Collect or get it delivered",
+      "s3Body": "Pay at the shop. We deliver to schools and homes."
+    },
+    "form": {
+      "kicker": "Send an enquiry",
+      "aside": "Replies on WhatsApp",
+      "title": "Tell us what you need.",
+      "body": "Fill this in and WhatsApp opens with your message ready to send. Nothing is stored on this website.",
+      "or": "Or call"
+    },
+    "faq": {
+      "kicker": "Questions",
+      "title": "Before you visit",
+      "q1": "Can I order on WhatsApp?",
+      "a1": "Yes. Send the title, the class or a photo of the booklist and we will confirm the price and availability.",
+      "q2": "Can I pay online?",
+      "a2": "Not on this website. Payment is made at the shop.",
+      "q3": "Do you deliver?",
+      "a3": "Yes, to schools and homes.",
+      "q4": "Do you make notebooks with a school logo?",
+      "a4": "Yes. Schools choose the size, ruling and cover, and add their logo.",
+      "q5": "When are you open?",
+      "a5": "Monday to Saturday 7:00 am to 2:30 pm and 4:00 pm to 9:30 pm. Sunday 9:00 am to 1:30 pm."
+    }
   },
   "whatsapp": {
     "kitEnquiry": "Hello Sri Hari Traders, I am looking for the book kit for my child. School: , Class: ",
@@ -203,7 +253,8 @@
     "next": "Next review",
     "goTo": "Show review {n}",
     "pull": "Read what our customers say, in their own words, on Google.",
-    "pullNote": "Reviews from the shop’s Google listing"
+    "pullNote": "Reviews from the shop’s Google listing",
+    "placeholder": "TODO_CONTENT: paste a real Google review into lib/config/reviews.ts. Placeholders show only outside production."
   },
   "pageCommon": {
     "askWhatsApp": "Ask on WhatsApp",
@@ -326,12 +377,14 @@
     "eyebrow": "Publishers",
     "title": "Publishers",
     "accent": "we stock.",
-    "sub": "Textbooks from Oxford, Orange and many others, class by class.",
+    "sub": "Textbooks and books from twenty publishers that appear on school booklists, class by class.",
     "others": "And many others",
     "othersBody": "Looking for a particular publisher? Ask us and we will check.",
     "note": "Publisher names are shown only to describe the books we stock.",
     "caption": "Hardbacks and textbooks",
-    "textbooks": "Textbooks"
+    "textbooks": "Textbooks",
+    "focus": "Known for",
+    "confirm": "Names are shown to describe the books we stock and supply. Availability is confirmed title by title."
   },
   "about": {
     "meta": {
@@ -417,5 +470,38 @@
       "p3": "This website does not take payments, so there are no online refunds."
     },
     "eyebrow": "Small print"
+  },
+  "form": {
+    "whoLegend": "I am",
+    "who": {
+      "parent": "A parent",
+      "school": "From a school",
+      "other": "Other"
+    },
+    "name": "Your name",
+    "phone": "Mobile number",
+    "phoneHint": "98480 12345",
+    "school": "School (optional)",
+    "classes": "Class or classes (optional)",
+    "need": "What do you need?",
+    "needHint": "Class 6 textbooks, 10 long notebooks, a geometry box…",
+    "submit": "Send on WhatsApp",
+    "required": "Please fill this in.",
+    "invalidPhone": "Enter a 10 digit Indian mobile number.",
+    "privacy": "Opens WhatsApp. Nothing is stored here.",
+    "sent": "WhatsApp opened in a new tab. Press send there.",
+    "message": {
+      "greeting": "Hello Sri Hari Traders, I have an enquiry.",
+      "who": {
+        "parent": "I am a parent.",
+        "school": "I am writing from a school.",
+        "other": "Customer enquiry."
+      },
+      "name": "Name",
+      "phone": "Mobile",
+      "school": "School",
+      "classes": "Class",
+      "need": "I need"
+    }
   }
 }

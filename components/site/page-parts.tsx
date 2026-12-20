@@ -48,7 +48,7 @@ export async function PageHero({
   const locale = (await getLocale()) as AppLocale;
 
   return (
-    <section className="relative overflow-x-clip pt-32 pb-20 md:pt-40 md:pb-28">
+    <section className="relative overflow-x-clip pt-32 pb-20 md:pt-40 md:pb-16 md:pb-20">
       <div className="shell">
         <p className="flex items-center gap-3 annot text-muted">
           <span className="text-oxblood">§ {number}</span>
@@ -151,11 +151,11 @@ export function PageSection({
   return (
     <section
       aria-labelledby={id}
-      className={`relative overflow-x-clip py-24 md:py-28 ${bg}`}
+      className={`relative overflow-x-clip py-16 md:py-20 ${bg}`}
     >
       <div className="shell">
         <RunningHead number={number} title={title} aside={aside} id={id} />
-        <div className="mt-14" data-reveal>
+        <div className="mt-10" data-reveal>
           {children}
         </div>
       </div>
@@ -223,10 +223,16 @@ export function Steps({ steps }: { steps: { title: string; body: string }[] }) {
 }
 
 /** FAQ on <details>, works without JavaScript. */
-export function Faq({ items }: { items: { q: string; a: string }[] }) {
+export function Faq({
+  items,
+  bare = false,
+}: {
+  items: { q: string; a: string }[];
+  bare?: boolean;
+}) {
   return (
-    <div className="grid gap-10 lg:grid-cols-12">
-      <div className="lg:col-span-8 lg:col-start-5">
+    <div className={bare ? "" : "grid gap-10 lg:grid-cols-12"}>
+      <div className={bare ? "" : "lg:col-span-8 lg:col-start-5"}>
         <div className="border-t border-charcoal/20">
           {items.map((item, i) => (
             <details

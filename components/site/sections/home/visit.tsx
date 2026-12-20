@@ -26,11 +26,11 @@ export async function Visit({ number = "06" }: { number?: string }) {
   return (
     <section
       aria-labelledby="visit-title"
-      className="relative overflow-x-clip py-24 md:py-32"
+      className="relative overflow-x-clip py-16 md:py-24"
     >
       <div className="shell">
         <RunningHead number={number} title={t("kicker")} aside={t("aside")} />
-        <div className="mt-16 grid items-center gap-16 lg:grid-cols-12">
+        <div className="mt-10 grid items-center gap-16 lg:grid-cols-12">
           <div
             className="relative mx-auto w-full max-w-[360px] lg:col-span-5"
             data-reveal

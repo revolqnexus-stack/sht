@@ -7,7 +7,7 @@ export async function Tagline() {
   const t = await getTranslations("home");
 
   return (
-    <section className="py-28 md:py-40">
+    <section className="py-16 md:py-24">
       <div className="shell flex flex-col items-center text-center">
         <svg
           viewBox="0 0 120 24"

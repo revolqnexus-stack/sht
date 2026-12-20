@@ -16,12 +16,12 @@ export async function KitFinder() {
     <section
       id="kit-finder"
       aria-labelledby="kit-title"
-      className="relative scroll-mt-28 overflow-x-clip pb-24"
+      className="relative scroll-mt-28 overflow-x-clip pb-16 md:pb-20"
     >
       <div className="shell">
         <RunningHead number="01" title={t("eyebrow")} aside={t("aside")} />
         <div
-          className="mt-14 grid items-center gap-12 md:grid-cols-12"
+          className="mt-10 grid items-center gap-12 md:grid-cols-12"
           data-reveal
         >
           <div className="md:col-span-5">

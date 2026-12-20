@@ -1,13 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
-import { business } from "@/lib/config/business";
-
-/**
- * The colophon band: a slow serif marquee on forest, then three facts from
- * the brief set like a book's imprint page (rating, publishers, delivery).
- */
+/** Slow serif marquee on forest: the shop's lines of business from the brief. */
 export async function TrustStrip() {
-  const t = await getTranslations("home.trust");
   const m = await getTranslations("home.marquee");
   const words = (["a", "b", "c", "d", "e"] as const).map((k) => m(k));
 
@@ -33,41 +27,12 @@ export async function TrustStrip() {
     </ul>
   );
 
-  const facts = [
-    {
-      k: t("ratingLabel"),
-      v: t("rating", { rating: business.googleRating.value }),
-      s: t("reviews", { count: business.googleRating.count }),
-    },
-    { k: t("publishers"), v: t("publishersList"), s: t("publishersNote") },
-    { k: t("delivery"), v: t("deliveryBody"), s: t("deliveryNote") },
-  ];
-
   return (
-    <>
-      <div className="marquee bg-forest py-7 md:py-9">
-        <div className="marquee-track">
-          {row(false)}
-          {row(true)}
-        </div>
+    <div className="marquee bg-forest py-6 md:py-8">
+      <div className="marquee-track">
+        {row(false)}
+        {row(true)}
       </div>
-
-      <section className="pt-16 pb-24" data-reveal>
-        <dl className="shell grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-charcoal/15">
-          {facts.map((f, i) => (
-            <div key={f.k} className="md:px-10 md:first:pl-0 md:last:pr-0">
-              <dt className="flex gap-3 annot text-muted">
-                <span className="text-oxblood">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {f.k}
-              </dt>
-              <dd className="mt-4 heading-3 text-forest">{f.v}</dd>
-              <dd className="mt-2 body-6 text-muted">{f.s}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    </>
+    </div>
   );
 }
