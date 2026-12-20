@@ -37,7 +37,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - Contrast unit test across the token pairs in design §4
   - _Requirements: R2.1–R2.6_
 
-- [ ] 0.5 i18n foundation
+- [x] 0.5 i18n foundation
   - next-intl routing (`as-needed`, no detection), request config, navigation helpers
   - `messages/en.json` and `messages/te.json` (shell strings; Telugu marked `needs_review` in a sidecar `messages/te.review.json`)
   - `lib/i18n/localized.ts` + property tests (fallback, key parity)
