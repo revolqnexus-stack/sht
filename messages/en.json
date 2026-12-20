@@ -61,5 +61,103 @@
   "error": {
     "title": "Something went wrong",
     "retry": "Try again"
+  },
+  "home": {
+    "meta": {
+      "title": "Books, notebooks and school supplies in Proddatur",
+      "description": "Sri Hari Traders on Arts College Rd, Proddatur: school and college textbooks, competitive exam books, custom notebooks for schools and stationery. Delivery to schools and homes."
+    },
+    "hero": {
+      "kicker": "Book store and school supplier",
+      "line1": "Books, notebooks",
+      "line2": "and",
+      "highlight": "school supplies",
+      "line3": "in Proddatur",
+      "sub": "Textbooks class by class, competitive exam books, custom notebooks for schools and stationery for every desk. We deliver to schools and homes.",
+      "parent": "I am a parent",
+      "parentSub": "Find your child’s books",
+      "school": "I am a school",
+      "schoolSub": "Supply for every class",
+      "rating": "on Google",
+      "reviews": "{count} reviews"
+    },
+    "stamps": {
+      "schoolSupply": "School supply",
+      "customNotebooks": "Custom notebooks",
+      "homeDelivery": "Home delivery"
+    },
+    "kit": {
+      "title": "Find my kit",
+      "body": "Class wise kits for each school are being added. Can’t find your school? Tell us on WhatsApp.",
+      "cta": "Tell us on WhatsApp"
+    },
+    "trust": {
+      "rating": "{rating} on Google",
+      "reviews": "from {count} reviews",
+      "publishers": "Publishers we stock",
+      "publishersList": "Oxford, Orange and many others",
+      "delivery": "Delivery",
+      "deliveryBody": "To schools and homes"
+    },
+    "marquee": {
+      "a": "School supply",
+      "b": "Custom notebooks",
+      "c": "Home delivery",
+      "d": "Books and ink dealer",
+      "e": "Government textbooks"
+    },
+    "shelves": {
+      "kicker": "In the shop",
+      "title": "What’s on our shelves",
+      "exam": "Competitive exam books",
+      "textbooks": "School and college textbooks",
+      "english": "English and grammar books",
+      "novels": "Novels",
+      "notebooks": "Notebooks",
+      "stationery": "General stationery"
+    },
+    "tagline": "From the first notebook of the year to the last exam guide, it is all at one shop on Arts College Rd.",
+    "notebooks": {
+      "kicker": "Custom notebooks",
+      "title": "Notebooks with your school on the cover",
+      "body": "Made to order for schools. Tell us what you need and we will help you choose.",
+      "typed1": "Your school logo on the cover.",
+      "typed2": "Your size.",
+      "typed3": "Your ruling.",
+      "typed4": "Your cover.",
+      "cta": "Ask about custom notebooks"
+    },
+    "schools": {
+      "kicker": "For schools",
+      "title": "Books for your whole school, class by class",
+      "step1": "Share your booklist",
+      "step1Body": "Send it on WhatsApp or bring it to the shop.",
+      "step2": "We gather every title",
+      "step2Body": "Publisher textbooks and government textbooks, sorted class by class.",
+      "step3": "We deliver to your school",
+      "step3Body": "Books reach your school, ready to hand out.",
+      "cta": "Talk to us about your school"
+    },
+    "visit": {
+      "kicker": "Come and see us",
+      "title": "Visit the shop",
+      "address": "Address",
+      "hours": "Hours",
+      "directions": "Get directions",
+      "call": "Call {phone}",
+      "photoAlt": "Collage of stationery and books"
+    },
+    "final": {
+      "title": "Looking for a book? Ask us on WhatsApp.",
+      "body": "Send the title, class or a photo of the booklist. Same number for calls.",
+      "whatsapp": "Chat on WhatsApp",
+      "call": "Call the shop"
+    }
+  },
+  "whatsapp": {
+    "kitEnquiry": "Hello Sri Hari Traders, I am looking for the book kit for my child. School: , Class: ",
+    "schoolQuote": "Hello Sri Hari Traders, I would like a quote for our school. School name: , Classes: ",
+    "notebooks": "Hello Sri Hari Traders, I would like to know about custom notebooks for our school.",
+    "general": "Hello Sri Hari Traders, I am looking for a book: "
   }
 }
