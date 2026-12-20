@@ -18,6 +18,11 @@ const noServiceRoleInClient = {
   message:
     "The service-role client is server-only. Use lib/supabase/server or browser.",
 };
+// The server env module holds secrets. Client code reads lib/env.client.
+const noServerEnvInClient = {
+  regex: "^@/lib/env$",
+  message: "lib/env is server-only. Use @/lib/env.client in client code.",
+};
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -49,30 +54,61 @@ const eslintConfig = defineConfig([
         },
       ],
       "@typescript-eslint/consistent-type-imports": "error",
-    },
-  },
-
-  // Public site: no admin components, no service-role client.
-  {
-    files: [
-      "app/\\[locale\\]/**",
-      "components/site/**",
-      "components/motion/**",
-    ],
-    rules: {
-      "no-restricted-imports": [
+      "@typescript-eslint/no-unused-vars": [
         "error",
-        { patterns: [noAdminInSite, noServiceRoleInClient] },
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          ignoreRestSiblings: true,
+        },
       ],
     },
   },
 
-  // Components and client-only libraries never import the service role.
+  // Public site routes (server code) may not import admin components.
+  {
+    files: ["app/\\[locale\\]/**"],
+    ignores: ["app/\\[locale\\]/**/*.client.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: [noAdminInSite] }],
+    },
+  },
+
+  // Site components: no admin components, no server-only modules.
+  {
+    files: ["components/site/**", "components/motion/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [noAdminInSite, noServiceRoleInClient, noServerEnvInClient],
+        },
+      ],
+    },
+  },
+
+  // Other components and client-only files: no server-only modules.
   {
     files: ["components/**", "lib/motion/**", "**/*.client.{ts,tsx}"],
     ignores: ["components/site/**", "components/motion/**"],
     rules: {
-      "no-restricted-imports": ["error", { patterns: [noServiceRoleInClient] }],
+      "no-restricted-imports": [
+        "error",
+        { patterns: [noServiceRoleInClient, noServerEnvInClient] },
+      ],
+    },
+  },
+
+  // Client files under the site routes get both sets of bans.
+  {
+    files: ["app/\\[locale\\]/**/*.client.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [noAdminInSite, noServiceRoleInClient, noServerEnvInClient],
+        },
+      ],
     },
   },
 

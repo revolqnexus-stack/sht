@@ -20,7 +20,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - Scripts listed in R1.4 (stubs where tooling arrives later)
   - _Requirements: R1.1–R1.4_
 
-- [ ] 0.2 Environment validation
+- [x] 0.2 Environment validation
   - `lib/env.ts` with zod server/client schemas, `server-only` guard; `.env.example` per design §15
   - Unit test: missing required var throws a readable error
   - _Requirements: R1.6, R1.7_
