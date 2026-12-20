@@ -18,7 +18,7 @@ export async function Hero() {
     "press group flex min-h-24 flex-1 flex-col justify-center rounded-2xl border-2 border-ink-deep px-6 py-4";
 
   return (
-    <section className="ruled relative overflow-x-clip pt-12 pb-16 md:pt-24 md:pb-24">
+    <section className="ruled relative overflow-x-clip pt-28 pb-16 md:pt-40 md:pb-24">
       {/* Collage. Decorative; drift and drag come from sticker-fx. */}
       <Sticker
         name="books"

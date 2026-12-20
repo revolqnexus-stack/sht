@@ -175,6 +175,166 @@
   box-shadow: 1px 1px 0 var(--ink-deep);
 }
 
+/* Site nav. Full width and transparent at the top; a floating blurred pill
+   once the page scrolls. Only transform, opacity, colour and shadow move. */
+.site-nav {
+  inset: 16px 16px auto;
+  height: 56px;
+  padding-inline: 16px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  transition:
+    background-color 500ms var(--ease),
+    border-color 500ms var(--ease),
+    box-shadow 500ms var(--ease),
+    transform 500ms var(--ease);
+}
+@media (min-width: 768px) {
+  .site-nav {
+    inset: 24px 32px auto;
+    padding-inline: 24px;
+  }
+}
+.site-nav[data-state="pill"] {
+  transform: translateY(-8px);
+  background-color: rgb(250 245 233 / 0.78);
+  border-color: rgb(255 255 255 / 0.6);
+  box-shadow:
+    0 2px 16px rgb(18 28 64 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.75);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .site-nav[data-state="pill"] {
+    background-color: rgb(250 245 233 / 0.96);
+  }
+}
+
+/* Link underline draws in from the left; stays on the current page. */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 10px;
+  height: 2px;
+  background-color: var(--margin-red);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 500ms var(--ease);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav-tool {
+  color: var(--ink);
+  background-color: rgb(27 42 92 / 0.06);
+  transition: background-color 300ms var(--ease);
+}
+.nav-tool:hover {
+  background-color: rgb(27 42 92 / 0.12);
+}
+.nav-cta {
+  transition:
+    transform 300ms var(--ease),
+    box-shadow 300ms var(--ease);
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgb(18 28 64 / 0.22);
+}
+.nav-cta:active {
+  transform: translateY(1px);
+}
+
+/* Menu toggle: three bars morph into a cross. */
+.nav-toggle {
+  position: relative;
+  background-color: rgb(27 42 92 / 0.06);
+  transition: background-color 300ms var(--ease);
+}
+.nav-toggle span {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--ink);
+  transition:
+    transform 500ms var(--ease),
+    opacity 300ms var(--ease),
+    background-color 300ms var(--ease);
+}
+.nav-toggle span:nth-child(1) {
+  transform: translateY(-6px);
+}
+.nav-toggle span:nth-child(3) {
+  transform: translateY(6px);
+}
+.nav-toggle[aria-expanded="true"] {
+  background-color: rgb(250 245 233 / 0.12);
+}
+.nav-toggle[aria-expanded="true"] span {
+  background-color: var(--paper);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+/* Full-height drawer below lg; links rise in 60ms apart. */
+.nav-drawer {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 500ms var(--ease),
+    visibility 0s linear 500ms;
+}
+.nav-drawer[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 500ms var(--ease);
+}
+.drawer-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 500ms var(--ease),
+    transform 500ms var(--ease);
+}
+.nav-drawer[data-open="true"] .drawer-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: min(calc(var(--i, 0) * 60ms + 80ms), 400ms);
+}
+
+/* Header progress bar sits above the floating nav. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+}
+
+/* Closing footer wordmark: as wide as the column allows. */
+.footer-wordmark {
+  font-size: clamp(2.75rem, 10.5vw, 8.5rem);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
 /* Scroll reveals and word ink, only once JS is running. */
 .fx [data-reveal] {
   opacity: 0;
@@ -211,7 +371,12 @@
     animation: none;
   }
   .sticker,
-  .note {
+  .note,
+  .site-nav,
+  .drawer-item {
     transition: none;
+  }
+  .drawer-item {
+    transform: none;
   }
 }

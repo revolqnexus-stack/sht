@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
 import { StickerFx } from "@/components/motion/sticker-fx.client";
-import { FinalCta } from "@/components/site/sections/home/final-cta";
 import { Hero } from "@/components/site/sections/home/hero";
 import { KitFinder } from "@/components/site/sections/home/kit-finder";
 import { Notebooks } from "@/components/site/sections/home/notebooks";
@@ -12,7 +11,6 @@ import { TrustStrip } from "@/components/site/sections/home/trust-strip";
 import { Visit } from "@/components/site/sections/home/visit";
 
 import type { Metadata } from "next";
-import "./collage.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("home.meta");
@@ -21,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Home (R8), sticker collage edition. Order follows R8: hero, kit finder,
- * trust strip, notebooks, schools, categories, visit, final CTA. Publishers
+ * trust strip, notebooks, schools, categories, visit. The footer banner is the final CTA on every page. Publishers
  * marquee and testimonials wait for real data (A7, A8).
  */
 export default function Home() {
@@ -35,7 +33,6 @@ export default function Home() {
       <Tagline />
       <Shelves />
       <Visit />
-      <FinalCta />
       <StickerFx />
     </>
   );

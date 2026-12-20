@@ -4,6 +4,8 @@ import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { MobileBar } from "@/components/site/mobile-bar";
 
+import "./collage.css";
+
 /** Site chrome (R4): skip link first, then header, main, footer, mobile bar. */
 export default async function SiteLayout({
   children,

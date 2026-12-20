@@ -18,6 +18,7 @@ export async function MobileBar() {
 
   return (
     <nav
+      id="mobile-bar"
       aria-label={a11y("quickActions")}
       className="fixed inset-x-0 bottom-0 z-40 flex border-t border-neutral-200 bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
     >

@@ -21,7 +21,8 @@
     "search": "Search books and stationery",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "whatsapp": "WhatsApp us"
+    "whatsapp": "WhatsApp us",
+    "drawerMeta": "Arts College Rd · Proddatur"
   },
   "language": {
     "switchTo": "Read this page in Telugu",
@@ -33,16 +34,22 @@
     "findKit": "Find my kit"
   },
   "footer": {
-    "address": "Address",
-    "hours": "Hours",
     "directions": "Get directions",
-    "quickLinks": "Quick links",
     "publishers": "Publishers we stock",
     "gstin": "GSTIN",
     "rights": "© {year} Sri Hari Traders. All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms",
-    "refunds": "Refunds"
+    "refunds": "Refunds",
+    "hand": "textbooks, notebooks, ink and a little help",
+    "title": "Need a book?",
+    "titleAccent": "Ask us on WhatsApp.",
+    "sub": "Send the title, the class or a photo of the booklist. Same number for calls.",
+    "cta": "Chat on WhatsApp",
+    "call": "Call the shop",
+    "explore": "Explore",
+    "comeBy": "Come by",
+    "sayHello": "Say hello"
   },
   "hours": {
     "open": "Open now",
@@ -146,12 +153,6 @@
       "directions": "Get directions",
       "call": "Call {phone}",
       "photoAlt": "Collage of stationery and books"
-    },
-    "final": {
-      "title": "Looking for a book? Ask us on WhatsApp.",
-      "body": "Send the title, class or a photo of the booklist. Same number for calls.",
-      "whatsapp": "Chat on WhatsApp",
-      "call": "Call the shop"
     }
   },
   "whatsapp": {
