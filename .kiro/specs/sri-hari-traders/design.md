@@ -619,7 +619,7 @@ Trade-off (A16): the site's `'unsafe-inline'` for scripts is weaker than a nonce
 3. **Open status, next opening.** When `closed`, the returned `opensAt` is the earliest slot start after `t` within 14 days, and no slot starts between `t` and it.
 4. **Override precedence.** If an override exists for IST date(t) with `isClosed`, kind is `holiday` for every `t` on that date.
 5. **Phone round-trip.** For any 10-digit Indian mobile `m` (starts 6–9) in any accepted formatting, `toIndianE164(format(m)) === '+91' + m`. Invalid inputs return `null`.
-6. **WhatsApp link.** For any message string, `decodeURIComponent(new URL(link).searchParams.get('text')) === message`, and the path is digits only.
+6. **WhatsApp link.** For any message string, `new URL(link).searchParams.get('text') === message` (searchParams already decodes; decoding again breaks messages containing `%`), and the path is digits only.
 7. **ISBN.** `isValidIsbn13(isbn10to13(x))` for every valid ISBN-10; the checksum rejects every single-digit corruption.
 8. **Money.** `formatINR(paise)` round-trips through `parseINR`. Grouping follows the Indian system (1,00,000).
 9. **Notebook estimate monotonicity.** For a fixed matching rule, `estimate(q1) ≤ estimate(q2)` when `q1 ≤ q2` within the rule range, and `min ≤ max` always.

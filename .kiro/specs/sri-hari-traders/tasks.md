@@ -52,7 +52,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - Localised `not-found.tsx` + `[...rest]` catch-all
   - _Requirements: R4.1–R4.5_
 
-- [ ] 0.7 Core pure utilities
+- [x] 0.7 Core pure utilities
   - `lib/phone.ts`, `lib/whatsapp/link.ts`, `lib/money.ts`, `lib/slug.ts`, `lib/isbn.ts`
   - Property tests 5–8 from design §13
   - _Requirements: R14.1, R22.2, R3.6_
