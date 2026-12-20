@@ -1,174 +1,257 @@
+import { getLocale } from "next-intl/server";
+
+import type { AppLocale } from "@/lib/i18n/routing";
+import type { PhotoName } from "@/lib/images";
 import type { StickerName } from "@/lib/stickers";
 
 import { Sticker } from "./sticker";
+import { HandNote, Label, Print, RunningHead } from "./ui";
 
 import type { ReactNode } from "react";
 
-type HeroSticker = {
-  name: StickerName;
-  width: number;
-  rotate?: number;
-  className: string;
-};
-
 /**
- * Inner page hero (French Toast `page-hero`): dark band with a grain texture,
- * a short eyebrow with a rule, a two-part heading whose second line is in
- * highlighter yellow, and a muted subline. Stickers sit on the right.
+ * Inner page opening spread. Left: section number, a large serif title whose
+ * second line is oxblood, and a lead paragraph. Right: one mounted photograph
+ * with a single catalogue cutout and a label. Pages without a photograph get
+ * a text-only spread.
  */
-export function PageHero({
+export async function PageHero({
+  number,
   eyebrow,
   title,
   accent,
   sub,
-  stickers = [],
+  photo,
+  caption,
+  sticker,
+  label,
+  note,
   children,
 }: {
+  number: string;
   eyebrow: string;
   title: string;
   accent?: string;
   sub: string;
-  stickers?: HeroSticker[];
+  photo?: PhotoName;
+  caption?: string;
+  sticker?: {
+    name: StickerName;
+    width: number;
+    rotate?: number;
+    className: string;
+  };
+  label?: string;
+  note?: string;
   children?: ReactNode;
 }) {
+  const locale = (await getLocale()) as AppLocale;
+
   return (
-    <section className="page-hero relative overflow-x-clip bg-ink-deep px-6 pt-36 pb-20 text-paper md:pt-44 md:pb-24">
-      {stickers.map((s) => (
-        <Sticker
-          key={s.name}
-          name={s.name}
-          width={s.width}
-          rotate={s.rotate}
-          depth={0.8}
-          drag
-          className={s.className}
-        />
-      ))}
-      <div className="relative z-10 mx-auto max-w-6xl">
-        <p className="eyebrow caption-3 tracking-widest text-highlight uppercase">
+    <section className="relative overflow-x-clip pt-32 pb-20 md:pt-40 md:pb-28">
+      <div className="shell">
+        <p className="flex items-center gap-3 annot text-muted">
+          <span className="text-oxblood">§ {number}</span>
+          <span className="h-px w-8 bg-charcoal/25" aria-hidden="true" />
           {eyebrow}
         </p>
-        <h1 className="mt-6 max-w-[680px] heading-1">
-          <span className="rise">
-            <span style={{ "--i": 0 } as React.CSSProperties}>{title}</span>
-          </span>
-          {accent && (
-            <span className="rise">
-              <span
-                className="text-highlight"
-                style={{ "--i": 1 } as React.CSSProperties}
-              >
-                {accent}
+        <div className="mt-8 grid items-end gap-16 lg:grid-cols-12">
+          <div className={photo ? "lg:col-span-7" : "lg:col-span-10"}>
+            <h1 className="display text-forest">
+              <span className="rise">
+                <span style={{ "--i": 0 } as React.CSSProperties}>{title}</span>
               </span>
-            </span>
+              {accent && (
+                <span className="rise">
+                  <span
+                    className="text-oxblood"
+                    style={{ "--i": 1 } as React.CSSProperties}
+                  >
+                    {accent}
+                  </span>
+                </span>
+              )}
+            </h1>
+            <p className="mt-8 max-w-[520px] body-1 text-muted">{sub}</p>
+            {children && (
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                {children}
+              </div>
+            )}
+          </div>
+
+          {photo && (
+            <div
+              className="relative mx-auto w-full max-w-[300px] sm:max-w-[420px] lg:col-span-5 lg:mr-0"
+              aria-hidden="true"
+            >
+              <Print
+                photo={photo}
+                locale={locale}
+                sizes="(min-width: 1024px) 400px, 80vw"
+                rotate={2}
+                caption={caption}
+                number="Fig. 1"
+                preload
+              />
+              {sticker && (
+                <Sticker
+                  name={sticker.name}
+                  width={sticker.width}
+                  rotate={sticker.rotate}
+                  depth={0.6}
+                  drag
+                  className={`z-10 ${sticker.className}`}
+                />
+              )}
+              {label && (
+                <Label
+                  brass
+                  rotate={-3}
+                  className="absolute -top-3 -left-3 z-10"
+                >
+                  {label}
+                </Label>
+              )}
+              {note && (
+                <HandNote rotate={-5} className="absolute -bottom-12 left-2">
+                  {note}
+                </HandNote>
+              )}
+            </div>
           )}
-        </h1>
-        <p className="mt-6 max-w-[480px] body-3 text-paper/60 md:text-lg md:leading-7">
-          {sub}
-        </p>
-        {children && (
-          <div className="mt-8 flex flex-wrap gap-3">{children}</div>
-        )}
+        </div>
       </div>
     </section>
   );
 }
 
-/** Section wrapper with an eyebrow heading (French Toast `section-eyebrow`). */
+/** A numbered section with a running head. */
 export function PageSection({
   id,
+  number,
   title,
-  tone = "paper",
+  aside,
+  tone = "canvas",
   children,
 }: {
   id: string;
+  number: string;
   title: string;
-  tone?: "paper" | "paper-2" | "ruled";
+  aside?: string;
+  tone?: "canvas" | "card" | "forest";
   children: ReactNode;
 }) {
   const bg =
-    tone === "paper-2" ? "bg-paper-2" : tone === "ruled" ? "ruled" : "bg-paper";
+    tone === "card"
+      ? "bg-ivory-2/70"
+      : tone === "forest"
+        ? "on-dark bg-forest text-ivory"
+        : "";
   return (
     <section
       aria-labelledby={id}
-      className={`relative overflow-x-clip px-6 py-16 md:py-24 ${bg}`}
+      className={`relative overflow-x-clip py-24 md:py-28 ${bg}`}
     >
-      <div className="mx-auto max-w-6xl" data-reveal>
-        <h2
-          id={id}
-          className="eyebrow caption-3 tracking-widest text-margin-red uppercase"
-        >
-          {title}
-        </h2>
-        <div className="mt-10">{children}</div>
+      <div className="shell">
+        <RunningHead number={number} title={title} aside={aside} id={id} />
+        <div className="mt-14" data-reveal>
+          {children}
+        </div>
       </div>
     </section>
   );
 }
 
-/** Rounded info card that lifts on hover (French Toast `VisitInfoCard`). */
-export function InfoCard({
+/** Catalogue entry: number, cutout specimen, serif title, short text. */
+export function Entry({
+  index,
   icon,
   title,
   children,
 }: {
+  index: number;
   icon: StickerName;
   title: string;
   children: ReactNode;
 }) {
   return (
-    <div className="info-card flex h-full flex-col gap-4 rounded-3xl border border-ink/10 bg-[#fffdf7] p-8">
-      <span className="info-card-icon relative flex size-16 items-center justify-center rounded-full bg-highlight/30">
-        <Sticker name={icon} width={52} className="!relative !w-12" />
-      </span>
-      <h3 className="heading-6">{title}</h3>
-      <div className="body-6 text-neutral-700">{children}</div>
+    <div className="group relative flex h-full flex-col border-t border-charcoal/20 pt-5">
+      <div className="flex items-start justify-between">
+        <span className="annot text-oxblood">
+          No. {String(index).padStart(2, "0")}
+        </span>
+        <span className="relative block h-20 w-20 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:rotate-2">
+          <Sticker name={icon} width={80} className="!relative !w-20" />
+        </span>
+      </div>
+      <h3 className="mt-4 heading-4 text-forest">{title}</h3>
+      <div className="mt-3 body-6 text-muted">{children}</div>
     </div>
   );
 }
 
-export function CardGrid({ children }: { children: ReactNode }) {
+export function EntryGrid({ children }: { children: ReactNode }) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
+    <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+      {children}
+    </div>
   );
 }
 
-/** Three numbered steps joined by a dashed line. */
+/** Three numbered steps with large serif numerals. */
 export function Steps({ steps }: { steps: { title: string; body: string }[] }) {
   return (
-    <ol className="steps grid gap-8 md:grid-cols-3">
+    <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
       {steps.map((step, i) => (
-        <li key={step.title} className="relative flex flex-col gap-3">
+        <li
+          key={step.title}
+          className="flex flex-col border-t border-charcoal/20 pt-6"
+        >
           <span
             aria-hidden="true"
-            className="relative z-10 flex size-12 items-center justify-center rounded-full border-2 border-ink-deep bg-highlight heading-5 text-ink-deep"
+            className="font-serif text-6xl leading-none text-oxblood"
           >
             {i + 1}
           </span>
-          <h3 className="heading-6">{step.title}</h3>
-          <p className="body-6 text-neutral-700">{step.body}</p>
+          <h3 className="mt-6 heading-4 text-forest">{step.title}</h3>
+          <p className="mt-3 max-w-[320px] body-6 text-muted">{step.body}</p>
         </li>
       ))}
     </ol>
   );
 }
 
-/** FAQ accordion on <details>, works without JavaScript. */
+/** FAQ on <details>, works without JavaScript. */
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="mx-auto max-w-3xl divide-y divide-ink/10 rounded-3xl border border-ink/10 bg-[#fffdf7]">
-      {items.map((item) => (
-        <details key={item.q} className="faq group px-6 md:px-8">
-          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 title-2 [&::-webkit-details-marker]:hidden">
-            {item.q}
-            <span
-              aria-hidden="true"
-              className="faq-plus relative size-5 shrink-0"
-            />
-          </summary>
-          <p className="pb-6 body-3 text-neutral-700">{item.a}</p>
-        </details>
-      ))}
+    <div className="grid gap-10 lg:grid-cols-12">
+      <div className="lg:col-span-8 lg:col-start-5">
+        <div className="border-t border-charcoal/20">
+          {items.map((item, i) => (
+            <details
+              key={item.q}
+              className="faq group border-b border-charcoal/20"
+            >
+              <summary className="flex min-h-16 cursor-pointer list-none items-baseline gap-5 py-6 transition-colors duration-300 hover:text-oxblood [&::-webkit-details-marker]:hidden">
+                <span className="annot text-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="flex-1 heading-4 text-forest group-hover:text-oxblood">
+                  {item.q}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="faq-plus relative size-4 shrink-0 self-center text-charcoal"
+                />
+              </summary>
+              <p className="max-w-[600px] pb-8 pl-10 body-3 text-muted">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

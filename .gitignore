@@ -49,3 +49,6 @@ next-env.d.ts
 
 # pnpm store (created in-project when the global store is not writable)
 /.pnpm-store
+
+# visual QA screenshots
+/.shots

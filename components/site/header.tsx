@@ -28,6 +28,7 @@ export async function Header() {
       <ScrollProgress />
       <SiteNav
         siteName={t("meta.siteName")}
+        place={t("header.place")}
         items={NAV_ITEMS.map(({ href, key }) => ({
           href,
           label: t(`nav.${key}`),
@@ -43,11 +44,11 @@ export async function Header() {
             <Link
               href="/shop"
               aria-label={t("header.search")}
-              className="nav-tool inline-flex size-10 items-center justify-center rounded-full"
+              className="nav-tool inline-flex size-11 items-center justify-center rounded-full"
             >
-              <SearchIcon width={18} height={18} />
+              <SearchIcon width={17} height={17} />
             </Link>
-            <LanguageToggle className="nav-tool inline-flex min-h-10 items-center rounded-full px-3 caption-3 tracking-widest" />
+            <LanguageToggle className="nav-tool inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium" />
           </>
         }
       />

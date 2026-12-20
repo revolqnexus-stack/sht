@@ -12,302 +12,264 @@
 }
 
 /*
- * Design tokens (R2, design §4). Colour values must match
+ * "The Art of Learning" identity. Colour values must match
  * lib/design/tokens.ts; tests/unit/design-tokens.test.ts enforces it.
  */
 :root {
-  --paper: #faf5e9;
-  --paper-2: #f2ead6;
-  --ink: #1b2a5c;
-  --ink-deep: #121c40;
-  --highlight: #ffd84d;
-  --margin-red: #d6453d;
-  --whatsapp: #25d366;
+  --ivory: #f4f0e6;
+  --ivory-2: #eae3d2;
+  --forest: #19372f;
+  --oxblood: #783b43;
+  --brick: #b65346;
+  --brass: #ad956a;
+  --charcoal: #292925;
+  /* Derived text tones. */
+  --muted: #66655f; /* secondary text on ivory, 5.1:1 */
+  --mist: #b2b9af; /* secondary text on forest, 6.4:1 */
 
-  /* Ink mixed into paper. 600+ is safe for text on paper and paper-2. */
-  --neutral-50: #f1ede3;
-  --neutral-100: #e8e5de;
-  --neutral-200: #d6d5d2;
-  --neutral-300: #b7b8bf;
-  --neutral-400: #969aaa;
-  --neutral-500: #747b94;
-  --neutral-600: #596383;
-  --neutral-700: #434f75;
-  --neutral-800: #313e6a;
-  --neutral-900: #243262;
-
-  /* Fluid type, 360px → 1280px viewport. Hero uses --step-6 (40px → 96px). */
+  /* Fluid display sizes, 360px → 1280px viewport. */
   --step--1: clamp(0.875rem, 0.8505rem + 0.1087vw, 0.9375rem);
   --step-0: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
   --step-1: clamp(1.1875rem, 1.1141rem + 0.3261vw, 1.375rem);
   --step-2: clamp(1.375rem, 1.2283rem + 0.6522vw, 1.75rem);
   --step-3: clamp(1.625rem, 1.3804rem + 1.087vw, 2.25rem);
   --step-4: clamp(1.875rem, 1.4348rem + 1.9565vw, 3rem);
-  --step-5: clamp(2.1875rem, 1.3804rem + 3.587vw, 4.25rem);
-  --step-6: clamp(2.5rem, 1.1304rem + 6.087vw, 6rem);
+  --step-5: clamp(2.25rem, 1.5652rem + 3.0435vw, 4rem);
+  --step-6: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem);
 
-  --leading-body: 1.6;
-  --leading-heading: 1.1;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /*
-   * Font stacks. Range-limited subsets come first so they only download when
-   * the page uses their characters (see lib/fonts.ts).
+   * Font stacks. Range-limited Latin Extended subsets come first so they only
+   * download when a page uses their characters (see lib/fonts.ts).
    */
-  --font-heading-stack:
-    var(--font-poppins-ext), var(--font-poppins), var(--font-inter-ext),
-    var(--font-inter), system-ui, sans-serif;
-  --font-body-stack:
-    var(--font-inter-ext), var(--font-inter), system-ui, sans-serif;
+  --font-serif-stack:
+    var(--font-fraunces-ext), var(--font-fraunces), "Iowan Old Style", Georgia,
+    serif;
+  --font-sans-stack:
+    var(--font-geist-ext), var(--font-geist), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono-stack: var(--font-geist-mono), ui-monospace, monospace;
   --font-noto-telugu: "Noto Sans Telugu Web";
-  --font-telugu-stack: var(--font-noto-telugu), var(--font-body-stack);
+  --font-telugu-stack: var(--font-noto-telugu), var(--font-sans-stack);
   --font-hand-stack: var(--font-caveat), cursive;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-ink: var(--ink);
-  --color-ink-deep: var(--ink-deep);
-  --color-highlight: var(--highlight);
-  --color-margin-red: var(--margin-red);
-  --color-whatsapp: var(--whatsapp);
-  --color-neutral-50: var(--neutral-50);
-  --color-neutral-100: var(--neutral-100);
-  --color-neutral-200: var(--neutral-200);
-  --color-neutral-300: var(--neutral-300);
-  --color-neutral-400: var(--neutral-400);
-  --color-neutral-500: var(--neutral-500);
-  --color-neutral-600: var(--neutral-600);
-  --color-neutral-700: var(--neutral-700);
-  --color-neutral-800: var(--neutral-800);
-  --color-neutral-900: var(--neutral-900);
+  --color-ivory: var(--ivory);
+  --color-ivory-2: var(--ivory-2);
+  --color-forest: var(--forest);
+  --color-oxblood: var(--oxblood);
+  --color-brick: var(--brick);
+  --color-brass: var(--brass);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+  --color-mist: var(--mist);
 
-  --font-heading: var(--font-heading-stack);
-  --font-body: var(--font-body-stack);
+  --font-serif: var(--font-serif-stack);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
   --font-telugu: var(--font-telugu-stack);
   --font-hand: var(--font-hand-stack);
-
-  --text-step--1: var(--step--1);
-  --text-step-0: var(--step-0);
-  --text-step-1: var(--step-1);
-  --text-step-2: var(--step-2);
-  --text-step-3: var(--step-3);
-  --text-step-4: var(--step-4);
-  --text-step-5: var(--step-5);
-  --text-step-6: var(--step-6);
 }
 
 /*
- * Named text styles. Sizes come from the Tailwind type scale; headings step
- * down one or two sizes below md so long words fit at 390px.
+ * Named text styles. Headings are the editorial serif; everything else is
+ * the grotesk. Sizes come from the Tailwind scale (display from the fluid
+ * steps). Headings step down below md so long words fit at 390px.
  */
-@utility heading-1 {
-  font-family: var(--font-heading-stack);
-  font-weight: 700;
-  font-size: var(--text-4xl);
-  line-height: var(--text-4xl--line-height);
+@utility display {
+  font-family: var(--font-serif-stack);
+  font-weight: 380;
+  font-size: var(--step-6);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-wrap: balance;
-  @media (width >= 48rem) {
-    font-size: var(--text-6xl);
-    line-height: var(--text-6xl--line-height);
-  }
+}
+@utility heading-1 {
+  font-family: var(--font-serif-stack);
+  font-weight: 400;
+  font-size: var(--step-5);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 @utility heading-2 {
-  font-family: var(--font-heading-stack);
-  font-weight: 700;
-  font-size: var(--text-3xl);
-  line-height: var(--text-3xl--line-height);
+  font-family: var(--font-serif-stack);
+  font-weight: 400;
+  font-size: var(--step-4);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   text-wrap: balance;
-  @media (width >= 48rem) {
-    font-size: var(--text-5xl);
-    line-height: var(--text-5xl--line-height);
-  }
 }
 @utility heading-3 {
-  font-family: var(--font-heading-stack);
-  font-weight: 700;
-  font-size: var(--text-3xl);
-  line-height: var(--text-3xl--line-height);
-  text-wrap: balance;
-  @media (width >= 48rem) {
-    font-size: var(--text-4xl);
-    line-height: var(--text-4xl--line-height);
-  }
-}
-@utility heading-4 {
-  font-family: var(--font-heading-stack);
-  font-weight: 700;
+  font-family: var(--font-serif-stack);
+  font-weight: 420;
   font-size: var(--text-2xl);
   line-height: var(--text-2xl--line-height);
+  letter-spacing: -0.015em;
   text-wrap: balance;
   @media (width >= 48rem) {
     font-size: var(--text-3xl);
     line-height: var(--text-3xl--line-height);
   }
 }
-@utility heading-5 {
-  font-family: var(--font-heading-stack);
-  font-weight: 700;
+@utility heading-4 {
+  font-family: var(--font-serif-stack);
+  font-weight: 450;
   font-size: var(--text-xl);
   line-height: var(--text-xl--line-height);
+  letter-spacing: -0.01em;
   text-wrap: balance;
   @media (width >= 48rem) {
     font-size: var(--text-2xl);
     line-height: var(--text-2xl--line-height);
   }
 }
-@utility heading-6 {
-  font-family: var(--font-heading-stack);
-  font-weight: 700;
-  font-size: var(--text-lg);
-  line-height: var(--text-lg--line-height);
-  text-wrap: balance;
-  @media (width >= 48rem) {
-    font-size: var(--text-xl);
-    line-height: var(--text-xl--line-height);
-  }
-}
-@utility title-2 {
-  font-family: var(--font-body-stack);
+@utility title-1 {
+  font-family: var(--font-sans-stack);
   font-size: var(--text-lg);
   line-height: var(--text-lg--line-height);
   font-weight: 500;
 }
-@utility title-4 {
-  font-family: var(--font-body-stack);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
+@utility title-2 {
+  font-family: var(--font-sans-stack);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
   font-weight: 500;
 }
 @utility body-1 {
-  font-family: var(--font-body-stack);
-  font-size: var(--text-base);
-  line-height: var(--text-base--line-height);
-  font-weight: 600;
+  font-family: var(--font-sans-stack);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  font-weight: 400;
 }
 @utility body-3 {
-  font-family: var(--font-body-stack);
+  font-family: var(--font-sans-stack);
   font-size: var(--text-base);
-  line-height: var(--text-base--line-height);
+  line-height: 1.65;
   font-weight: 400;
-}
-@utility body-5 {
-  font-family: var(--font-body-stack);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-  font-weight: 500;
 }
 @utility body-6 {
-  font-family: var(--font-body-stack);
+  font-family: var(--font-sans-stack);
   font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
+  line-height: 1.6;
   font-weight: 400;
 }
-@utility button-lg {
-  font-family: var(--font-body-stack);
-  font-size: var(--text-lg);
-  line-height: var(--text-lg--line-height);
-  font-weight: 600;
-}
 @utility button-md {
-  font-family: var(--font-body-stack);
-  font-size: var(--text-base);
-  line-height: var(--text-base--line-height);
-  font-weight: 600;
+  font-family: var(--font-sans-stack);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
 }
-@utility caption-3 {
-  font-family: var(--font-body-stack);
-  font-size: var(--text-xs);
-  line-height: var(--text-xs--line-height);
-  font-weight: 600;
+/* Archival annotation: tiny mono capitals. */
+@utility annot {
+  font-family: var(--font-mono-stack);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 450;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    font-optical-sizing: auto;
+    background-color: var(--ivory);
   }
 
+  /*
+   * Archival paper canvas: ivory with two layers of controlled grain. A fine
+   * fibre noise, and a soft low-frequency mottle for natural unevenness.
+   *
+   */
   body {
-    background-color: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-body-stack);
-    font-size: var(--step-0);
-    line-height: var(--leading-body);
+    position: relative;
+    min-height: 100dvh;
+    color: var(--charcoal);
+    font-family: var(--font-sans-stack);
+    font-size: 1rem;
+    line-height: 1.65;
+    background-color: var(--ivory);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)' opacity='0.09'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23m)' opacity='0.12'/%3E%3C/svg%3E");
+    background-size:
+      240px 240px,
+      900px 900px;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-heading-stack);
-    font-weight: 800;
-    line-height: var(--leading-heading);
+  h4 {
+    font-family: var(--font-serif-stack);
+    font-weight: 400;
     text-wrap: balance;
   }
 
-  h1 {
-    font-size: var(--step-5);
-  }
-  h2 {
-    font-size: var(--step-4);
-  }
-  h3 {
-    font-size: var(--step-3);
-  }
-  h4 {
-    font-size: var(--step-2);
-  }
-
-  /* No single word stranded on a last line. */
   p,
   li,
-  dd {
+  dd,
+  blockquote {
     text-wrap: pretty;
   }
 
   /*
-   * Telugu (R2.5). Glyphs are taller and denser, so text is ~8% larger with
-   * more leading. Elements marked lang="en" inside a Telugu page (English
-   * fallbacks, R3.4) keep the Latin settings because :lang() matches them as en.
+   * Telugu (R2.5). Glyphs are taller and denser: ~8% larger with more
+   * leading. Telugu headings use the Telugu sans, since the serif has no
+   * Telugu glyphs. lang="en" fallbacks inside a Telugu page keep Latin
+   * settings because :lang() matches them as en.
    */
   :lang(te) {
     font-family: var(--font-telugu-stack);
   }
-  :lang(te) :is(h1, h2, h3, h4, h5, h6):lang(te) {
-    font-family: var(--font-noto-telugu), var(--font-heading-stack);
-    font-weight: 700;
-    line-height: calc(var(--leading-heading) + 0.15);
+  :lang(te)
+    :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      .display,
+      .heading-1,
+      .heading-2,
+      .heading-3,
+      .heading-4
+    ):lang(te) {
+    font-family: var(--font-noto-telugu), var(--font-serif-stack);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
   html:lang(te) body {
-    font-size: calc(var(--step-0) * 1.08);
-    line-height: calc(var(--leading-body) + 0.1);
+    font-size: 1.08rem;
+    line-height: 1.75;
   }
 
-  /* Focus: 2px highlighter ring with an ink offset (design §4). The ink ring
-     provides the 3:1 contrast against paper; the outline stays for Windows
-     high-contrast mode, where box-shadow is not drawn. */
+  /* Focus: oxblood ring with an ivory gap, 7:1 against the canvas. */
   :focus-visible {
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    box-shadow:
-      0 0 0 2px var(--ink),
-      0 0 0 4px var(--highlight);
+    outline: 2px solid var(--oxblood);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   ::selection {
-    background-color: var(--highlight);
-    color: var(--ink-deep);
+    background-color: var(--forest);
+    color: var(--ivory);
   }
 }
 
-/* Header scroll progress (R4.4). CSS scroll-driven animation where supported;
-   components/site/scroll-progress.tsx sets the transform elsewhere. */
+/* Header scroll progress (R4.4): hairline of brass across the top. */
 .scroll-progress {
-  height: 3px;
-  background-color: var(--highlight);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 2px;
+  background-color: var(--brass);
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
@@ -323,8 +285,7 @@
   }
 }
 
-/* Reduced motion: stop animations and transitions site-wide. Motion code
-   (lib/motion) also checks the preference before starting GSAP or Lenis. */
+/* Reduced motion: stop animations and transitions site-wide. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

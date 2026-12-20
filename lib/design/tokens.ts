@@ -1,79 +1,75 @@
 /**
- * Colour tokens (R2.1, design §4). Source of truth for app/[locale]/globals.css; a unit
- * test checks the CSS matches these values and that every pair below meets its
- * WCAG contrast minimum.
+ * Colour tokens ("The Art of Learning" identity). Source of truth for
+ * app/[locale]/globals.css; a unit test checks the CSS matches these values
+ * and that every pair below meets its WCAG contrast minimum.
  */
 export const colors = {
-  paper: "#FAF5E9",
-  "paper-2": "#F2EAD6",
-  ink: "#1B2A5C",
-  "ink-deep": "#121C40",
-  highlight: "#FFD84D",
-  "margin-red": "#D6453D",
-  whatsapp: "#25D366",
-} as const;
-
-/** Neutral scale: ink mixed into paper (sRGB), 4% at 50 up to 96% at 900. */
-export const neutral = {
-  50: "#F1EDE3",
-  100: "#E8E5DE",
-  200: "#D6D5D2",
-  300: "#B7B8BF",
-  400: "#969AAA",
-  500: "#747B94",
-  600: "#596383",
-  700: "#434F75",
-  800: "#313E6A",
-  900: "#243262",
+  ivory: "#F4F0E6",
+  "ivory-2": "#EAE3D2",
+  forest: "#19372F",
+  oxblood: "#783B43",
+  brick: "#B65346",
+  brass: "#AD956A",
+  charcoal: "#292925",
+  muted: "#66655F",
+  mist: "#B2B9AF",
 } as const;
 
 export type ContrastPair = {
   fg: string;
   bg: string;
-  /** 4.5 for normal text, 3 for large text (≥24px, or ≥18.66px bold) and icons. */
+  /** 4.5 for normal text, 3 for large text (≥24px, or ≥18.66px bold) and marks. */
   min: 4.5 | 3;
   use: string;
 };
 
-/** Text-on-background pairs used by the site (design §4). */
+/** Text-on-background pairs used by the site. */
 export const contrastPairs: ContrastPair[] = [
-  { fg: colors.ink, bg: colors.paper, min: 4.5, use: "body text" },
+  { fg: colors.charcoal, bg: colors.ivory, min: 4.5, use: "body text" },
   {
-    fg: colors.ink,
-    bg: colors["paper-2"],
+    fg: colors.charcoal,
+    bg: colors["ivory-2"],
     min: 4.5,
-    use: "text on alt sections",
+    use: "text on index cards",
+  },
+  { fg: colors.muted, bg: colors.ivory, min: 4.5, use: "secondary text" },
+  {
+    fg: colors.muted,
+    bg: colors["ivory-2"],
+    min: 4.5,
+    use: "secondary text on cards",
+  },
+  { fg: colors.forest, bg: colors.ivory, min: 4.5, use: "headings, links" },
+  {
+    fg: colors.oxblood,
+    bg: colors.ivory,
+    min: 4.5,
+    use: "accent headings, labels",
   },
   {
-    fg: colors.paper,
-    bg: colors["ink-deep"],
+    fg: colors.ivory,
+    bg: colors.forest,
     min: 4.5,
-    use: "inverse sections",
+    use: "primary button, dark sections",
   },
   {
-    fg: colors["ink-deep"],
-    bg: colors.highlight,
+    fg: colors.mist,
+    bg: colors.forest,
     min: 4.5,
-    use: "highlighter button",
+    use: "secondary text on forest",
   },
+  { fg: colors.ivory, bg: colors.oxblood, min: 4.5, use: "oxblood button" },
   {
-    fg: colors["ink-deep"],
-    bg: colors.whatsapp,
-    min: 4.5,
-    use: "WhatsApp button",
-  },
-  { fg: colors.paper, bg: colors.ink, min: 4.5, use: "primary button" },
-  {
-    fg: colors["margin-red"],
-    bg: colors.paper,
+    fg: colors.brass,
+    bg: colors.forest,
     min: 3,
-    use: "large text and icons only",
+    use: "large accents and marks on forest",
   },
-  { fg: neutral[600], bg: colors.paper, min: 4.5, use: "secondary text" },
   {
-    fg: neutral[600],
-    bg: colors["paper-2"],
-    min: 4.5,
-    use: "secondary text on alt sections",
+    fg: colors.brick,
+    bg: colors.ivory,
+    min: 3,
+    use: "stamps and large marks only",
   },
+  { fg: colors.charcoal, bg: colors.brass, min: 4.5, use: "labels on brass" },
 ];

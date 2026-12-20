@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { Review } from "@/lib/config/reviews";
 
 /**
- * Review cards that advance every 6 seconds. Pauses on hover and focus, and
+ * Review cards that advance every 7 seconds. Pauses on hover and focus, and
  * never auto-advances under reduced motion.
  */
 export function ReviewCarousel({
@@ -25,7 +25,7 @@ export function ReviewCarousel({
     if (paused || reduced || reviews.length < 2) return;
     const id = setInterval(
       () => setActive((i) => (i + 1) % reviews.length),
-      6000,
+      7000,
     );
     return () => clearInterval(id);
   }, [paused, reviews.length]);
@@ -34,82 +34,66 @@ export function ReviewCarousel({
 
   return (
     <div
-      className="w-full"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="overflow-hidden rounded-3xl">
+      <div className="overflow-hidden">
         <ul
-          className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ transform: `translateX(-${active * 100}%)` }}
           aria-live="polite"
         >
           {reviews.map((r, i) => (
             <li
               key={`${r.author}-${i}`}
-              className="w-full shrink-0 px-1"
+              className="w-full shrink-0"
               aria-hidden={i !== active}
             >
-              <figure className="rounded-3xl border border-ink/10 bg-[#fffdf7] p-8 text-left shadow-[0_10px_20px_rgb(18_28_64/0.08)] md:p-10">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <figcaption className="flex items-center gap-3">
-                    <span className="flex size-12 items-center justify-center rounded-full bg-ink heading-6 text-paper">
-                      {r.author.charAt(0).toUpperCase()}
-                    </span>
-                    <span>
-                      <span className="block title-2">{r.author}</span>
-                      <span className="block body-6 text-neutral-600">
-                        {r.date}
-                      </span>
-                    </span>
-                  </figcaption>
-                  <span
-                    className="text-xl text-[#fbbc04]"
-                    aria-label={`${r.rating}/5`}
-                  >
-                    {"★".repeat(r.rating)}
-                  </span>
-                </div>
-                <blockquote className="relative mt-6 pl-6 body-3 text-ink before:absolute before:-top-2 before:left-0 before:font-heading before:text-4xl before:text-margin-red/40 before:content-['“'] md:text-lg md:leading-7">
-                  {r.text}
+              <figure className="border-l border-brass pl-8">
+                <span
+                  className="text-sm tracking-[0.2em] text-brass"
+                  aria-label={`${r.rating}/5`}
+                >
+                  {"★".repeat(r.rating)}
+                </span>
+                <blockquote className="mt-4 heading-4 text-forest">
+                  “{r.text}”
                 </blockquote>
+                <figcaption className="mt-6 annot text-muted">
+                  {r.author} · {r.date}
+                </figcaption>
               </figure>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mt-6 flex items-center justify-center gap-3">
+      <div className="mt-8 flex items-center gap-3">
         <button
           type="button"
           onClick={() => go(active - 1)}
           aria-label={labels.prev}
-          className="flex size-11 items-center justify-center rounded-full border border-ink/20 transition-colors duration-300 hover:bg-ink hover:text-paper"
+          className="nav-tool flex size-11 items-center justify-center rounded-full"
         >
           ←
         </button>
-        {reviews.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => go(i)}
-            aria-label={labels.goTo.replace("{n}", String(i + 1))}
-            aria-current={i === active}
-            className={`h-3 rounded-full border-2 border-ink transition-[width,background-color] duration-300 ${
-              i === active ? "w-8 bg-ink" : "w-3"
-            }`}
-          />
-        ))}
+        <span className="annot text-muted" aria-hidden="true">
+          {String(active + 1).padStart(2, "0")} /{" "}
+          {String(reviews.length).padStart(2, "0")}
+        </span>
         <button
           type="button"
           onClick={() => go(active + 1)}
           aria-label={labels.next}
-          className="flex size-11 items-center justify-center rounded-full border border-ink/20 transition-colors duration-300 hover:bg-ink hover:text-paper"
+          className="nav-tool flex size-11 items-center justify-center rounded-full"
         >
           →
         </button>
+        <span className="sr-only">
+          {labels.goTo.replace("{n}", String(active + 1))}
+        </span>
       </div>
     </div>
   );

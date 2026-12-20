@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { contrastRatio } from "@/lib/design/contrast";
-import { colors, contrastPairs, neutral } from "@/lib/design/tokens";
+import { colors, contrastPairs } from "@/lib/design/tokens";
 
 const css = readFileSync(
   join(process.cwd(), "app/[locale]/globals.css"),
@@ -20,13 +20,13 @@ describe("contrastRatio", () => {
   it("matches WCAG reference values", () => {
     expect(contrastRatio("#000000", "#FFFFFF")).toBeCloseTo(21, 5);
     expect(contrastRatio("#FFFFFF", "#FFFFFF")).toBeCloseTo(1, 5);
-    // White on WhatsApp green fails AA (R2.3).
-    expect(contrastRatio("#FFFFFF", colors.whatsapp)).toBeLessThan(4.5);
+    // Brass is decorative on ivory: it must never carry body text.
+    expect(contrastRatio(colors.brass, colors.ivory)).toBeLessThan(3);
   });
 
   it("is symmetric", () => {
-    expect(contrastRatio(colors.ink, colors.paper)).toBe(
-      contrastRatio(colors.paper, colors.ink),
+    expect(contrastRatio(colors.forest, colors.ivory)).toBe(
+      contrastRatio(colors.ivory, colors.forest),
     );
   });
 });
@@ -43,10 +43,6 @@ describe("token contrast pairs (R2.2)", () => {
 describe("globals.css matches lib/design/tokens.ts", () => {
   it.each(Object.entries(colors))("--%s", (name, value) => {
     expect(cssVar(name)).toBe(value);
-  });
-
-  it.each(Object.entries(neutral))("--neutral-%s", (step, value) => {
-    expect(cssVar(`neutral-${step}`)).toBe(value);
   });
 
   it("defines the fluid type steps with clamp()", () => {

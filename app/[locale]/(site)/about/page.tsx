@@ -1,16 +1,15 @@
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { GoogleReviews } from "@/components/site/google-reviews";
 import {
-  CardGrid,
-  InfoCard,
+  Entry,
+  EntryGrid,
   PageHero,
   PageSection,
 } from "@/components/site/page-parts";
-import { Sticker } from "@/components/site/sticker";
+import { HandNote, Print, Stamp } from "@/components/site/ui";
 import { business } from "@/lib/config/business";
-import { stickers } from "@/lib/stickers";
+import type { AppLocale } from "@/lib/i18n/routing";
 
 import type { Metadata } from "next";
 
@@ -21,101 +20,94 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * About (R15). Only facts from the brief. The shop's own story, years in
- * business and team photos are TODO_CONTENT.
+ * business and team photographs are TODO_CONTENT.
  */
 export default async function AboutPage() {
   const t = await getTranslations("about");
-  const frame = stickers.polaroid;
+  const locale = (await getLocale()) as AppLocale;
   const { value, count } = business.googleRating;
 
   return (
     <>
       <PageHero
+        number="06"
         eyebrow={t("eyebrow")}
         title={t("title")}
         accent={t("accent")}
         sub={t("sub")}
-        stickers={[
-          {
-            name: "hourglass",
-            width: 120,
-            rotate: 8,
-            className: "right-[8%] bottom-8 hidden md:block",
-          },
-          {
-            name: "wax-seal",
-            width: 130,
-            rotate: -12,
-            className: "top-40 right-[26%] hidden lg:block",
-          },
-        ]}
+        photo="shelfReach"
+        caption={t("caption")}
+        sticker={{
+          name: "hourglass",
+          width: 90,
+          rotate: 8,
+          className: "-bottom-8 -left-8",
+        }}
+        label={t("label")}
       />
 
-      <section
-        aria-labelledby="about-what"
-        className="relative overflow-x-clip bg-paper px-6 py-16 md:py-24"
-      >
-        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-          <div data-reveal>
-            <h2
-              id="about-what"
-              className="eyebrow caption-3 tracking-widest text-margin-red uppercase"
-            >
-              {t("whatTitle")}
-            </h2>
-            <div className="mt-8 flex max-w-[520px] flex-col gap-4 body-3 text-neutral-800 md:text-lg md:leading-7">
-              <p>{t("what1")}</p>
-              <p>{t("what2")}</p>
-              <p>{t("what3")}</p>
-            </div>
+      <PageSection id="about-what" number="06.1" title={t("whatTitle")}>
+        <div className="grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="drop-cap body-1 text-charcoal">{t("what1")}</p>
+            <p className="mt-6 body-1 text-charcoal">{t("what2")}</p>
+            <p className="mt-10 border-l border-brass pl-6 heading-3 text-forest">
+              {t("what3")}
+            </p>
           </div>
-          <div className="relative mx-auto w-full max-w-[360px]" data-reveal>
-            <div className="absolute top-[13.5%] right-[12%] bottom-[12.5%] left-[22%] overflow-hidden">
-              <Image
-                src="/art/keyboard-hands.webp"
-                width={900}
-                height={1080}
-                alt=""
-                sizes="(min-width: 768px) 240px, 60vw"
-                className="size-full object-cover"
-              />
-            </div>
-            <Image
-              src={frame.src}
-              width={frame.width}
-              height={frame.height}
-              alt=""
-              sizes="(min-width: 768px) 360px, 85vw"
-              className="relative h-auto w-full"
+          <div
+            className="relative mx-auto w-full max-w-[380px] lg:col-span-5 lg:col-start-8"
+            aria-hidden="true"
+          >
+            <Print
+              photo="pages"
+              locale={locale}
+              sizes="(min-width: 1024px) 360px, 80vw"
+              rotate={-2}
+              caption={t("caption2")}
+              number="Fig. 2"
             />
-            <Sticker
-              name="pushpin"
-              width={60}
-              rotate={10}
-              className="-top-4 left-1/2 z-10"
+            <Stamp
+              rim="SRI HARI TRADERS · PRODDATUR · A.P. · "
+              centre="BOOKS"
+              size={120}
+              rotate={12}
+              className="absolute -top-8 -right-6"
             />
+            <HandNote className="absolute right-4 -bottom-12">
+              {t("note")}
+            </HandNote>
           </div>
         </div>
-      </section>
-
-      <PageSection id="about-pillars" title={t("pillarsTitle")} tone="paper-2">
-        <CardGrid>
-          <InfoCard icon="books" title={t("pillars.p1")}>
-            {t("pillars.p1Body")}
-          </InfoCard>
-          <InfoCard icon="note-clip" title={t("pillars.p2")}>
-            {t("pillars.p2Body")}
-          </InfoCard>
-          <InfoCard icon="envelope" title={t("pillars.p3")}>
-            {t("pillars.p3Body")}
-          </InfoCard>
-          <InfoCard icon="trophy" title={t("pillars.p4", { rating: value })}>
-            {t("pillars.p4Body", { count })}
-          </InfoCard>
-        </CardGrid>
       </PageSection>
 
-      <GoogleReviews />
+      <PageSection
+        id="about-pillars"
+        number="06.2"
+        title={t("pillarsTitle")}
+        tone="card"
+      >
+        <EntryGrid>
+          <Entry index={1} icon="books" title={t("pillars.p1")}>
+            {t("pillars.p1Body")}
+          </Entry>
+          <Entry index={2} icon="note-clip" title={t("pillars.p2")}>
+            {t("pillars.p2Body")}
+          </Entry>
+          <Entry index={3} icon="envelope" title={t("pillars.p3")}>
+            {t("pillars.p3Body")}
+          </Entry>
+          <Entry
+            index={4}
+            icon="trophy"
+            title={t("pillars.p4", { rating: value })}
+          >
+            {t("pillars.p4Body", { count })}
+          </Entry>
+        </EntryGrid>
+      </PageSection>
+
+      <GoogleReviews number="06.3" />
     </>
   );
 }

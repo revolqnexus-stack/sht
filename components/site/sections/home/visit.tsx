@@ -7,16 +7,16 @@ import type { AppLocale } from "@/lib/i18n/routing";
 import { formatIndianMobile } from "@/lib/phone";
 import { stickers } from "@/lib/stickers";
 
-import { Kicker } from "./shared";
-import { MapPinIcon, PhoneIcon } from "../../icons";
+import { PhoneIcon } from "../../icons";
 import { Sticker } from "../../sticker";
+import { ARROW, HandNote, RunningHead } from "../../ui";
 
 /**
- * Visit the shop (R8.10). Until shop photos arrive (Open Question 10), the
- * stationery collage sits inside the polaroid's photo window. The map facade
- * and live open status (R9) slot in here later.
+ * Visit the shop (R8.10). Until shop photographs arrive (Open Question 10),
+ * the stationery collage sits in the polaroid's window. Hours are set as a
+ * timetable with dotted leaders.
  */
-export async function Visit() {
+export async function Visit({ number = "06" }: { number?: string }) {
   const t = await getTranslations("home.visit");
   const locale = (await getLocale()) as AppLocale;
   const hours = groupHours(business.hours, locale);
@@ -26,81 +26,99 @@ export async function Visit() {
   return (
     <section
       aria-labelledby="visit-title"
-      className="ruled relative overflow-x-clip px-4 py-16 md:py-24"
+      className="relative overflow-x-clip py-24 md:py-32"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-        <div className="relative mx-auto w-full max-w-[380px]" data-reveal>
-          {/* Photo window: x 22% to 88%, y 14% to 87% of the frame. */}
-          <div className="absolute top-[13.5%] right-[12%] bottom-[12.5%] left-[22%] overflow-hidden">
+      <div className="shell">
+        <RunningHead number={number} title={t("kicker")} aside={t("aside")} />
+        <div className="mt-16 grid items-center gap-16 lg:grid-cols-12">
+          <div
+            className="relative mx-auto w-full max-w-[360px] lg:col-span-5"
+            data-reveal
+          >
+            {/* Photo window: x 22% to 88%, y 14% to 87% of the frame. */}
+            <div className="absolute top-[13.5%] right-[12%] bottom-[12.5%] left-[22%] overflow-hidden">
+              <Image
+                src="/art/collage.webp"
+                width={900}
+                height={1600}
+                alt={t("photoAlt")}
+                sizes="(min-width: 1024px) 240px, 60vw"
+                className="size-full object-cover saturate-[0.8] sepia-[0.2]"
+              />
+            </div>
             <Image
-              src="/art/collage.webp"
-              width={900}
-              height={1600}
-              alt={t("photoAlt")}
-              sizes="(min-width: 768px) 260px, 60vw"
-              className="size-full object-cover"
+              src={frame.src}
+              width={frame.width}
+              height={frame.height}
+              alt=""
+              sizes="(min-width: 1024px) 360px, 80vw"
+              className="cutout relative h-auto w-full"
             />
+            <Sticker
+              name="wall-clock"
+              width={110}
+              rotate={-6}
+              depth={0.6}
+              drag
+              className="-right-6 -bottom-4 z-10"
+            />
+            <HandNote rotate={-4} className="absolute -bottom-10 left-6">
+              {t("note")}
+            </HandNote>
           </div>
-          <Image
-            src={frame.src}
-            width={frame.width}
-            height={frame.height}
-            alt=""
-            sizes="(min-width: 768px) 380px, 85vw"
-            className="relative h-auto w-full"
-          />
-          <Sticker
-            name="wall-clock"
-            width={120}
-            rotate={-8}
-            depth={0.8}
-            drag
-            className="-right-8 -bottom-6 z-10"
-          />
-        </div>
 
-        <div data-reveal>
-          <Kicker>{t("kicker")}</Kicker>
-          <h2 id="visit-title" className="mt-2 heading-2">
-            {t("title")}
-          </h2>
+          <div className="lg:col-span-6 lg:col-start-7" data-reveal>
+            <h2 id="visit-title" className="heading-1 text-forest">
+              {t("title")}
+            </h2>
 
-          <h3 className="mt-8 title-4 tracking-widest text-neutral-600 uppercase">
-            {t("address")}
-          </h3>
-          <p className="mt-2 max-w-[440px] body-3" lang={locale}>
-            {business.address[locale]}
-          </p>
-
-          <h3 className="mt-6 title-4 tracking-widest text-neutral-600 uppercase">
-            {t("hours")}
-          </h3>
-          <dl className="mt-2 space-y-1">
-            {hours.map((row) => (
-              <div key={row.days} className="flex flex-wrap gap-x-3">
-                <dt className="body-1">{row.days}</dt>
-                <dd className="body-3">{row.slots.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href={directionsUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="press inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink-deep bg-ink px-4 py-2 button-md text-paper"
+            <p className="mt-10 annot text-muted">{t("address")}</p>
+            <p
+              className="mt-3 max-w-[480px] heading-4 text-charcoal"
+              lang={locale}
             >
-              <MapPinIcon />
-              {t("directions")}
-            </a>
-            <a
-              href={`tel:${business.phoneE164}`}
-              className="press inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink-deep bg-paper px-4 py-2 button-md text-ink-deep"
-            >
-              <PhoneIcon />
-              {t("call", { phone })}
-            </a>
+              {business.address[locale]}
+            </p>
+
+            <p className="mt-10 annot text-muted">{t("hours")}</p>
+            <dl className="mt-3 max-w-[480px] border-t border-charcoal/15">
+              {hours.map((row) => (
+                <div
+                  key={row.days}
+                  className="toc-row border-b border-charcoal/15 py-3"
+                >
+                  <dt className="title-2 text-charcoal">{row.days}</dt>
+                  <span />
+                  <span className="leader" aria-hidden="true" />
+                  <dd className="text-right body-6 text-muted">
+                    {row.slots.map((slot) => (
+                      <span key={slot} className="block">
+                        {slot}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href={directionsUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-forest button-md"
+              >
+                {t("directions")}
+                {ARROW}
+              </a>
+              <a
+                href={`tel:${business.phoneE164}`}
+                className="btn btn-line button-md"
+              >
+                <PhoneIcon width={16} height={16} />
+                {t("call", { phone })}
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -1,35 +1,29 @@
 import { getTranslations } from "next-intl/server";
 
-import { Words } from "./shared";
-import { Sticker } from "../../sticker";
+import { Words } from "../../ui";
 
 /** Tagline reveal: words ink in one by one as they cross the trigger line. */
 export async function Tagline() {
   const t = await getTranslations("home");
 
   return (
-    <section className="relative overflow-x-clip px-4 py-24 md:py-32">
-      <Sticker
-        name="bulb"
-        width={90}
-        rotate={-10}
-        depth={1}
-        drag
-        className="top-8 left-[6%] hidden md:block"
-      />
-      <Sticker
-        name="exclaim-blue"
-        width={50}
-        rotate={14}
-        depth={1.2}
-        className="right-[8%] bottom-12 hidden md:block"
-      />
-      <p
-        className="mx-auto max-w-[880px] text-center heading-2 text-balance"
-        data-words
-      >
-        <Words text={t("tagline")} />
-      </p>
+    <section className="py-28 md:py-40">
+      <div className="shell flex flex-col items-center text-center">
+        <svg
+          viewBox="0 0 120 24"
+          className="h-6 w-28 text-brass"
+          aria-hidden="true"
+        >
+          <path d="M2 12h44M74 12h44" stroke="currentColor" strokeWidth="1" />
+          <path d="M60 4l5 8-5 8-5-8z" fill="currentColor" />
+          <circle cx="50" cy="12" r="1.6" fill="currentColor" />
+          <circle cx="70" cy="12" r="1.6" fill="currentColor" />
+        </svg>
+        <p className="mt-8 max-w-[920px] heading-1 text-forest" data-words>
+          <Words text={t("tagline")} />
+        </p>
+        <p className="mt-10 annot text-muted">{t("taglineSign")}</p>
+      </div>
     </section>
   );
 }

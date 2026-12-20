@@ -2,17 +2,15 @@ import { getTranslations } from "next-intl/server";
 
 import { GoogleReviews } from "@/components/site/google-reviews";
 import {
-  CardGrid,
+  Entry,
+  EntryGrid,
   Faq,
-  InfoCard,
   PageHero,
   PageSection,
 } from "@/components/site/page-parts";
 import { Schools } from "@/components/site/sections/home/schools";
-import {
-  shopWhatsApp,
-  WhatsAppButton,
-} from "@/components/site/sections/home/shared";
+import { shopWhatsApp } from "@/components/site/sections/home/shared";
+import { WhatsAppButton } from "@/components/site/ui";
 
 import type { Metadata } from "next";
 
@@ -21,60 +19,60 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), description: t("description") };
 }
 
-/** For Schools (R10), static version until the leads form lands. */
+/** For Schools (R10), static version until an enquiry form is in scope. */
 export default async function SchoolsPage() {
   const t = await getTranslations("schools");
   const c = await getTranslations("pageCommon");
   const wa = await getTranslations("whatsapp");
-  const waLink = shopWhatsApp(wa("schoolQuote"));
 
   return (
     <>
       <PageHero
+        number="02"
         eyebrow={t("eyebrow")}
         title={t("title")}
         accent={t("accent")}
         sub={t("sub")}
-        stickers={[
-          {
-            name: "books",
-            width: 280,
-            rotate: -6,
-            className: "-right-12 bottom-6 hidden md:block",
-          },
-          {
-            name: "handshake",
-            width: 170,
-            rotate: 8,
-            className: "top-36 right-[26%] hidden lg:block",
-          },
-        ]}
+        photo="colourStack"
+        caption={t("caption")}
+        sticker={{
+          name: "handshake",
+          width: 150,
+          rotate: -6,
+          className: "-bottom-8 -left-10",
+        }}
+        label={t("label")}
       >
-        <WhatsAppButton href={waLink} size="lg">
+        <WhatsAppButton href={shopWhatsApp(wa("schoolQuote"))}>
           {t("cta")}
         </WhatsAppButton>
       </PageHero>
 
-      <PageSection id="supply-title" title={t("supplyTitle")}>
-        <CardGrid>
-          <InfoCard icon="books" title={t("supply.textbooks")}>
+      <PageSection id="supply-title" number="02.1" title={t("supplyTitle")}>
+        <EntryGrid>
+          <Entry index={1} icon="books" title={t("supply.textbooks")}>
             {t("supply.textbooksBody")}
-          </InfoCard>
-          <InfoCard icon="globe" title={t("supply.gov")}>
+          </Entry>
+          <Entry index={2} icon="globe" title={t("supply.gov")}>
             {t("supply.govBody")}
-          </InfoCard>
-          <InfoCard icon="note-lined" title={t("supply.notebooks")}>
+          </Entry>
+          <Entry index={3} icon="note-lined" title={t("supply.notebooks")}>
             {t("supply.notebooksBody")}
-          </InfoCard>
-          <InfoCard icon="fountain-pen" title={t("supply.stationery")}>
+          </Entry>
+          <Entry index={4} icon="fountain-pen" title={t("supply.stationery")}>
             {t("supply.stationeryBody")}
-          </InfoCard>
-        </CardGrid>
+          </Entry>
+        </EntryGrid>
       </PageSection>
 
-      <Schools />
+      <Schools number="02.2" />
 
-      <PageSection id="schools-faq" title={c("faqTitle")} tone="paper-2">
+      <PageSection
+        id="schools-faq"
+        number="02.3"
+        title={c("faqTitle")}
+        tone="card"
+      >
         <Faq
           items={[1, 2, 3, 4, 5, 6].map((n) => ({
             q: t(`faq.q${n}`),
@@ -83,7 +81,7 @@ export default async function SchoolsPage() {
         />
       </PageSection>
 
-      <GoogleReviews />
+      <GoogleReviews number="02.4" />
     </>
   );
 }

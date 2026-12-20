@@ -5,10 +5,11 @@ import { reviews } from "@/lib/config/reviews";
 
 import { ReviewCarousel } from "./review-carousel.client";
 import { Sticker } from "./sticker";
+import { ARROW, RunningHead } from "./ui";
 
 function GoogleG() {
   return (
-    <svg viewBox="0 0 24 24" className="size-10" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
       <path
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
         fill="#4285F4"
@@ -29,23 +30,23 @@ function GoogleG() {
   );
 }
 
-/** Star row; the last star is filled partially for ratings like 4.4. */
+/** Brass star row; the last star fills partially for ratings like 4.4. */
 export function Stars({
   rating,
-  size = "text-3xl",
+  className = "text-2xl",
 }: {
   rating: number;
-  size?: string;
+  className?: string;
 }) {
   return (
-    <span className={`inline-flex gap-1 ${size}`} aria-hidden="true">
+    <span className={`inline-flex gap-1.5 ${className}`} aria-hidden="true">
       {Array.from({ length: 5 }, (_, i) => {
         const fill = Math.max(0, Math.min(1, rating - i));
         return (
-          <span key={i} className="relative text-ink/15">
+          <span key={i} className="relative text-charcoal/15">
             ★
             <span
-              className="absolute inset-0 overflow-hidden text-[#fbbc04]"
+              className="absolute inset-0 overflow-hidden text-brass"
               style={{ width: `${fill * 100}%` }}
             >
               ★
@@ -58,85 +59,87 @@ export function Stars({
 }
 
 /**
- * Google reviews (French Toast `GoogleReviews`). Rating and count come from
- * the brief. Review cards appear only once real reviews are added to
- * lib/config/reviews.ts.
+ * Google reviews, set like a review column in a magazine: a large serif
+ * figure, brass stars and the count from the brief. Review cards appear only
+ * once real reviews are added to lib/config/reviews.ts (A8).
  */
-export async function GoogleReviews() {
+export async function GoogleReviews({ number = "05" }: { number?: string }) {
   const t = await getTranslations("reviews");
   const { value, count } = business.googleRating;
 
   return (
     <section
       aria-labelledby="reviews-title"
-      className="relative overflow-x-clip bg-paper-2 px-6 py-20 md:py-28"
+      className="relative overflow-x-clip bg-ivory-2/70 py-24 md:py-32"
     >
-      <Sticker
-        name="thumbs-up"
-        width={150}
-        rotate={-10}
-        depth={0.9}
-        drag
-        className="top-12 left-[6%] hidden md:block"
-      />
-      <Sticker
-        name="speech-yellow"
-        width={140}
-        rotate={8}
-        depth={1.1}
-        drag
-        className="right-[6%] bottom-12 hidden md:block"
-      />
-
-      <div
-        className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center"
-        data-reveal
-      >
-        <h2
+      <div className="shell">
+        <RunningHead
+          number={number}
+          title={t("eyebrow")}
           id="reviews-title"
-          className="eyebrow caption-3 tracking-widest text-margin-red uppercase"
+          aside="Google"
+        />
+        <div
+          className="mt-16 grid items-center gap-12 lg:grid-cols-12"
+          data-reveal
         >
-          {t("eyebrow")}
-        </h2>
-        <GoogleG />
-        <p className="flex flex-col items-center gap-3">
-          <span className="font-heading text-7xl leading-none font-bold">
-            <span data-count={value} data-decimals="1">
-              {value.toFixed(1)}
-            </span>
-            <span className="sr-only"> {t("outOf")}</span>
-          </span>
-          <Stars rating={value} />
-          <span className="title-2 text-neutral-700">
-            {t("count", { count })}
-          </span>
-        </p>
+          <div className="relative lg:col-span-5">
+            <p className="flex items-end gap-6">
+              <span className="font-serif text-[7rem] leading-[0.8] tracking-[-0.05em] text-forest md:text-[10rem]">
+                <span data-count={value} data-decimals="1">
+                  {value.toFixed(1)}
+                </span>
+              </span>
+              <span className="mb-2 flex flex-col gap-3">
+                <Stars rating={value} />
+                <span className="annot text-muted">{t("outOf")}</span>
+              </span>
+            </p>
+            <p className="mt-8 flex items-center gap-3">
+              <GoogleG />
+              <span className="title-1 text-charcoal">
+                {t("count", { count })}
+              </span>
+            </p>
+            <Sticker
+              name="thumbs-up"
+              width={120}
+              rotate={8}
+              depth={0.6}
+              drag
+              className="-top-16 right-0 hidden lg:block"
+            />
+          </div>
 
-        {reviews.length > 0 && (
-          <ReviewCarousel
-            reviews={reviews}
-            labels={{
-              prev: t("prev"),
-              next: t("next"),
-              goTo: t.raw("goTo") as string,
-            }}
-          />
-        )}
-
-        <a
-          href={directionsUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink-deep bg-paper px-6 py-3 button-md text-ink-deep transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5 hover:bg-ink-deep hover:text-paper"
-        >
-          {t("viewAll")}
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          >
-            →
-          </span>
-        </a>
+          <div className="lg:col-span-6 lg:col-start-7">
+            {reviews.length > 0 ? (
+              <ReviewCarousel
+                reviews={reviews}
+                labels={{
+                  prev: t("prev"),
+                  next: t("next"),
+                  goTo: t.raw("goTo") as string,
+                }}
+              />
+            ) : (
+              <blockquote className="border-l border-brass pl-8">
+                <p className="heading-3 text-forest">{t("pull")}</p>
+                <footer className="mt-6 annot text-muted">
+                  {t("pullNote")}
+                </footer>
+              </blockquote>
+            )}
+            <a
+              href={directionsUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-line mt-10 button-md"
+            >
+              {t("viewAll")}
+              {ARROW}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

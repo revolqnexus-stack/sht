@@ -74,11 +74,13 @@ Import the GitHub repo, framework Next.js, no build overrides. Set these environ
 
 `lib/env.ts` (server) and `lib/env.client.ts` (browser) validate variables with zod when first imported and list every missing or invalid name. See `.env.example`.
 
-## Design tokens and fonts
+## Visual identity: "The Art of Learning"
 
-- Colour tokens are CSS variables in `app/[locale]/globals.css`, mapped to Tailwind with `@theme`. `lib/design/tokens.ts` holds the same values; a unit test checks that they match and that every text/background pair meets WCAG AA.
-- Fonts are self-hosted from Fontsource (OFL-1.1, licences next to the files). Builds never contact Google Fonts. After bumping a `@fontsource` package, run `pnpm fonts:sync` and commit `app/fonts` and `public/fonts`.
-- Inter and Poppins (Latin) are preloaded on every page. Telugu (`public/fonts`, plain `@font-face`) is preloaded on `/te` pages only, because next/font cannot preload per locale. The Latin Extended subset (needed for ₹) and Caveat load only when a page uses them (`unicode-range`).
+- Palette (CSS variables in `app/[locale]/globals.css`, mirrored in `lib/design/tokens.ts`; a unit test checks they match and that every text pair meets WCAG AA): forest #19372F, ivory #F4F0E6, oxblood #783B43, brick #B65346, brass #AD956A, charcoal #292925. Brass and brick are for marks and large text only.
+- Type: Fraunces (editorial serif, headlines), Geist (interface and body), Geist Mono (archival annotations), Caveat (handwritten notes), Noto Sans Telugu. All self-hosted from Fontsource; builds never contact Google Fonts. After bumping a `@fontsource` package run `pnpm fonts:sync`.
+- Decorative system in `app/[locale]/(site)/identity.css` and `components/site/ui.tsx`: running heads, mounted prints, catalogue cutouts (stickers), labels, stamps, index cards, drawn underlines.
+- Photography: Unsplash placeholders in `lib/images.ts` (TODO_CONTENT: replace with the shop's own photos).
+- Visual QA: `PLAYWRIGHT_BROWSERS_PATH=0 node scripts/shoot.mjs http://localhost:3000 / /shop` writes desktop and mobile full-page screenshots to `.shots/` and reports horizontal overflow.
 
 ## Known Next.js issue
 

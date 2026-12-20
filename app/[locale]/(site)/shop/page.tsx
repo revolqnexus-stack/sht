@@ -1,10 +1,10 @@
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import { WhatsAppIcon } from "@/components/site/icons";
 import { PageHero, PageSection, Steps } from "@/components/site/page-parts";
 import { shopWhatsApp } from "@/components/site/sections/home/shared";
-import { stickers, type StickerName } from "@/lib/stickers";
+import { Label, Print } from "@/components/site/ui";
+import type { AppLocale } from "@/lib/i18n/routing";
+import type { PhotoName } from "@/lib/images";
 
 import type { Metadata } from "next";
 
@@ -13,91 +13,104 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), description: t("description") };
 }
 
-const CATEGORIES: { key: string; art: StickerName; rotate: number }[] = [
-  { key: "books", art: "books", rotate: -3 },
-  { key: "gov", art: "globe", rotate: 2 },
-  { key: "stationery", art: "fountain-pen", rotate: -2 },
-  { key: "notebooks", art: "note-lined", rotate: 3 },
+const CATEGORIES: { key: string; photo: PhotoName; rotate: number }[] = [
+  { key: "books", photo: "spines", rotate: -1.5 },
+  { key: "gov", photo: "classroom", rotate: 1.2 },
+  { key: "stationery", photo: "stationery", rotate: 1 },
+  { key: "notebooks", photo: "spiral", rotate: -1.2 },
 ];
 
 /**
- * Shop (A4). The v1 catalogue: four categories, each with a WhatsApp enquiry.
- * Product listings from the database replace the "coming" note once the
- * catalogue migration and admin land.
+ * Shop (A4): the v1 catalogue as four publication showcases. Each opens
+ * WhatsApp with the category prefilled. Product listings from the database
+ * replace the note once the catalogue migration and admin land.
  */
 export default async function ShopPage() {
   const t = await getTranslations("shop");
   const c = await getTranslations("pageCommon");
+  const locale = (await getLocale()) as AppLocale;
 
   return (
     <>
       <PageHero
+        number="04"
         eyebrow={t("eyebrow")}
         title={t("title")}
         accent={t("accent")}
         sub={t("sub")}
-        stickers={[
-          {
-            name: "magnifier-big",
-            width: 220,
-            rotate: -10,
-            className: "-right-6 bottom-4 hidden md:block",
-          },
-          {
-            name: "pushpin",
-            width: 60,
-            rotate: 12,
-            className: "top-40 right-[30%] hidden lg:block",
-          },
-        ]}
+        photo="shelfRow"
+        caption={t("caption")}
+        sticker={{
+          name: "magnifier",
+          width: 110,
+          rotate: -18,
+          className: "-bottom-10 -left-8",
+        }}
+        label={t("label")}
       />
 
-      <section
-        aria-label={t("eyebrow")}
-        className="relative overflow-x-clip bg-paper px-6 py-16 md:py-24"
-      >
-        <ul className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2">
-          {CATEGORIES.map(({ key, art, rotate }) => {
-            const img = stickers[art];
-            const name = t(`categories.${key}`);
-            return (
-              <li key={key} data-reveal>
-                <a
-                  href={shopWhatsApp(t("ask", { category: name }))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="category-card group relative flex h-full min-h-64 flex-col justify-between overflow-hidden rounded-3xl border-2 border-ink-deep bg-[#fffdf7] p-8"
+      <section aria-label={t("eyebrow")} className="pb-28">
+        <div className="shell">
+          <div className="rule" />
+          <ul className="mt-16 grid gap-x-12 gap-y-20 md:grid-cols-2">
+            {CATEGORIES.map(({ key, photo, rotate }, i) => {
+              const name = t(`categories.${key}`);
+              return (
+                <li
+                  key={key}
+                  data-reveal
+                  className={i % 2 === 1 ? "md:translate-y-20" : undefined}
                 >
-                  <Image
-                    src={img.src}
-                    width={img.width}
-                    height={img.height}
-                    alt=""
-                    sizes="200px"
-                    className="category-art pointer-events-none absolute -right-6 -bottom-6 h-auto w-40 md:w-48"
-                    style={{ "--r": `${rotate}deg` } as React.CSSProperties}
-                  />
-                  <div className="relative max-w-[70%]">
-                    <h2 className="heading-4">{name}</h2>
-                    <p className="mt-3 body-6 text-neutral-700">
-                      {t(`categories.${key}Body`)}
-                    </p>
-                  </div>
-                  <span className="button-sm relative mt-8 inline-flex items-center gap-2 self-start rounded-full bg-whatsapp px-4 py-2 text-ink-deep">
-                    <WhatsAppIcon width={16} height={16} />
-                    {c("askWhatsApp")}
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mx-auto mt-10 max-w-6xl body-5 text-neutral-600">
-          {t("soon")}
-        </p>
+                  <a
+                    href={shopWhatsApp(t("ask", { category: name }))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="showcase group grid gap-8 sm:grid-cols-[1fr_1.1fr] sm:items-end"
+                  >
+                    <div
+                      className={`relative w-[80%] sm:w-auto ${i % 2 ? "ml-auto sm:ml-0" : ""}`}
+                    >
+                      <Print
+                        photo={photo}
+                        locale={locale}
+                        sizes="(min-width: 768px) 22vw, 45vw"
+                        rotate={rotate}
+                        number={`Cat. ${String(i + 1).padStart(3, "0")}`}
+                      />
+                      <Label rotate={-4} className="absolute -top-3 -right-3">
+                        {t(`categories.${key}Tag`)}
+                      </Label>
+                    </div>
+                    <div>
+                      <p className="annot text-oxblood">
+                        § {String(i + 1).padStart(2, "0")}
+                      </p>
+                      <h2 className="mt-3 heading-2 text-forest">{name}</h2>
+                      <p className="mt-4 body-6 text-muted">
+                        {t(`categories.${key}Body`)}
+                      </p>
+                      <span className="link-rule mt-4 button-md text-forest">
+                        {t("enquire")}
+                        <span className="arrow" aria-hidden="true">
+                          →
+                        </span>
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-32 annot text-muted">{t("soon")}</p>
+        </div>
       </section>
 
-      <PageSection id="shop-how" title={c("howTitle")} tone="ruled">
+      <PageSection
+        id="shop-how"
+        number="04.1"
+        title={c("howTitle")}
+        tone="card"
+      >
         <Steps
           steps={[1, 2, 3].map((n) => ({
             title: t(`steps.s${n}`),

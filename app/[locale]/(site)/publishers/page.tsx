@@ -1,10 +1,8 @@
 import { getTranslations } from "next-intl/server";
 
 import { PageHero } from "@/components/site/page-parts";
-import {
-  shopWhatsApp,
-  WhatsAppButton,
-} from "@/components/site/sections/home/shared";
+import { shopWhatsApp } from "@/components/site/sections/home/shared";
+import { WhatsAppButton } from "@/components/site/ui";
 import { business } from "@/lib/config/business";
 
 import type { Metadata } from "next";
@@ -15,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Publishers (R12 outline). Text wordmarks only, never logos or "partners"
- * (A7), until the owner confirms the right to show logos (Open Question 9).
+ * Publishers, set as a table of contents. Names in type only, never logos or
+ * "partners" (A7), until the owner confirms the right to show logos.
  */
 export default async function PublishersPage() {
   const t = await getTranslations("publishers");
@@ -26,52 +24,61 @@ export default async function PublishersPage() {
   return (
     <>
       <PageHero
+        number="05"
         eyebrow={t("eyebrow")}
         title={t("title")}
         accent={t("accent")}
         sub={t("sub")}
-        stickers={[
-          {
-            name: "globe",
-            width: 180,
-            rotate: 6,
-            className: "right-[6%] bottom-8 hidden md:block",
-          },
-          {
-            name: "magnifier",
-            width: 110,
-            rotate: -14,
-            className: "top-40 right-[28%] hidden lg:block",
-          },
-        ]}
+        photo="spines"
+        caption={t("caption")}
+        sticker={{
+          name: "globe",
+          width: 130,
+          rotate: 6,
+          className: "-bottom-10 -left-10",
+        }}
       />
 
-      <section className="bg-paper px-6 py-16 md:py-24">
-        <ul className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {business.publishers.map((name, i) => (
+      <section className="pb-28">
+        <div className="shell">
+          <div className="rule" />
+          <ol className="mt-4">
+            {business.publishers.map((name, i) => (
+              <li
+                key={name}
+                className="toc-row border-b border-charcoal/15 py-8"
+                data-reveal
+              >
+                <span className="annot text-oxblood">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="heading-1 text-forest">{name}</span>
+                <span className="leader" aria-hidden="true" />
+                <span className="annot text-muted">{t("textbooks")}</span>
+              </li>
+            ))}
             <li
-              key={name}
+              className="grid gap-6 border-b border-charcoal/15 py-10 md:grid-cols-12 md:items-center"
               data-reveal
-              className="note flex min-h-48 items-center justify-center rounded-3xl border-2 border-ink-deep bg-[#fffdf7] p-8"
-              style={{ "--r": `${i % 2 ? 2 : -2}deg` } as React.CSSProperties}
             >
-              <span className="heading-2">{name}</span>
+              <span className="annot text-oxblood md:col-span-1">
+                {String(business.publishers.length + 1).padStart(2, "0")}
+              </span>
+              <div className="md:col-span-7">
+                <p className="heading-2 text-forest">{t("others")}</p>
+                <p className="mt-3 max-w-[420px] body-6 text-muted">
+                  {t("othersBody")}
+                </p>
+              </div>
+              <div className="md:col-span-4 md:justify-self-end">
+                <WhatsAppButton href={shopWhatsApp(wa("general"))}>
+                  {c("askWhatsApp")}
+                </WhatsAppButton>
+              </div>
             </li>
-          ))}
-          <li
-            data-reveal
-            className="flex min-h-48 flex-col justify-center gap-4 rounded-3xl border-2 border-dashed border-ink/30 p-8"
-          >
-            <span className="heading-5">{t("others")}</span>
-            <span className="body-6 text-neutral-700">{t("othersBody")}</span>
-            <WhatsAppButton href={shopWhatsApp(wa("general"))}>
-              {c("askWhatsApp")}
-            </WhatsAppButton>
-          </li>
-        </ul>
-        <p className="caption-5 mx-auto mt-10 max-w-6xl text-neutral-600">
-          {t("note")}
-        </p>
+          </ol>
+          <p className="mt-10 annot text-muted">{t("note")}</p>
+        </div>
       </section>
     </>
   );

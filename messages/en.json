@@ -22,7 +22,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "whatsapp": "WhatsApp us",
-    "drawerMeta": "Arts College Rd · Proddatur"
+    "drawerMeta": "Arts College Rd · Proddatur",
+    "place": "Proddatur"
   },
   "language": {
     "switchTo": "Read this page in Telugu",
@@ -63,7 +64,8 @@
     "title": "Page not found",
     "body": "We couldn't find that page. It may have moved.",
     "home": "Back to home",
-    "whatsapp": "Ask us on WhatsApp"
+    "whatsapp": "Ask us on WhatsApp",
+    "entry": "Missing entry"
   },
   "error": {
     "title": "Something went wrong",
@@ -75,18 +77,24 @@
       "description": "Sri Hari Traders on Arts College Rd, Proddatur: school and college textbooks, competitive exam books, custom notebooks for schools and stationery. Delivery to schools and homes."
     },
     "hero": {
-      "kicker": "Book store and school supplier",
+      "kicker": "Books, stationery and school supply",
       "line1": "Books, notebooks",
       "line2": "and",
       "highlight": "school supplies",
       "line3": "in Proddatur",
       "sub": "Textbooks class by class, competitive exam books, custom notebooks for schools and stationery for every desk. We deliver to schools and homes.",
-      "parent": "I am a parent",
+      "parent": "Find your child’s books",
       "parentSub": "Find your child’s books",
-      "school": "I am a school",
+      "school": "Supply for schools",
       "schoolSub": "Supply for every class",
       "rating": "on Google",
-      "reviews": "{count} reviews"
+      "reviews": "{count} reviews",
+      "place": "Arts College Rd, Proddatur",
+      "fig1": "Textbooks, guides, novels",
+      "fig2": "Reading",
+      "label1": "Cat. 001 · Textbooks",
+      "label2": "Books and ink dealer",
+      "note": "class by class"
     },
     "stamps": {
       "schoolSupply": "School supply",
@@ -96,7 +104,17 @@
     "kit": {
       "title": "Find my kit",
       "body": "Class wise kits for each school are being added. Can’t find your school? Tell us on WhatsApp.",
-      "cta": "Tell us on WhatsApp"
+      "cta": "Tell us on WhatsApp",
+      "eyebrow": "Find my kit",
+      "aside": "For parents",
+      "cardHead": "Book kit request",
+      "school": "School",
+      "schoolHint": "your school",
+      "class": "Class",
+      "classHint": "your class",
+      "status": "Status",
+      "statusValue": "Kits being added",
+      "note": "send it on WhatsApp"
     },
     "trust": {
       "rating": "{rating} on Google",
@@ -104,7 +122,10 @@
       "publishers": "Publishers we stock",
       "publishersList": "Oxford, Orange and many others",
       "delivery": "Delivery",
-      "deliveryBody": "To schools and homes"
+      "deliveryBody": "To schools and homes",
+      "ratingLabel": "On Google",
+      "publishersNote": "Shown as names only",
+      "deliveryNote": "Ask us on WhatsApp"
     },
     "marquee": {
       "a": "School supply",
@@ -121,7 +142,9 @@
       "english": "English and grammar books",
       "novels": "Novels",
       "notebooks": "Notebooks",
-      "stationery": "General stationery"
+      "stationery": "General stationery",
+      "aside": "The catalogue",
+      "note": "Tap a plate to ask about price and stock on WhatsApp."
     },
     "tagline": "From the first notebook of the year to the last exam guide, it is all at one shop on Arts College Rd.",
     "notebooks": {
@@ -132,7 +155,10 @@
       "typed2": "Your size.",
       "typed3": "Your ruling.",
       "typed4": "Your cover.",
-      "cta": "Ask about custom notebooks"
+      "cta": "Ask about custom notebooks",
+      "aside": "Made to order",
+      "sheetHead": "Custom notebook",
+      "note": "for schools"
     },
     "schools": {
       "kicker": "For schools",
@@ -143,7 +169,10 @@
       "step2Body": "Publisher textbooks and government textbooks, sorted class by class.",
       "step3": "We deliver to your school",
       "step3Body": "Books reach your school, ready to hand out.",
-      "cta": "Talk to us about your school"
+      "cta": "Talk to us about your school",
+      "aside": "Class by class",
+      "body": "Publisher and government textbooks, sorted class by class, with notebooks and stationery, delivered to your school.",
+      "more": "More for schools"
     },
     "visit": {
       "kicker": "Come and see us",
@@ -152,8 +181,11 @@
       "hours": "Hours",
       "directions": "Get directions",
       "call": "Call {phone}",
-      "photoAlt": "Collage of stationery and books"
-    }
+      "photoAlt": "Collage of stationery and books",
+      "aside": "Opposite Venkateswara Theatre",
+      "note": "see you at the counter"
+    },
+    "taglineSign": "Sri Hari Traders · Proddatur"
   },
   "whatsapp": {
     "kitEnquiry": "Hello Sri Hari Traders, I am looking for the book kit for my child. School: , Class: ",
@@ -169,7 +201,9 @@
     "write": "Write a review",
     "prev": "Previous review",
     "next": "Next review",
-    "goTo": "Show review {n}"
+    "goTo": "Show review {n}",
+    "pull": "Read what our customers say, in their own words, on Google.",
+    "pullNote": "Reviews from the shop’s Google listing"
   },
   "pageCommon": {
     "askWhatsApp": "Ask on WhatsApp",
@@ -210,7 +244,9 @@
       "q6": "How do we start?",
       "a6": "Send your booklist on WhatsApp, or bring it to the shop on Arts College Rd."
     },
-    "cta": "Send your booklist on WhatsApp"
+    "cta": "Send your booklist on WhatsApp",
+    "caption": "Textbooks, class by class",
+    "label": "School supply"
   },
   "notebooks": {
     "meta": {
@@ -241,7 +277,9 @@
       "s3Body": "Ready for the start of term."
     },
     "priceNote": "Prices depend on the size, pages and quantity. Ask us for a quote.",
-    "cta": "Ask about custom notebooks"
+    "cta": "Ask about custom notebooks",
+    "caption": "Ruled and ready",
+    "label": "Made to order"
   },
   "shop": {
     "meta": {
@@ -260,7 +298,11 @@
       "stationery": "Stationery",
       "stationeryBody": "General stationery, pens and ink.",
       "notebooks": "Notebooks",
-      "notebooksBody": "Everyday notebooks, and custom notebooks for schools."
+      "notebooksBody": "Everyday notebooks, and custom notebooks for schools.",
+      "booksTag": "Books",
+      "govTag": "Government",
+      "stationeryTag": "Stationery",
+      "notebooksTag": "Notebooks"
     },
     "steps": {
       "s1": "Send the title or a photo",
@@ -271,7 +313,10 @@
       "s3Body": "Pay at the shop, or ask about delivery."
     },
     "soon": "The full catalogue with prices is coming to this page.",
-    "ask": "Hello Sri Hari Traders, I am looking for {category}: "
+    "ask": "Hello Sri Hari Traders, I am looking for {category}: ",
+    "enquire": "Enquire on WhatsApp",
+    "caption": "On the shelves",
+    "label": "Order on WhatsApp"
   },
   "publishers": {
     "meta": {
@@ -284,7 +329,9 @@
     "sub": "Textbooks from Oxford, Orange and many others, class by class.",
     "others": "And many others",
     "othersBody": "Looking for a particular publisher? Ask us and we will check.",
-    "note": "Publisher names are shown only to describe the books we stock."
+    "note": "Publisher names are shown only to describe the books we stock.",
+    "caption": "Hardbacks and textbooks",
+    "textbooks": "Textbooks"
   },
   "about": {
     "meta": {
@@ -309,7 +356,11 @@
       "p3Body": "To schools and homes.",
       "p4": "Rated {rating} on Google",
       "p4Body": "From {count} reviews."
-    }
+    },
+    "caption": "From the shelf",
+    "caption2": "Printed pages",
+    "label": "Arts College Rd",
+    "note": "books, notebooks and ink"
   },
   "contact": {
     "meta": {
@@ -337,7 +388,8 @@
       "a3": "Yes, to schools and homes.",
       "q4": "Where exactly is the shop?",
       "a4": "On Arts College Rd, opposite Venkateswara Theatre, Rameswaram, Proddatur."
-    }
+    },
+    "caption": "Write to us"
   },
   "legal": {
     "updated": "Last updated {date}",
@@ -363,6 +415,7 @@
       "p1": "Returns and exchanges are handled at the shop.",
       "p2": "Please ask us on WhatsApp or at the counter before returning an item, and we will tell you what is possible.",
       "p3": "This website does not take payments, so there are no online refunds."
-    }
+    },
+    "eyebrow": "Small print"
   }
 }

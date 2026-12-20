@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#faf5e9",
+  themeColor: "#f4f0e6",
   // Lets the mobile bottom bar extend under the home indicator (safe areas).
   viewportFit: "cover",
 };

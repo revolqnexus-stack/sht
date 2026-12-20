@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    // Placeholder photography until the shop supplies its own (lib/images.ts).
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+  },
   async headers() {
     return [
       {

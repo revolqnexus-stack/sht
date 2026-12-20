@@ -1,35 +1,34 @@
 import localFont from "next/font/local";
 
 /**
- * Self-hosted fonts (design §4, R2.4). Files live in app/fonts and come from
- * Fontsource (`pnpm fonts:sync`), so builds never fetch from Google Fonts.
+ * Self-hosted fonts ("The Art of Learning" identity). Files live in
+ * app/fonts and come from Fontsource (`pnpm fonts:sync`), so builds never
+ * fetch from Google Fonts.
  *
- * Each script subset is its own family with a `unicode-range`. Stacks list the
- * narrow subsets first, so a browser downloads a subset only when the page
- * contains its characters (for example ₹, which is in latin-ext). Subset
- * families set `adjustFontFallback: false`, because a generated fallback face
- * has no unicode-range and would capture every character before the main
- * family. The main Latin families keep the metric-adjusted fallback for CLS.
+ * - Fraunces: editorial display serif (headlines), optical size axis.
+ * - Geist: contemporary grotesk (interface and body).
+ * - Geist Mono: tiny archival annotations, numbering, labels.
+ * - Caveat: occasional handwritten notes.
  *
- * next/font requires literal values, so the ranges are written inline. They
- * match the Fontsource latin-ext and telugu subsets.
+ * Latin Extended subsets (needed for ₹) are separate families with a
+ * unicode-range, listed first in the stacks, so they download only when a
+ * page uses those characters. They set `adjustFontFallback: false`, because
+ * a generated fallback face has no unicode-range and would capture every
+ * character. next/font requires literal values, so ranges are inline.
  */
 
-export const poppins = localFont({
-  src: [
-    { path: "../app/fonts/poppins-latin-700-normal.woff2", weight: "700" },
-    { path: "../app/fonts/poppins-latin-800-normal.woff2", weight: "800" },
-  ],
-  variable: "--font-poppins",
+export const fraunces = localFont({
+  src: "../app/fonts/fraunces-latin-opsz-normal.woff2",
+  weight: "100 900",
+  variable: "--font-fraunces",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-export const poppinsExt = localFont({
-  src: [
-    { path: "../app/fonts/poppins-latin-ext-700-normal.woff2", weight: "700" },
-    { path: "../app/fonts/poppins-latin-ext-800-normal.woff2", weight: "800" },
-  ],
-  variable: "--font-poppins-ext",
+export const frauncesExt = localFont({
+  src: "../app/fonts/fraunces-latin-ext-opsz-normal.woff2",
+  weight: "100 900",
+  variable: "--font-fraunces-ext",
   display: "swap",
   preload: false,
   adjustFontFallback: false,
@@ -42,17 +41,17 @@ export const poppinsExt = localFont({
   ],
 });
 
-export const inter = localFont({
-  src: "../app/fonts/inter-latin-wght-normal.woff2",
+export const geist = localFont({
+  src: "../app/fonts/geist-latin-wght-normal.woff2",
   weight: "100 900",
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
-export const interExt = localFont({
-  src: "../app/fonts/inter-latin-ext-wght-normal.woff2",
+export const geistExt = localFont({
+  src: "../app/fonts/geist-latin-ext-wght-normal.woff2",
   weight: "100 900",
-  variable: "--font-inter-ext",
+  variable: "--font-geist-ext",
   display: "swap",
   preload: false,
   adjustFontFallback: false,
@@ -65,13 +64,13 @@ export const interExt = localFont({
   ],
 });
 
-/**
- * Telugu (R2.4). Declared with a plain @font-face in app/globals.css and
- * served from public/fonts, because next/font preloads per importing layout
- * and cannot limit the preload to the te locale. The te layout preloads this
- * URL. The version in the file name allows immutable caching (next.config.ts).
- */
-export const TELUGU_FONT_URL = "/fonts/noto-sans-telugu-5.3.1.woff2";
+export const geistMono = localFont({
+  src: "../app/fonts/geist-mono-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
+});
 
 /** Handwritten accents only. Never preloaded. */
 export const caveat = localFont({
@@ -82,7 +81,21 @@ export const caveat = localFont({
   preload: false,
 });
 
+/**
+ * Telugu (R2.4). Declared with a plain @font-face in globals.css and served
+ * from public/fonts, because next/font preloads per importing layout and
+ * cannot limit the preload to the te locale. The te layout preloads this URL.
+ */
+export const TELUGU_FONT_URL = "/fonts/noto-sans-telugu-5.3.1.woff2";
+
 /** All font CSS variables, for the <html> className. */
-export const fontVariables = [poppins, poppinsExt, inter, interExt, caveat]
+export const fontVariables = [
+  fraunces,
+  frauncesExt,
+  geist,
+  geistExt,
+  geistMono,
+  caveat,
+]
   .map((font) => font.variable)
   .join(" ");
