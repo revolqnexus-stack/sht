@@ -1,0 +1,54 @@
+{
+  "name": "sri-hari-traders",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node -e \"console.log(\\\"test (Vitest): arrives in task 0.3\\\")\"",
+    "test:e2e": "node -e \"console.log(\\\"test:e2e (Playwright): arrives in task 0.3\\\")\"",
+    "lhci": "node -e \"console.log(\\\"lhci (Lighthouse CI): arrives in task 0.12\\\")\"",
+    "db:types": "node -e \"console.log(\\\"db:types (Supabase type generation): arrives in task 0.8\\\")\"",
+    "db:reset": "node -e \"console.log(\\\"db:reset (Supabase reset): arrives in task 0.8\\\")\"",
+    "content:check": "node -e \"console.log(\\\"content:check (TODO_CONTENT report): arrives in Phase 1 (A9)\\\")\"",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml,yaml}": "prettier --write"
+  }
+}
