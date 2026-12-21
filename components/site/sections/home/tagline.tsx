@@ -1,28 +1,35 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+
+import { photos } from "@/lib/images";
 
 import { Words } from "../../ui";
 
-/** Tagline reveal: words ink in one by one as they cross the trigger line. */
+/**
+ * Tagline as a cinematic plate: a full-bleed photograph under a forest
+ * veil, the line inking in word by word as it crosses the screen.
+ */
 export async function Tagline() {
   const t = await getTranslations("home");
+  const photo = photos.readingLight;
 
   return (
-    <section className="py-16 md:py-24">
-      <div className="shell flex flex-col items-center text-center">
-        <svg
-          viewBox="0 0 120 24"
-          className="h-6 w-28 text-brass"
-          aria-hidden="true"
+    <section className="tagline relative isolate flex min-h-[78svh] items-center overflow-hidden py-24 text-ivory">
+      <Image
+        src={photo.src}
+        alt=""
+        fill
+        sizes="100vw"
+        className="tagline-img -z-10 object-cover"
+      />
+      <div className="shell">
+        <p className="annot text-brass">{t("taglineSign")}</p>
+        <p
+          className="tagline-text mt-8 max-w-[1000px] font-serif text-[clamp(2.25rem,1rem+4.6vw,5.25rem)] leading-[1.02] tracking-[-0.03em]"
+          data-words
         >
-          <path d="M2 12h44M74 12h44" stroke="currentColor" strokeWidth="1" />
-          <path d="M60 4l5 8-5 8-5-8z" fill="currentColor" />
-          <circle cx="50" cy="12" r="1.6" fill="currentColor" />
-          <circle cx="70" cy="12" r="1.6" fill="currentColor" />
-        </svg>
-        <p className="mt-8 max-w-[920px] heading-1 text-forest" data-words>
           <Words text={t("tagline")} />
         </p>
-        <p className="mt-10 annot text-muted">{t("taglineSign")}</p>
       </div>
     </section>
   );

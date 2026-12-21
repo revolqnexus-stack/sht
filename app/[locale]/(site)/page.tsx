@@ -39,7 +39,6 @@ export default function Home() {
       <Schools />
       <PublishersBand number="05" />
       <HowToOrder number="06" />
-      <Ornament />
       <Tagline />
       <GoogleReviews number="07" />
       <EnquirySection number="08" />

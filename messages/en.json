@@ -89,7 +89,7 @@
       "sub": "Textbooks class by class, competitive exam books, custom notebooks for schools and stationery for every desk. We deliver to schools and homes.",
       "parent": "Find your child’s books",
       "parentSub": "Find your child’s books",
-      "school": "Supply for schools",
+      "school": "Send a booklist",
       "schoolSub": "Supply for every class",
       "rating": "on Google",
       "reviews": "{count} reviews",
@@ -98,7 +98,11 @@
       "fig2": "Reading",
       "label1": "Cat. 001 · Textbooks",
       "label2": "Books and ink dealer",
-      "note": "class by class"
+      "note": "class by class",
+      "cover1": "Textbooks, guides and novels",
+      "cover2": "Custom notebooks for schools",
+      "cover3": "Booklists supplied class by class",
+      "coverLabel": "In this catalogue"
     },
     "stamps": {
       "schoolSupply": "School supply",

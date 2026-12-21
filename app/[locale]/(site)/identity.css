@@ -62,6 +62,141 @@
   );
 }
 
+/* ── Hero cover ─────────────────────────────────────────────────────── */
+/* Ivory copy of the headline, visible only over the photograph. The photo
+   starts at 58vw; the headline box starts at the shell padding. */
+.hero-title-over {
+  clip-path: inset(0 0 0 calc(58vw - max(40px, (100vw - 1240px) / 2 + 40px)));
+}
+.hero-photo-img {
+  filter: sepia(0.16) saturate(0.85) contrast(1.05) brightness(0.82);
+  animation: hero-photo 1800ms var(--ease) both;
+}
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgb(25 55 47 / 0.88),
+      rgb(25 55 47 / 0.35) 48%,
+      transparent 75%
+    ),
+    linear-gradient(to top, rgb(25 55 47 / 0.6), transparent 40%);
+  pointer-events: none;
+}
+@keyframes hero-photo {
+  from {
+    transform: scale(1.08);
+  }
+}
+.hero-seal {
+  box-shadow:
+    0 0 0 6px var(--ivory),
+    0 0 0 7px rgb(120 59 67 / 0.4),
+    0 18px 30px -10px rgb(41 41 37 / 0.35);
+  transform: rotate(-8deg);
+}
+.cover-line .arrow {
+  transform: translateX(-6px);
+  opacity: 0;
+  transition:
+    transform 400ms var(--ease),
+    opacity 300ms var(--ease);
+}
+.cover-line:hover .arrow,
+.cover-line:focus-visible .arrow {
+  transform: none;
+  opacity: 1;
+}
+.cover-line:hover span:nth-child(2) {
+  color: var(--oxblood);
+}
+
+/* Bleed photographs (kit finder, inner covers). */
+.bleed-photo {
+  overflow: hidden;
+}
+.bleed-photo img {
+  filter: sepia(0.16) saturate(0.85) contrast(1.05) brightness(0.86);
+}
+.bleed-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(25 55 47 / 0.5), transparent 40%);
+  pointer-events: none;
+}
+.fx .bleed-photo[data-reveal] img {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1300ms var(--ease) 100ms;
+}
+.fx .bleed-photo[data-reveal].is-in img {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Table of contents: rows slide, the arrow arrives, the plate crossfades. */
+.contents-title,
+.contents-arrow {
+  transition:
+    transform 500ms var(--ease),
+    color 300ms var(--ease),
+    opacity 300ms var(--ease);
+}
+.contents-arrow {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+.contents-row:hover .contents-title,
+.contents-row:focus-visible .contents-title,
+.contents-row[data-active="true"] .contents-title {
+  transform: translateX(10px);
+  color: var(--oxblood);
+}
+.contents-row:hover .contents-arrow,
+.contents-row:focus-visible .contents-arrow,
+.contents-row[data-active="true"] .contents-arrow {
+  opacity: 1;
+  transform: none;
+}
+.contents-plate {
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 700ms var(--ease),
+    transform 1200ms var(--ease);
+}
+.contents-plate.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cinematic tagline plate. */
+.tagline-img {
+  filter: sepia(0.3) saturate(0.6) brightness(0.55);
+}
+.tagline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to right,
+      rgb(25 55 47 / 0.92),
+      rgb(25 55 47 / 0.55) 60%,
+      rgb(25 55 47 / 0.35)
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+}
+.fx .tagline [data-words] .word {
+  opacity: 0.18;
+}
+.fx .tagline [data-words] .word.is-on {
+  opacity: 1;
+}
+
 /* ── Catalogue cutouts (stickers) ───────────────────────────────────────── */
 /*
  * Old educational-catalogue photographs: slightly warmed and softened so the
@@ -736,9 +871,18 @@
     transform: none !important;
     clip-path: none !important;
   }
+  .fx .bleed-photo[data-reveal] img {
+    clip-path: none !important;
+  }
+  .hero-photo-img {
+    animation: none;
+  }
   .sticker,
   .print,
   .step-card,
+  .contents-plate,
+  .contents-title,
+  .contents-arrow,
   .review-card,
   .site-nav,
   .drawer-item,

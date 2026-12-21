@@ -1,11 +1,12 @@
+import Image from "next/image";
 import { getLocale } from "next-intl/server";
 
 import type { AppLocale } from "@/lib/i18n/routing";
-import type { PhotoName } from "@/lib/images";
+import { photos, type PhotoName } from "@/lib/images";
 import type { StickerName } from "@/lib/stickers";
 
 import { Sticker } from "./sticker";
-import { HandNote, Label, Print, RunningHead } from "./ui";
+import { HandNote, Label, RunningHead } from "./ui";
 
 import type { ReactNode } from "react";
 
@@ -46,82 +47,91 @@ export async function PageHero({
   children?: ReactNode;
 }) {
   const locale = (await getLocale()) as AppLocale;
+  const p = photo ? photos[photo] : null;
 
   return (
-    <section className="relative overflow-x-clip pt-32 pb-20 md:pt-40 md:pb-16 md:pb-20">
-      <div className="shell">
-        <p className="flex items-center gap-3 annot text-muted">
+    <section className="page-cover relative flex flex-col overflow-x-clip lg:block lg:min-h-[86svh]">
+      <div className="shell relative z-10 order-1 pt-28 pb-10 md:pt-36 lg:flex lg:min-h-[86svh] lg:flex-col lg:justify-end lg:pb-16">
+        <p className="flex items-center gap-3 annot text-muted lg:absolute lg:top-36">
           <span className="text-oxblood">§ {number}</span>
           <span className="h-px w-8 bg-charcoal/25" aria-hidden="true" />
           {eyebrow}
         </p>
-        <div className="mt-8 grid items-end gap-16 lg:grid-cols-12">
-          <div className={photo ? "lg:col-span-7" : "lg:col-span-10"}>
-            <h1 className="display text-forest">
+        <div
+          className={
+            p
+              ? "mt-8 lg:mt-0 lg:max-w-[58vw]"
+              : "mt-8 lg:mt-0 lg:max-w-[1000px]"
+          }
+        >
+          <h1 className="display text-forest">
+            <span className="rise">
+              <span style={{ "--i": 0 } as React.CSSProperties}>{title}</span>
+            </span>
+            {accent && (
               <span className="rise">
-                <span style={{ "--i": 0 } as React.CSSProperties}>{title}</span>
-              </span>
-              {accent && (
-                <span className="rise">
-                  <span
-                    className="text-oxblood"
-                    style={{ "--i": 1 } as React.CSSProperties}
-                  >
-                    {accent}
-                  </span>
-                </span>
-              )}
-            </h1>
-            <p className="mt-8 max-w-[520px] body-1 text-muted">{sub}</p>
-            {children && (
-              <div className="mt-10 flex flex-wrap items-center gap-3">
-                {children}
-              </div>
-            )}
-          </div>
-
-          {photo && (
-            <div
-              className="relative mx-auto w-full max-w-[300px] sm:max-w-[420px] lg:col-span-5 lg:mr-0"
-              aria-hidden="true"
-            >
-              <Print
-                photo={photo}
-                locale={locale}
-                sizes="(min-width: 1024px) 400px, 80vw"
-                rotate={2}
-                caption={caption}
-                number="Fig. 1"
-                preload
-              />
-              {sticker && (
-                <Sticker
-                  name={sticker.name}
-                  width={sticker.width}
-                  rotate={sticker.rotate}
-                  depth={0.6}
-                  drag
-                  className={`z-10 ${sticker.className}`}
-                />
-              )}
-              {label && (
-                <Label
-                  brass
-                  rotate={-3}
-                  className="absolute -top-3 -left-3 z-10"
+                <span
+                  className="text-oxblood"
+                  style={{ "--i": 1 } as React.CSSProperties}
                 >
-                  {label}
-                </Label>
-              )}
-              {note && (
-                <HandNote rotate={-5} className="absolute -bottom-12 left-2">
-                  {note}
-                </HandNote>
-              )}
+                  {accent}
+                </span>
+              </span>
+            )}
+          </h1>
+          <p className="mt-6 max-w-[500px] body-1 text-muted">{sub}</p>
+          {children && (
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {children}
             </div>
           )}
         </div>
       </div>
+
+      {p && (
+        <div className="bleed-photo relative order-2 mx-5 aspect-[16/11] sm:mx-10 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[62vw] lg:mx-0 lg:aspect-auto">
+          <Image
+            src={p.src}
+            alt={p.alt[locale]}
+            fill
+            preload
+            sizes="(min-width: 1024px) 38vw, 100vw"
+            className="hero-photo-img object-cover"
+          />
+          {caption && (
+            <span className="absolute right-4 bottom-4 z-10 annot text-ivory/85 lg:right-8 lg:bottom-8">
+              Fig. 1 — {caption}
+            </span>
+          )}
+          {label && (
+            <Label
+              brass
+              rotate={-3}
+              className="absolute top-4 left-4 z-10 lg:top-36"
+            >
+              {label}
+            </Label>
+          )}
+          {note && (
+            <HandNote
+              rotate={-5}
+              className="absolute bottom-6 left-6 z-10 !text-ivory"
+            >
+              {note}
+            </HandNote>
+          )}
+        </div>
+      )}
+      {p && sticker && (
+        <Sticker
+          name={sticker.name}
+          width={sticker.width}
+          rotate={sticker.rotate}
+          depth={0.6}
+          drag
+          className="bottom-[12%] left-[calc(62vw-60px)] z-20 hidden lg:block"
+        />
+      )}
     </section>
   );
 }

@@ -1,23 +1,25 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/lib/i18n/routing";
-import type { PhotoName } from "@/lib/images";
+import { photos, type PhotoName } from "@/lib/images";
 
 import { shopWhatsApp } from "./shared";
-import { Print, RunningHead } from "../../ui";
+import { ContentsIndex } from "../../contents-index.client";
+import { RunningHead } from "../../ui";
 
-const SHELVES: { key: string; photo: PhotoName; rotate: number }[] = [
-  { key: "exam", photo: "openBooks", rotate: -1.5 },
-  { key: "textbooks", photo: "colourStack", rotate: 1 },
-  { key: "english", photo: "notes", rotate: -1 },
-  { key: "novels", photo: "coffeeBook", rotate: 1.5 },
-  { key: "notebooks", photo: "notebookPen", rotate: -1 },
-  { key: "stationery", photo: "stationery", rotate: 1 },
+const SHELVES: { key: string; photo: PhotoName }[] = [
+  { key: "exam", photo: "openBooks" },
+  { key: "textbooks", photo: "colourStack" },
+  { key: "english", photo: "notes" },
+  { key: "novels", photo: "coffeeBook" },
+  { key: "notebooks", photo: "notebookPen" },
+  { key: "stationery", photo: "stationery" },
 ];
 
 /**
- * Categories (R8.8): the retail lines from the brief, as a catalogue plate.
- * Each entry opens WhatsApp with the category prefilled.
+ * Categories (R8.8), set as the catalogue's table of contents. Each row opens
+ * WhatsApp with the category prefilled; the plate on the right follows the
+ * row under the pointer.
  */
 export async function Shelves({ number = "02" }: { number?: string }) {
   const t = await getTranslations("home.shelves");
@@ -27,12 +29,12 @@ export async function Shelves({ number = "02" }: { number?: string }) {
   return (
     <section
       aria-labelledby="shelves-title"
-      className="relative overflow-x-clip pb-16 md:pb-20"
+      className="relative py-16 md:py-24"
     >
       <div className="shell">
         <RunningHead number={number} title={t("kicker")} aside={t("aside")} />
         <div
-          className="mt-10 flex flex-wrap items-end justify-between gap-6"
+          className="mt-10 mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14"
           data-reveal
         >
           <h2
@@ -43,41 +45,17 @@ export async function Shelves({ number = "02" }: { number?: string }) {
           </h2>
           <p className="max-w-[300px] body-6 text-muted">{t("note")}</p>
         </div>
-
-        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-14 md:grid-cols-3 md:gap-x-10 md:gap-y-20">
-          {SHELVES.map(({ key, photo, rotate }, i) => (
-            <li
-              key={key}
-              data-reveal
-              className={i % 3 === 1 ? "md:translate-y-12" : undefined}
-            >
-              <a
-                href={shopWhatsApp(shop("ask", { category: t(key) }))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="showcase group block"
-              >
-                <Print
-                  photo={photo}
-                  locale={locale}
-                  sizes="(min-width: 768px) 30vw, 45vw"
-                  rotate={rotate}
-                  number={`Pl. ${String(i + 1).padStart(2, "0")}`}
-                />
-                <h3 className="mt-6 heading-4 text-forest">{t(key)}</h3>
-                <span className="mt-2 block annot text-oxblood">
-                  {shop("enquire")}{" "}
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-300 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div data-reveal>
+          <ContentsIndex
+            enquire={shop("enquire")}
+            entries={SHELVES.map(({ key, photo }, i) => ({
+              title: t(key),
+              href: shopWhatsApp(shop("ask", { category: t(key) })),
+              photo: { src: photos[photo].src, alt: photos[photo].alt[locale] },
+              plate: `Pl. ${String(i + 1).padStart(2, "0")}`,
+            }))}
+          />
+        </div>
       </div>
     </section>
   );

@@ -86,6 +86,18 @@
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
+/* Cover headline: the biggest type on the site. */
+@utility display-xl {
+  font-family: var(--font-serif-stack);
+  font-weight: 360;
+  font-size: clamp(3.1rem, 0.6rem + 10.2vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    font-size: clamp(5.5rem, 0.4rem + 7.9vw, 9.25rem);
+  }
+}
 @utility heading-1 {
   font-family: var(--font-serif-stack);
   font-weight: 400;
@@ -230,6 +242,7 @@
   }
   :lang(te)
     :is(
+      .display-xl,
       h1,
       h2,
       h3,

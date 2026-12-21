@@ -25,7 +25,7 @@ export function Deckle({
       viewBox="0 0 1440 18"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={`pointer-events-none relative z-10 -my-px block h-3 w-full md:h-4 ${color} ${
+      className={`pointer-events-none relative z-10 -my-px block h-2 w-full md:h-2.5 ${color} ${
         edge === "bottom" ? "rotate-180" : ""
       }`}
     >
