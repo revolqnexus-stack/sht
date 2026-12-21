@@ -26,7 +26,7 @@ export async function KitFinder() {
     >
       <div className="grid items-center lg:grid-cols-12">
         <div
-          className="bleed-photo relative aspect-[16/10] lg:col-span-6 lg:aspect-[4/5] lg:max-h-[720px]"
+          className="bleed-photo relative aspect-[16/10] lg:col-span-6 lg:aspect-auto lg:h-[min(680px,88svh)]"
           data-reveal
         >
           <Image

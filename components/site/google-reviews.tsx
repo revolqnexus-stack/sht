@@ -4,7 +4,6 @@ import { business, directionsUrl } from "@/lib/config/business";
 import { reviews, type Review } from "@/lib/config/reviews";
 
 import { ReviewCarousel } from "./review-carousel.client";
-import { Sticker } from "./sticker";
 import { ARROW, RunningHead } from "./ui";
 
 function GoogleG({ className = "size-6" }: { className?: string }) {
@@ -150,14 +149,6 @@ export async function GoogleReviews({ number = "05" }: { number?: string }) {
               <footer className="mt-5 annot text-muted">{t("pullNote")}</footer>
             </blockquote>
           )}
-          <Sticker
-            name="thumbs-up"
-            width={110}
-            rotate={10}
-            depth={0.6}
-            drag
-            className="-top-24 right-2 hidden lg:block"
-          />
         </div>
       </div>
     </section>
