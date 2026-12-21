@@ -786,7 +786,7 @@
 .footer-wordmark {
   color: transparent;
   -webkit-text-stroke: 1px rgb(244 240 230 / 0.6);
-  background: linear-gradient(var(--ivory), var(--ivory)) left / 0% 100%
+  background: linear-gradient(var(--ivory), var(--ivory)) left / 100% 100%
     no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
