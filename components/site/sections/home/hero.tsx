@@ -139,7 +139,7 @@ export async function Hero() {
         className="pointer-events-none absolute inset-0 hidden lg:block"
         aria-hidden="true"
       >
-        <div className="hero-seal absolute top-[19%] left-[calc(58vw-64px)] z-20 flex size-32 flex-col items-center justify-center rounded-full bg-oxblood text-ivory">
+        <div className="hero-seal absolute bottom-[12%] left-[calc(58vw+150px)] z-20 flex size-32 flex-col items-center justify-center rounded-full bg-oxblood text-ivory">
           <span className="font-serif text-4xl leading-none">
             {value.toFixed(1)}
           </span>
@@ -155,13 +155,13 @@ export async function Hero() {
           centre="BOOKS"
           size={120}
           rotate={-12}
-          className="absolute top-28 right-10 z-20 !text-ivory !opacity-80 !mix-blend-normal"
+          className="absolute top-[30%] right-[6%] z-20 !text-ivory !opacity-90 !mix-blend-normal"
         />
         <Sticker
           name="fountain-pen"
           width={170}
           rotate={-32}
-          className="bottom-[16%] left-[calc(58vw-70px)] z-20 !w-[170px]"
+          className="bottom-[8%] left-[calc(58vw-36px)] z-20 !w-[150px]"
         />
       </div>
 
