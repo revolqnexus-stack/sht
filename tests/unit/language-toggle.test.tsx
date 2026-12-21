@@ -49,7 +49,7 @@ describe("LanguageToggle (R3.2)", () => {
 
   it("links from English to the same path in Telugu", () => {
     renderIn("en", <LanguageToggle />);
-    const link = screen.getByRole("link", { name: "Read this page in Telugu" });
+    const link = screen.getByRole("link", { name: /Read this page in Telugu/ });
     expect(link).toHaveAttribute("href", "/te/shop/category/notebooks");
     expect(link).toHaveAttribute("hreflang", "te");
     expect(screen.getByText("తెలుగు")).toHaveAttribute("lang", "te");
@@ -58,7 +58,7 @@ describe("LanguageToggle (R3.2)", () => {
   it("links from Telugu to the unprefixed English path", () => {
     renderIn("te", <LanguageToggle />);
     const link = screen.getByRole("link", {
-      name: "Read this page in English",
+      name: /Read this page in English/,
     });
     expect(link).toHaveAttribute("href", "/shop/category/notebooks");
     expect(screen.getByText("English")).toHaveAttribute("lang", "en");

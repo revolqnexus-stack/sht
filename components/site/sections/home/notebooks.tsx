@@ -89,7 +89,7 @@ export async function Notebooks({ number = "03" }: { number?: string }) {
               />
               <HandNote
                 rotate={5}
-                className="absolute -top-8 right-0 !text-brass"
+                className="absolute -top-8 right-0 !text-brass-light"
               >
                 {t("note")}
               </HandNote>

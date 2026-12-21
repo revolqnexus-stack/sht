@@ -26,6 +26,7 @@
   /* Derived text tones. */
   --muted: #66655f; /* secondary text on ivory, 5.1:1 */
   --mist: #b2b9af; /* secondary text on forest, 6.4:1 */
+  --brass-light: #c4ae84; /* brass text on forest (5.9:1) and oxblood */
 
   /* Fluid display sizes, 360px → 1280px viewport. */
   --step--1: clamp(0.875rem, 0.8505rem + 0.1087vw, 0.9375rem);
@@ -65,6 +66,7 @@
   --color-charcoal: var(--charcoal);
   --color-muted: var(--muted);
   --color-mist: var(--mist);
+  --color-brass-light: var(--brass-light);
 
   --font-serif: var(--font-serif-stack);
   --font-sans: var(--font-sans-stack);

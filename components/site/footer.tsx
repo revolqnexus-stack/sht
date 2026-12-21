@@ -140,7 +140,7 @@ export async function Footer() {
                     href={href}
                     className={`group flex min-h-10 items-baseline gap-3 ${link}`}
                   >
-                    <span className="annot text-mist/70">
+                    <span className="annot text-mist">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="font-serif text-xl transition-transform duration-500 group-hover:translate-x-1">

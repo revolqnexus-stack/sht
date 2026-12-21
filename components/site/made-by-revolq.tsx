@@ -5,9 +5,11 @@ export function MadeByRevolq() {
       href="https://revol-q.vercel.app"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Made with love by Revolq, digital agency, Kerala"
       className="inline-flex min-h-11 items-center text-mist transition-colors duration-300 hover:text-ivory"
     >
+      <span className="sr-only">
+        Made with love by Revolq, digital agency, Kerala
+      </span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 180 28"

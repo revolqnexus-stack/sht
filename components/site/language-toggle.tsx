@@ -29,7 +29,6 @@ export function LanguageToggle({ className }: { className?: string }) {
       href={pathname}
       locale={target}
       hrefLang={target}
-      aria-label={t("switchTo")}
       className={className}
       onClick={() => {
         document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`;
@@ -45,6 +44,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       <span lang={target} className="font-sans">
         {t("otherName")}
       </span>
+      <span className="sr-only">{t("switchTo")}</span>
     </Link>
   );
 }

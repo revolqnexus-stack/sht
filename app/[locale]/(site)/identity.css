@@ -5,6 +5,15 @@
  * components/motion/sticker-fx.client.tsx adds `.fx` to <html>.
  */
 
+/* Brass text on dark sections uses the lighter brass for AA contrast. */
+.on-dark .text-brass,
+.on-dark .\!text-brass {
+  color: var(--brass-light) !important;
+}
+.on-dark .border-brass\/60 {
+  border-color: var(--brass-light);
+}
+
 /* ── Layout ─────────────────────────────────────────────────────────────── */
 
 .shell {
@@ -503,6 +512,9 @@
   grid-template-columns: auto auto 1fr auto;
   align-items: baseline;
   gap: 16px;
+}
+.toc-row-3 {
+  grid-template-columns: auto 1fr auto;
 }
 .toc-row .leader {
   height: 1px;

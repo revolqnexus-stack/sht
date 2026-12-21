@@ -85,11 +85,10 @@ export async function Visit({ number = "06" }: { number?: string }) {
               {hours.map((row) => (
                 <div
                   key={row.days}
-                  className="toc-row border-b border-charcoal/15 py-3"
+                  className="toc-row toc-row-3 border-b border-charcoal/15 py-3"
                 >
                   <dt className="title-2 text-charcoal">{row.days}</dt>
-                  <span />
-                  <span className="leader" aria-hidden="true" />
+                  <dd className="leader" aria-hidden="true" />
                   <dd className="text-right body-6 text-muted">
                     {row.slots.map((slot) => (
                       <span key={slot} className="block">
