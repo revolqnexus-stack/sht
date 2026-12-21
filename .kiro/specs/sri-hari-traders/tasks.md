@@ -57,7 +57,7 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - Property tests 5–8 from design §13
   - _Requirements: R14.1, R22.2, R3.6_
 
-- [ ] 0.8 Supabase project and base migrations
+- [x] 0.8 Supabase project and base migrations
   - `supabase init`; link project or local stack (per Open Question 2)
   - Migration `0001_extensions_enums.sql`: extensions, enums (design §6.1)
   - Migration `0002_identity.sql`: `roles`, `profiles`, `app.*` helper functions, permission seed (design §6.3), trigger creating a `profiles` row on `auth.users` insert
@@ -66,12 +66,12 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - `pnpm db:types` → `lib/supabase/database.types.ts`
   - _Requirements: R5.1–R5.3, R26.3_
 
-- [ ] 0.9 Supabase clients
+- [x] 0.9 Supabase clients
   - `lib/supabase/public.ts` (cookie-less anon), `server.ts` (`@supabase/ssr`), `browser.ts`, `service.ts` (`server-only`)
   - `lib/cache/cached.ts` + `lib/cache/tags.ts` (design §3)
   - _Requirements: R18.5_
 
-- [ ] 0.10 Admin auth guard
+- [x] 0.10 Admin auth guard
   - `proxy.ts`: compose next-intl (site paths) + Supabase session refresh (`/admin`), redirect anonymous `/admin/*` → `/admin/login?next=`
   - `app/(admin)/layout.tsx` (own `<html>`, `noindex`, theme provider), `admin/login` page (email + password, reset link)
   - `lib/auth/guard.ts`: `requireStaff()`, `requirePermission()`; non-staff → 403 page + sign-out
@@ -81,12 +81,12 @@ Phase gate (end of every phase): full lint, typecheck, unit + DB tests, producti
   - Playwright: anonymous → redirect; staff → dashboard placeholder; non-staff → 403
   - _Requirements: R5.4–R5.7, R20.1–R20.3_
 
-- [ ] 0.11 Security headers baseline
+- [x] 0.11 Security headers baseline
   - `lib/security/headers.ts`; site static CSP via `next.config` headers; admin nonce CSP in proxy (design §11)
   - Test: response headers present on `/` and `/admin/login`
   - _Requirements: R19.5_
 
-- [ ] 0.12 CI and Lighthouse
+- [x] 0.12 CI and Lighthouse
   - `.github/workflows/ci.yml` (design §14), `lighthouserc.json` with R18 assertions
   - Run LHCI locally on the shell and record baseline in `docs/perf-log.md`
   - _Requirements: R1.5, R18.1_

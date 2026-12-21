@@ -66,6 +66,14 @@ Hosted project `syxkntdhkajoprrlqbkv` (no local Docker). Schema changes live in 
 - `pnpm db:types` generates `lib/supabase/database.types.ts` (needs `pnpm exec supabase login` once, outside Kiro's sandbox).
 - First owner: sign up, then run `update public.profiles set role = 'owner' where email = '<your email>';` in the SQL editor.
 
+## Admin
+
+`/admin` (English). Staff sign in with email and password; access comes from `public.profiles.role` (owner, manager, staff) and is checked on every request.
+
+- Create a user in Supabase (Authentication → Users → Add user), then run `update public.profiles set role = 'owner' where email = '…';` in the SQL editor.
+- Products: create, edit, publish, archive; images upload to the public `product-images` bucket. Owners can delete permanently.
+- Saving a product expires the `catalogue` cache tag, so /shop updates on the next request.
+
 ## Deployment (Vercel)
 
 Import the GitHub repo, framework Next.js, no build overrides. Set these environment variables for Production and Preview: `NEXT_PUBLIC_SITE_URL` (the deployed origin), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (mark sensitive), `SUPABASE_PROJECT_REF`, `IP_HASH_SALT`, `REVALIDATE_SECRET`, `CRON_SECRET`. Values are in your `.env.local`.
