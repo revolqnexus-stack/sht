@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/lib/i18n/routing";
 import { photos, type PhotoName } from "@/lib/images";
@@ -47,6 +47,7 @@ export async function PageHero({
   children?: ReactNode;
 }) {
   const locale = (await getLocale()) as AppLocale;
+  const a = await getTranslations("annot");
   const p = photo ? photos[photo] : null;
 
   return (
@@ -100,7 +101,7 @@ export async function PageHero({
           />
           {caption && (
             <span className="absolute right-4 bottom-4 z-10 annot text-ivory/85 lg:right-8 lg:bottom-8">
-              Fig. 1 — {caption}
+              {a("fig")} 1 — {caption}
             </span>
           )}
           {label && (
@@ -174,7 +175,7 @@ export function PageSection({
 }
 
 /** Catalogue entry: number, cutout specimen, serif title, short text. */
-export function Entry({
+export async function Entry({
   index,
   icon,
   title,
@@ -185,11 +186,12 @@ export function Entry({
   title: string;
   children: ReactNode;
 }) {
+  const a = await getTranslations("annot");
   return (
     <div className="group relative flex h-full flex-col border-t border-charcoal/20 pt-5">
       <div className="flex items-start justify-between">
         <span className="annot text-oxblood">
-          No. {String(index).padStart(2, "0")}
+          {a("no")} {String(index).padStart(2, "0")}
         </span>
         <span className="relative block h-20 w-20 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:rotate-2">
           <Sticker name={icon} width={80} className="!relative !w-20" />

@@ -8,6 +8,7 @@ import { RunningHead, WhatsAppButton } from "../../ui";
 export async function HowToOrder({ number }: { number: string }) {
   const t = await getTranslations("home.order");
   const wa = await getTranslations("whatsapp");
+  const a = await getTranslations("annot");
   const steps = [
     { n: 1, icon: "phone-hands" as const },
     { n: 2, icon: "envelope" as const },
@@ -43,7 +44,7 @@ export async function HowToOrder({ number }: { number: string }) {
                   {n}
                 </span>
                 <span className="annot text-muted">
-                  Step {String(n).padStart(2, "0")}
+                  {a("step")} {String(n).padStart(2, "0")}
                 </span>
               </div>
               <h3 className="mt-6 heading-4 text-forest">{t(`s${n}`)}</h3>

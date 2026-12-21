@@ -10,12 +10,17 @@ import {
 import { Notebooks } from "@/components/site/sections/home/notebooks";
 import { shopWhatsApp } from "@/components/site/sections/home/shared";
 import { WhatsAppButton } from "@/components/site/ui";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("notebooks.meta");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/notebooks",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 /**

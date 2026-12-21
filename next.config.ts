@@ -1,10 +1,13 @@
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { securityHeaders } from "./lib/security/headers";
+
 import type { NextConfig } from "next";
 
 const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -21,6 +24,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: securityHeaders(process.env.NEXT_PUBLIC_SUPABASE_URL),
+      },
       {
         // Font files in public/ carry their version in the name.
         source: "/(fonts|video)/:file*",

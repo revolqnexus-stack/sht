@@ -14,7 +14,7 @@ export function ReviewCarousel({
   labels,
 }: {
   reviews: Review[];
-  labels: { prev: string; next: string; goTo: string };
+  labels: { prev: string; next: string; goTo: string; region: string };
 }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -92,7 +92,7 @@ export function ReviewCarousel({
       ref={root}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Google reviews"
+      aria-label={labels.region}
     >
       <div className="-mx-3 overflow-hidden">
         <ul

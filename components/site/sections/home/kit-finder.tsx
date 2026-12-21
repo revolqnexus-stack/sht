@@ -15,6 +15,7 @@ import { HandNote, WhatsAppButton } from "../../ui";
 export async function KitFinder() {
   const t = await getTranslations("home.kit");
   const wa = await getTranslations("whatsapp");
+  const a = await getTranslations("annot");
   const locale = (await getLocale()) as AppLocale;
   const photo = photos.classroom;
 
@@ -48,7 +49,7 @@ export async function KitFinder() {
           <div className="index-card relative px-6 pt-6 pb-16 md:px-10">
             <div className="flex h-10 items-start justify-between">
               <span className="annot text-oxblood">{t("cardHead")}</span>
-              <span className="annot text-muted">No. 001</span>
+              <span className="annot text-muted">{a("no")} 001</span>
             </div>
             <h2 id="kit-title" className="mt-6 heading-1 text-forest">
               {t("title")}

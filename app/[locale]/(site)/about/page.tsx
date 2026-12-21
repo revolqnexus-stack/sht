@@ -10,12 +10,17 @@ import {
 import { HandNote, Print, Stamp } from "@/components/site/ui";
 import { business } from "@/lib/config/business";
 import type { AppLocale } from "@/lib/i18n/routing";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("about.meta");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/about",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 /**
@@ -24,6 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function AboutPage() {
   const t = await getTranslations("about");
+  const a = await getTranslations("annot");
   const locale = (await getLocale()) as AppLocale;
   const { value, count } = business.googleRating;
 
@@ -65,7 +71,7 @@ export default async function AboutPage() {
               sizes="(min-width: 1024px) 360px, 80vw"
               rotate={-2}
               caption={t("caption2")}
-              number="Fig. 2"
+              number={`${a("fig")} 2`}
             />
             <Stamp
               rim="SRI HARI TRADERS · PRODDATUR · A.P. · "

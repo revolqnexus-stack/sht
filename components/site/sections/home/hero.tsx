@@ -16,6 +16,7 @@ import { ARROW, HandNote, Label, Print, Stamp } from "../../ui";
  */
 export async function Hero() {
   const t = await getTranslations("home.hero");
+  const a = await getTranslations("annot");
   const { value, count } = business.googleRating;
   const locale = (await getLocale()) as AppLocale;
 
@@ -117,7 +118,7 @@ export async function Hero() {
               sizes="(min-width: 1024px) 340px, 64vw"
               rotate={2}
               caption={t("fig1")}
-              number="Fig. 1"
+              number={`${a("fig")} 1`}
               className="!absolute top-0 right-0 w-[66%]"
             />
             <Print
@@ -127,7 +128,7 @@ export async function Hero() {
               rotate={-4}
               ratio="1 / 1"
               caption={t("fig2")}
-              number="Fig. 2"
+              number={`${a("fig")} 2`}
               className="!absolute bottom-[4%] left-0 w-[46%]"
             />
             <Sticker

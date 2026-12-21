@@ -63,28 +63,9 @@
 }
 
 /* ── Hero cover ─────────────────────────────────────────────────────── */
-/* Ivory copy of the headline, visible only over the photograph. The photo
-   starts at 58vw; the headline box starts at the shell padding. */
-.hero-title-over {
-  clip-path: inset(0 0 0 calc(58vw - max(40px, (100vw - 1240px) / 2 + 40px)));
-}
 .hero-photo-img {
   filter: sepia(0.16) saturate(0.85) contrast(1.05) brightness(0.82);
   animation: hero-photo 1800ms var(--ease) both;
-}
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      to right,
-      rgb(25 55 47 / 0.88),
-      rgb(25 55 47 / 0.35) 48%,
-      transparent 75%
-    ),
-    linear-gradient(to top, rgb(25 55 47 / 0.6), transparent 40%);
-  pointer-events: none;
 }
 @keyframes hero-photo {
   from {
@@ -599,6 +580,11 @@
 @supports not (backdrop-filter: blur(1px)) {
   .site-nav[data-state="pill"] {
     background-color: rgb(244 240 230 / 0.97);
+  }
+}
+@media (max-width: 767px) {
+  .site-nav[data-hidden="true"] {
+    transform: translateY(calc(-100% - 24px));
   }
 }
 .nav-link {

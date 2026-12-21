@@ -12,12 +12,17 @@ import {
 import { Schools } from "@/components/site/sections/home/schools";
 import { shopWhatsApp } from "@/components/site/sections/home/shared";
 import { WhatsAppButton } from "@/components/site/ui";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("schools.meta");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/schools",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 /** For Schools (R10), static version until an enquiry form is in scope. */

@@ -44,15 +44,23 @@ export function SiteNav({
 }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     let frame = 0;
+    let last = window.scrollY;
     const update = () => {
       frame = 0;
-      setScrolled(window.scrollY > 48);
+      const y = window.scrollY;
+      setScrolled(y > 48);
+      // Phones: tuck the bar away while reading down, bring it back on any scroll up.
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 160);
+        last = y;
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -98,6 +106,7 @@ export function SiteNav({
       <nav
         aria-label={navLabel}
         data-state={pill ? "pill" : "top"}
+        data-hidden={hidden && !open}
         className="site-nav fixed z-50 flex items-center gap-4"
       >
         <Link

@@ -261,7 +261,8 @@
     "goTo": "సమీక్ష {n} చూపించు",
     "pull": "మా కస్టమర్లు ఏమంటున్నారో, వారి మాటల్లోనే, Google లో చదవండి.",
     "pullNote": "షాపు Google లిస్టింగ్ నుండి సమీక్షలు",
-    "placeholder": "TODO_CONTENT: నిజమైన Google సమీక్షను lib/config/reviews.ts లో జోడించండి."
+    "placeholder": "TODO_CONTENT: నిజమైన Google సమీక్షను lib/config/reviews.ts లో జోడించండి.",
+    "carousel": "Google సమీక్షలు"
   },
   "pageCommon": {
     "askWhatsApp": "వాట్సాప్‌లో అడగండి",
@@ -510,5 +511,12 @@
       "classes": "తరగతి",
       "need": "నాకు కావాలి"
     }
+  },
+  "annot": {
+    "fig": "చిత్రం",
+    "cat": "క్యాట్.",
+    "plate": "ఫలకం",
+    "step": "దశ",
+    "no": "సం."
   }
 }

@@ -8,12 +8,18 @@ import { shopWhatsApp } from "@/components/site/sections/home/shared";
 import { Visit } from "@/components/site/sections/home/visit";
 import { business } from "@/lib/config/business";
 import { formatIndianMobile } from "@/lib/phone";
+import { bookStoreJsonLd, jsonLdString } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("contact.meta");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/contact",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 /** Contact and visit (R15.3). WhatsApp first. */
@@ -28,6 +34,10 @@ export default async function ContactPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(bookStoreJsonLd()) }}
+      />
       <PageHero
         number="07"
         eyebrow={t("eyebrow")}

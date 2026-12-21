@@ -261,7 +261,8 @@
     "goTo": "Show review {n}",
     "pull": "Read what our customers say, in their own words, on Google.",
     "pullNote": "Reviews from the shop’s Google listing",
-    "placeholder": "TODO_CONTENT: paste a real Google review into lib/config/reviews.ts. Placeholders show only outside production."
+    "placeholder": "TODO_CONTENT: paste a real Google review into lib/config/reviews.ts. Placeholders show only outside production.",
+    "carousel": "Google reviews"
   },
   "pageCommon": {
     "askWhatsApp": "Ask on WhatsApp",
@@ -510,5 +511,12 @@
       "classes": "Class",
       "need": "I need"
     }
+  },
+  "annot": {
+    "fig": "Fig.",
+    "cat": "Cat.",
+    "plate": "Pl.",
+    "step": "Step",
+    "no": "No."
   }
 }

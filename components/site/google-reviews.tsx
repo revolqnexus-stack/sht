@@ -141,6 +141,7 @@ export async function GoogleReviews({ number = "05" }: { number?: string }) {
                 prev: t("prev"),
                 next: t("next"),
                 goTo: t.raw("goTo") as string,
+                region: t("carousel"),
               }}
             />
           ) : (

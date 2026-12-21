@@ -6,6 +6,7 @@ import { preload } from "react-dom";
 
 import { fontVariables, TELUGU_FONT_URL } from "@/lib/fonts";
 import { routing } from "@/lib/i18n/routing";
+import { siteUrl } from "@/lib/seo/metadata";
 
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
@@ -17,6 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
   return {
+    metadataBase: new URL(siteUrl()),
     title: { default: t("siteName"), template: `%s | ${t("siteName")}` },
     description: t("tagline"),
   };

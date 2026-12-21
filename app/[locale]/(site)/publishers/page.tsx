@@ -6,12 +6,17 @@ import { shopWhatsApp } from "@/components/site/sections/home/shared";
 import { WhatsAppButton } from "@/components/site/ui";
 import { publishers } from "@/lib/config/publishers";
 import type { AppLocale } from "@/lib/i18n/routing";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("publishers.meta");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/publishers",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 /**

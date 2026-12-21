@@ -24,6 +24,7 @@ const SHELVES: { key: string; photo: PhotoName }[] = [
 export async function Shelves({ number = "02" }: { number?: string }) {
   const t = await getTranslations("home.shelves");
   const shop = await getTranslations("shop");
+  const a = await getTranslations("annot");
   const locale = (await getLocale()) as AppLocale;
 
   return (
@@ -52,7 +53,7 @@ export async function Shelves({ number = "02" }: { number?: string }) {
               title: t(key),
               href: shopWhatsApp(shop("ask", { category: t(key) })),
               photo: { src: photos[photo].src, alt: photos[photo].alt[locale] },
-              plate: `Pl. ${String(i + 1).padStart(2, "0")}`,
+              plate: `${a("plate")} ${String(i + 1).padStart(2, "0")}`,
             }))}
           />
         </div>

@@ -5,12 +5,17 @@ import { shopWhatsApp } from "@/components/site/sections/home/shared";
 import { Label, Print } from "@/components/site/ui";
 import type { AppLocale } from "@/lib/i18n/routing";
 import type { PhotoName } from "@/lib/images";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("shop.meta");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/shop",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 const CATEGORIES: { key: string; photo: PhotoName; rotate: number }[] = [
@@ -28,6 +33,7 @@ const CATEGORIES: { key: string; photo: PhotoName; rotate: number }[] = [
 export default async function ShopPage() {
   const t = await getTranslations("shop");
   const c = await getTranslations("pageCommon");
+  const a = await getTranslations("annot");
   const locale = (await getLocale()) as AppLocale;
 
   return (
@@ -75,7 +81,7 @@ export default async function ShopPage() {
                         locale={locale}
                         sizes="(min-width: 768px) 22vw, 45vw"
                         rotate={rotate}
-                        number={`Cat. ${String(i + 1).padStart(3, "0")}`}
+                        number={`${a("cat")} ${String(i + 1).padStart(3, "0")}`}
                       />
                       <Label rotate={-4} className="absolute -top-3 -right-3">
                         {t(`categories.${key}Tag`)}

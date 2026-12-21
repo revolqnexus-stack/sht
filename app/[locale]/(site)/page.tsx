@@ -15,12 +15,18 @@ import { Stats } from "@/components/site/sections/home/stats";
 import { Tagline } from "@/components/site/sections/home/tagline";
 import { TrustStrip } from "@/components/site/sections/home/trust-strip";
 import { Visit } from "@/components/site/sections/home/visit";
+import { bookStoreJsonLd, jsonLdString } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("home.meta");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 /**
@@ -30,6 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(bookStoreJsonLd()) }}
+      />
       <Hero />
       <TrustStrip />
       <KitFinder />
