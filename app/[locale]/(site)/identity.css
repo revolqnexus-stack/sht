@@ -342,6 +342,12 @@
   }
 }
 
+/* Telugu stacks marks above and below the line; give the mask room. */
+:lang(te) .rise {
+  padding-block: 0.22em 0.3em;
+  margin-block: -0.22em -0.3em;
+}
+
 /* Hero headline: lines rise out of a mask at first paint (no JS). */
 .rise {
   display: block;
