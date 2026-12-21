@@ -1,8 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { PageHero, PageSection, Steps } from "@/components/site/page-parts";
-import { shopWhatsApp } from "@/components/site/sections/home/shared";
+import { ProductGrid } from "@/components/site/product-grid";
 import { Label, Print } from "@/components/site/ui";
+import { listProducts } from "@/lib/data/catalogue";
+import { Link } from "@/lib/i18n/navigation";
 import type { AppLocale } from "@/lib/i18n/routing";
 import type { PhotoName } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -18,11 +20,21 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const CATEGORIES: { key: string; photo: PhotoName; rotate: number }[] = [
-  { key: "books", photo: "spines", rotate: -1.5 },
-  { key: "gov", photo: "classroom", rotate: 1.2 },
-  { key: "stationery", photo: "stationery", rotate: 1 },
-  { key: "notebooks", photo: "spiral", rotate: -1.2 },
+const CATEGORIES: {
+  key: string;
+  slug: string;
+  photo: PhotoName;
+  rotate: number;
+}[] = [
+  { key: "books", slug: "books", photo: "spines", rotate: -1.5 },
+  {
+    key: "gov",
+    slug: "government-publications",
+    photo: "classroom",
+    rotate: 1.2,
+  },
+  { key: "stationery", slug: "stationery", photo: "stationery", rotate: 1 },
+  { key: "notebooks", slug: "notebooks", photo: "spiral", rotate: -1.2 },
 ];
 
 /**
@@ -35,6 +47,8 @@ export default async function ShopPage() {
   const c = await getTranslations("pageCommon");
   const a = await getTranslations("annot");
   const locale = (await getLocale()) as AppLocale;
+  const products = await listProducts({ limit: 24 });
+  const cat = await getTranslations("catalogue");
 
   return (
     <>
@@ -59,7 +73,7 @@ export default async function ShopPage() {
         <div className="shell">
           <div className="rule" />
           <ul className="mt-16 grid gap-x-12 gap-y-20 md:grid-cols-2">
-            {CATEGORIES.map(({ key, photo, rotate }, i) => {
+            {CATEGORIES.map(({ key, slug, photo, rotate }, i) => {
               const name = t(`categories.${key}`);
               return (
                 <li
@@ -67,10 +81,8 @@ export default async function ShopPage() {
                   data-reveal
                   className={i % 2 === 1 ? "md:translate-y-20" : undefined}
                 >
-                  <a
-                    href={shopWhatsApp(t("ask", { category: name }))}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={`/shop/category/${slug}`}
                     className="showcase group grid gap-8 sm:grid-cols-[1fr_1.1fr] sm:items-end"
                   >
                     <div
@@ -96,18 +108,27 @@ export default async function ShopPage() {
                         {t(`categories.${key}Body`)}
                       </p>
                       <span className="link-rule mt-4 button-md text-forest">
-                        {t("enquire")}
+                        {t("browse")}
                         <span className="arrow" aria-hidden="true">
                           →
                         </span>
                       </span>
                     </div>
-                  </a>
+                  </Link>
                 </li>
               );
             })}
           </ul>
-          <p className="mt-32 annot text-muted">{t("soon")}</p>
+          {products.length > 0 ? (
+            <div className="mt-32">
+              <h2 className="heading-2 text-forest">{cat("latest")}</h2>
+              <div className="mt-10">
+                <ProductGrid products={products} />
+              </div>
+            </div>
+          ) : (
+            <p className="mt-32 annot text-muted">{t("soon")}</p>
+          )}
         </div>
       </section>
 

@@ -24,6 +24,8 @@
     "db:sql": "node scripts/build-sql-editor.mjs"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "next": "16.5.3",
     "next-intl": "^4.17.4",
     "react": "19.3.1",

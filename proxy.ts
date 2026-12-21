@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 
 import { routing } from "@/lib/i18n/routing";
+import { adminSession } from "@/lib/supabase/proxy-session";
 
 const intl = createMiddleware(routing);
 
@@ -41,6 +42,9 @@ function isKnown(path: string): boolean {
  */
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === "/admin" || pathname.startsWith("/admin/"))
+    return adminSession(request);
+
   const te = pathname === "/te" || pathname.startsWith("/te/");
   const en = pathname === "/en" || pathname.startsWith("/en/");
   const rest = te || en ? pathname.slice(3) : pathname;
@@ -65,7 +69,7 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except admin, portal, API routes, Next internals, Vercel
+  // Admin (session refresh), and everything except admin, portal, API routes, Next internals, Vercel
   // internals, metadata files and files with an extension.
-  matcher: ["/((?!admin|portal|api|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/admin/:path*", "/((?!admin|portal|api|_next|_vercel|.*\\..*).*)"],
 };

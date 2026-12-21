@@ -8,6 +8,10 @@ const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Admin image uploads go through server actions.
+    serverActions: { bodySizeLimit: "12mb" },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -20,7 +24,15 @@ const nextConfig: NextConfig = {
   },
   images: {
     // Placeholder photography until the shop supplies its own (lib/images.ts).
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      // Product images uploaded through the admin.
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
   },
   async headers() {
     return [

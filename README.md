@@ -62,7 +62,7 @@ ESLint enforces:
 Hosted project `syxkntdhkajoprrlqbkv` (no local Docker). Schema changes live in `supabase/migrations`.
 
 - `pnpm db:verify` applies every migration twice to an in-memory Postgres (PGlite) and checks RLS, triggers and helpers. Run it after any SQL change.
-- `pnpm db:sql` rebuilds `supabase/sql-editor/phase-0.sql`, the paste-ready file for the Supabase SQL editor.
+- `pnpm db:sql` rebuilds `supabase/sql-editor/setup.sql`, the paste-ready file for the Supabase SQL editor.
 - `pnpm db:types` generates `lib/supabase/database.types.ts` (needs `pnpm exec supabase login` once, outside Kiro's sandbox).
 - First owner: sign up, then run `update public.profiles set role = 'owner' where email = '<your email>';` in the SQL editor.
 

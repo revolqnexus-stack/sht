@@ -375,7 +375,8 @@
     "ask": "Hello Sri Hari Traders, I am looking for {category}: ",
     "enquire": "Enquire on WhatsApp",
     "caption": "On the shelves",
-    "label": "Order on WhatsApp"
+    "label": "Order on WhatsApp",
+    "browse": "Browse this section"
   },
   "publishers": {
     "meta": {
@@ -518,5 +519,20 @@
     "plate": "Pl.",
     "step": "Step",
     "no": "No."
+  },
+  "catalogue": {
+    "latest": "Latest in the catalogue",
+    "noImage": "Image coming soon",
+    "empty": "Titles are being added to this section.",
+    "emptyBody": "Ask us on WhatsApp for what you need. We will confirm the price and availability.",
+    "publisher": "Publisher",
+    "authors": "Author",
+    "class": "Class",
+    "isbn": "ISBN",
+    "mrp": "MRP",
+    "priceNote": "Price and stock confirmed on WhatsApp before you pay at the shop.",
+    "order": "Order on WhatsApp",
+    "orderMessage": "Hello Sri Hari Traders, I would like to order:",
+    "breadcrumb": "Breadcrumb"
   }
 }

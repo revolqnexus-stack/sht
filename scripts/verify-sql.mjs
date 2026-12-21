@@ -9,13 +9,14 @@ import { join } from "node:path";
 
 import { PGlite } from "@electric-sql/pglite";
 import { citext } from "@electric-sql/pglite/contrib/citext";
+import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
 
 const dir = join(import.meta.dirname, "..", "supabase", "migrations");
 const files = readdirSync(dir)
   .filter((f) => f.endsWith(".sql"))
   .sort();
 
-const db = new PGlite({ extensions: { citext } });
+const db = new PGlite({ extensions: { citext, pg_trgm } });
 
 await db.exec(`
   create role anon nologin;
@@ -186,7 +187,13 @@ await check("deactivated owner loses permissions immediately", async () => {
 
 await check("anon reads nothing from protected tables", async () => {
   await as("anon");
-  for (const t of ["profiles", "roles", "audit_logs"]) {
+  for (const t of [
+    "profiles",
+    "roles",
+    "audit_logs",
+    "products",
+    "product_images",
+  ]) {
     const { n } = await one(`select count(*)::int n from ${t}`);
     assert(n === 0, `anon sees ${n} rows in ${t}`);
   }
@@ -212,7 +219,7 @@ await check(
     const { types } = await one(`
     select string_agg(typname, ',' order by typname) types from pg_type
     where typnamespace = 'public'::regnamespace and typtype = 'e'`);
-    assert(types === "staff_role", types);
+    assert(types === "publish_status,staff_role", types);
   },
 );
 
@@ -226,6 +233,88 @@ await check("users who signed up earlier get a profile on rerun", async () => {
   await db.exec(readFileSync(join(dir, files[1]), "utf8"));
   const { n } = await one("select count(*)::int n from profiles");
   assert(n === 3, `${n} profiles`);
+});
+
+await check("four v1 categories are seeded and public", async () => {
+  await as("anon");
+  const { n } = await one("select count(*)::int n from categories");
+  assert(n === 4, `${n} categories`);
+});
+
+const CAT = async () =>
+  (await one("select id from categories where slug = 'books'")).id;
+
+await check(
+  "staff can create a draft product; anon cannot see it",
+  async () => {
+    const cat = await CAT();
+    await as("authenticated", STAFF);
+    await db.query(
+      "insert into products (slug, title_en, category_id, isbn13, mrp_paise, price_paise) values ('class-6-english', 'Class 6 English', $1, '9780198526636', 25000, 22000)",
+      [cat],
+    );
+    await as("anon");
+    const { n } = await one("select count(*)::int n from products");
+    assert(n === 0, `anon sees ${n}`);
+  },
+);
+
+await check(
+  "published products are public, and edits are audited",
+  async () => {
+    await as("authenticated", STAFF);
+    await db.query(
+      "update products set status = 'published' where slug = 'class-6-english'",
+    );
+    await as("anon");
+    const { n } = await one("select count(*)::int n from products");
+    assert(n === 1, `anon sees ${n}`);
+    await as("postgres");
+    const a = await one(
+      "select changed_fields, actor_id from audit_logs where table_name = 'products' and action = 'update'",
+    );
+    assert(
+      a.changed_fields.join() === "status" && a.actor_id === STAFF,
+      JSON.stringify(a),
+    );
+  },
+);
+
+await check(
+  "anon cannot write products; staff cannot hard delete",
+  async () => {
+    await as("anon");
+    await expectError(
+      () => db.query("update products set title_en = 'x'"),
+      undefined,
+    ).catch(async () => {
+      const { n } = await one(
+        "select count(*)::int n from products where title_en = 'x'",
+      );
+      assert(n === 0, "anon updated a product");
+    });
+    await as("authenticated", STAFF);
+    await db.query("delete from products where slug = 'class-6-english'");
+    await as("postgres");
+    const { n } = await one("select count(*)::int n from products");
+    assert(n === 1, "staff deleted a product");
+  },
+);
+
+await check("owner can hard delete; price checks hold", async () => {
+  const cat = await CAT();
+  await as("authenticated", OWNER);
+  await expectError(
+    () =>
+      db.query(
+        "insert into products (slug, title_en, category_id, mrp_paise, price_paise) values ('bad', 'Bad', $1, 100, 200)",
+        [cat],
+      ),
+    "23514",
+  );
+  await db.query("delete from products where slug = 'class-6-english'");
+  const { n } = await one("select count(*)::int n from products");
+  assert(n === 0, "owner could not delete");
 });
 
 await db.close();
