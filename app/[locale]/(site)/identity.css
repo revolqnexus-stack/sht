@@ -792,7 +792,10 @@
   background-clip: text;
   transition: background-size 900ms var(--ease);
 }
-.footer-wordmark:hover,
+.fx .footer-wordmark {
+  background-size: 0% 100%;
+}
+.fx .footer-wordmark:hover,
 .fx .footer-wordmark.is-in {
   background-size: 100% 100%;
 }

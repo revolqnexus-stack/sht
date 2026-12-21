@@ -26,7 +26,11 @@ export function RunningHead({
         {title}
       </h2>
       <span className="fill" aria-hidden="true" />
-      {aside && <span aria-hidden="true">{aside}</span>}
+      {aside && (
+        <span className="hidden sm:inline" aria-hidden="true">
+          {aside}
+        </span>
+      )}
     </div>
   );
 }

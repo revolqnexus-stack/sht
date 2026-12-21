@@ -258,6 +258,10 @@
     letter-spacing: -0.01em;
     line-height: 1.25;
   }
+  html:lang(te) .display-xl {
+    font-size: clamp(2.25rem, 0.8rem + 6.2vw, 5.75rem);
+    line-height: 1.18;
+  }
   html:lang(te) body {
     font-size: 1.08rem;
     line-height: 1.75;

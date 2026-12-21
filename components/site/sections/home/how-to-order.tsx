@@ -36,7 +36,7 @@ export async function HowToOrder({ number }: { number: string }) {
           {steps.map(({ n, icon }) => (
             <li
               key={n}
-              className="step-card group relative overflow-hidden rounded-2xl border border-charcoal/10 bg-[#fbf8f1] p-7 pb-28 md:p-8 md:pb-32"
+              className="step-card group relative overflow-hidden rounded-2xl border border-charcoal/10 bg-[#fbf8f1] p-6 pr-28 md:p-8 md:pr-8 md:pb-32"
             >
               <div className="flex items-baseline justify-between">
                 <span className="font-serif text-6xl leading-none text-oxblood">
@@ -54,7 +54,7 @@ export async function HowToOrder({ number }: { number: string }) {
                 name={icon}
                 width={130}
                 rotate={n % 2 ? -6 : 6}
-                className="right-4 -bottom-3 transition-transform duration-700 group-hover:-translate-y-2"
+                className="right-3 bottom-3 !w-24 transition-transform duration-700 group-hover:-translate-y-2 md:right-4 md:-bottom-3 md:!w-[130px]"
               />
             </li>
           ))}
