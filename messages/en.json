@@ -102,7 +102,9 @@
       "cover1": "Textbooks, guides and novels",
       "cover2": "Custom notebooks for schools",
       "cover3": "Booklists supplied class by class",
-      "coverLabel": "In this catalogue"
+      "coverLabel": "In this catalogue",
+      "film": "Watch the film",
+      "filmClose": "Close"
     },
     "stamps": {
       "schoolSupply": "School supply",

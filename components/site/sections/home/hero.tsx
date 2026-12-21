@@ -1,42 +1,21 @@
 import Image from "next/image";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { business } from "@/lib/config/business";
 import { Link } from "@/lib/i18n/navigation";
-import type { AppLocale } from "@/lib/i18n/routing";
-import { photos } from "@/lib/images";
 
-import { Sticker } from "../../sticker";
-import { ARROW, Stamp } from "../../ui";
+import { FilmButton, HeroVideo } from "../../hero-video.client";
+import { ARROW } from "../../ui";
 
 /**
- * Hero, set as a magazine cover. A full-height photograph bleeds off the
- * right edge; an oversized headline runs across it. The headline is drawn
- * twice: forest on the canvas, and an ivory copy clipped to the photograph
- * (desktop), so the letters change colour exactly where they cross the image.
- * Cover lines on the left link into the page.
+ * Hero: a full-bleed cinematic cover. The shop's brand film loops silently
+ * behind an ivory headline; a forest veil keeps every line legible. Cover
+ * lines run along the foot like a magazine, and the full film (with its title
+ * card and sound) plays on request.
  */
 export async function Hero() {
   const t = await getTranslations("home.hero");
-  const locale = (await getLocale()) as AppLocale;
   const { value, count } = business.googleRating;
-  const photo = photos.oldBooks;
-
-  const lines = (
-    <>
-      <span className="rise">
-        <span style={{ "--i": 0 } as React.CSSProperties}>{t("line1")}</span>
-      </span>
-      <span className="rise">
-        <span style={{ "--i": 1 } as React.CSSProperties}>
-          {t("line2")} {t("highlight")}
-        </span>
-      </span>
-      <span className="rise">
-        <span style={{ "--i": 2 } as React.CSSProperties}>{t("line3")}</span>
-      </span>
-    </>
-  );
 
   const coverLines = [
     { href: "/shop", label: t("cover1") },
@@ -45,129 +24,111 @@ export async function Hero() {
   ];
 
   return (
-    <section className="hero relative flex flex-col overflow-x-clip lg:block lg:min-h-[100svh]">
-      {/* Photograph: full bleed to the right edge on desktop. */}
-      <div className="hero-photo relative order-2 mx-5 mt-10 aspect-[4/5] overflow-hidden sm:mx-10 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[58vw] lg:mx-0 lg:mt-0 lg:aspect-auto">
+    <section className="hero-film on-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden text-ivory">
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
         <Image
-          src={photo.src}
-          alt={photo.alt[locale]}
+          src="/video/hero-poster.webp"
+          alt=""
           fill
           preload
-          sizes="(min-width: 1024px) 42vw, 100vw"
-          className="hero-photo-img object-cover"
+          sizes="100vw"
+          className="hero-video object-cover"
         />
-        <span className="absolute right-4 bottom-4 z-10 annot text-ivory/80 lg:right-8 lg:bottom-8">
-          Fig. 1 — {t("fig1")}
-        </span>
-        <div
-          className="absolute top-4 right-4 z-10 flex size-24 flex-col items-center justify-center rounded-full bg-oxblood text-ivory lg:hidden"
-          aria-hidden="true"
-        >
-          <span className="font-serif text-3xl leading-none">
-            {value.toFixed(1)}
-          </span>
-          <span className="mt-1 text-[9px] tracking-[0.25em] text-brass">
-            ★★★★★
-          </span>
-        </div>
+        <HeroVideo poster="/video/hero-poster.webp" />
+        <div className="hero-veil absolute inset-0" />
       </div>
 
-      <div className="shell relative order-1 pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-end lg:pt-32 lg:pb-14">
-        {/* Masthead strip */}
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 annot text-muted lg:absolute lg:top-32">
-          <span className="text-oxblood">{t("kicker")}</span>
-          <span className="h-px w-8 bg-charcoal/25" aria-hidden="true" />
+      <div className="shell flex flex-1 flex-col pt-32 pb-8 md:pt-40 md:pb-10">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 annot text-ivory/75">
+          <span className="text-brass">{t("kicker")}</span>
+          <span className="h-px w-8 bg-ivory/30" aria-hidden="true" />
           <span>{t("place")}</span>
         </p>
 
-        {/* Headline, two layers */}
-        <div className="relative mt-10 lg:mt-0">
-          <h1 className="display-xl text-forest">{lines}</h1>
-          <p
-            className="hero-title-over pointer-events-none absolute inset-0 hidden display-xl text-ivory lg:block"
-            aria-hidden="true"
-          >
-            {lines}
-          </p>
-        </div>
+        <div className="mt-auto pt-16">
+          <h1 className="max-w-[1100px] display-xl">
+            <span className="rise">
+              <span style={{ "--i": 0 } as React.CSSProperties}>
+                {t("line1")}
+              </span>
+            </span>
+            <span className="rise">
+              <span style={{ "--i": 1 } as React.CSSProperties}>
+                {t("line2")}{" "}
+                <span className="text-brass">{t("highlight")}</span>
+              </span>
+            </span>
+            <span className="rise">
+              <span style={{ "--i": 2 } as React.CSSProperties}>
+                {t("line3")}
+              </span>
+            </span>
+          </h1>
 
-        <div className="mt-10 grid gap-10 lg:mt-12 lg:max-w-[56%] lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className="max-w-[400px] body-3 text-muted">{t("sub")}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/#kit-finder" className="btn btn-forest button-md">
-                {t("parent")}
-                {ARROW}
-              </Link>
-              <Link href="/#enquire" className="btn btn-line button-md">
-                {t("school")}
-                {ARROW}
-              </Link>
+          <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-5">
+              <p className="max-w-[440px] body-3 text-ivory/80">{t("sub")}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link href="/#kit-finder" className="btn btn-ivory button-md">
+                  {t("parent")}
+                  {ARROW}
+                </Link>
+                <Link href="/#enquire" className="btn btn-line-ivory button-md">
+                  {t("school")}
+                  {ARROW}
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-3 lg:col-start-7">
+              <FilmButton label={t("film")} close={t("filmClose")} />
+              <span className="flex items-center gap-3">
+                <span className="font-serif text-4xl leading-none">
+                  {value.toFixed(1)}
+                </span>
+                <span className="flex flex-col">
+                  <span
+                    className="text-xs tracking-[0.25em] text-brass"
+                    aria-hidden="true"
+                  >
+                    ★★★★★
+                  </span>
+                  <span className="annot text-ivory/70">Google · {count}</span>
+                </span>
+              </span>
             </div>
           </div>
-
-          <nav aria-label={t("coverLabel")}>
-            <ol className="border-t border-charcoal/20">
-              {coverLines.map((c, i) => (
-                <li key={c.href} className="border-b border-charcoal/20">
-                  <Link
-                    href={c.href}
-                    className="cover-line group flex min-h-14 items-baseline gap-4 py-3"
-                  >
-                    <span className="annot text-oxblood">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-serif text-xl leading-snug text-forest">
-                      {c.label}
-                    </span>
-                    <span
-                      className="arrow ml-auto text-forest"
-                      aria-hidden="true"
-                    >
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </nav>
         </div>
-      </div>
 
-      {/* Cover furniture (desktop): seal, stamp and the pen across the photo edge. */}
-      <div
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        aria-hidden="true"
-      >
-        <div className="hero-seal absolute bottom-[12%] left-[calc(58vw+150px)] z-20 flex size-32 flex-col items-center justify-center rounded-full bg-oxblood text-ivory">
-          <span className="font-serif text-4xl leading-none">
-            {value.toFixed(1)}
-          </span>
-          <span className="mt-1 text-[10px] tracking-[0.3em] text-brass">
-            ★★★★★
-          </span>
-          <span className="mt-1 annot !text-[9px] text-ivory/75">
-            Google · {count}
-          </span>
-        </div>
-        <Stamp
-          rim="SRI HARI TRADERS · PRODDATUR · A.P. · "
-          centre="BOOKS"
-          size={120}
-          rotate={-12}
-          className="absolute top-[30%] right-[6%] z-20 !text-ivory !opacity-90 !mix-blend-normal"
-        />
-        <Sticker
-          name="fountain-pen"
-          width={170}
-          rotate={-32}
-          className="bottom-[8%] left-[calc(58vw-36px)] z-20 !w-[150px]"
-        />
+        <nav
+          aria-label={t("coverLabel")}
+          className="mt-10 border-t border-ivory/20 md:mt-12"
+        >
+          <ol className="grid md:grid-cols-3">
+            {coverLines.map((c, i) => (
+              <li
+                key={c.href}
+                className="border-b border-ivory/15 md:border-b-0 md:not-first:border-l md:not-first:pl-6"
+              >
+                <Link
+                  href={c.href}
+                  className="cover-line group flex min-h-14 items-baseline gap-4 py-4"
+                >
+                  <span className="annot text-brass">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-serif text-lg leading-snug text-ivory md:text-xl">
+                    {c.label}
+                  </span>
+                  <span className="arrow ml-auto text-ivory" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </div>
-
-      <p className="sr-only">
-        {t("rating")} {value} · {t("reviews", { count })}
-      </p>
     </section>
   );
 }

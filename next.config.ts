@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
     return [
       {
         // Font files in public/ carry their version in the name.
-        source: "/fonts/:file*.woff2",
+        source: "/(fonts|video)/:file*",
         headers: [
           {
             key: "Cache-Control",
