@@ -103,8 +103,9 @@
       "cover2": "Custom notebooks for schools",
       "cover3": "Booklists supplied class by class",
       "coverLabel": "In this catalogue",
-      "film": "Watch the film",
-      "filmClose": "Close"
+      "filmLabel": "Sri Hari Traders brand film",
+      "soundOn": "Sound on",
+      "soundOff": "Sound off"
     },
     "stamps": {
       "schoolSupply": "School supply",
